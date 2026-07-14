@@ -83,7 +83,15 @@ values instead of mutating anything, so we can `scan` over time and `vmap` over 
     measurement : float32 [N, meas_dim]   what each actor senses of ITSELF/the world
     world       : a small frozen dataclass holding the hidden task state
     reward      : scalar shared team reward in [0, 1]
-    actions     : shape depends on the action space (see spaces.py)</pre><div class="member"><h4><code>class Env</code></h4><pre class='doc'>Base world. Subclasses set `self.spec` and implement reset/step.</pre><div class="method"><h5><code>reset(self, key)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>step(self, key, world, actions)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class EnvSpec(self, num_agents: int, meas_dim: int, action_space: Any, horizon: int, jittable: bool = True) -&gt; None</code></h4><pre class='doc'>Everything a solver needs to know about a world without looking inside it.</pre></div></section><section><h2 id="coadapt-envs">coadapt.envs</h2><pre class='doc'>Concrete worlds, each implementing the Env contract in ../env.py.
+    actions     : shape depends on the action space (see spaces.py)
+    info        : dict; MUST contain &quot;per_actor_error&quot; -&gt; float32 [N] (per-actor tracking
+                  error). The rollout records it for the error-vs-distance metric, so every
+                  env&#x27;s step must return this key. Additional keys are free-form.
+
+Reference bound note: `solvers.random_oracle.oracle_return` assumes the relay measurement
+layout (measurement[:,0]=is_source flag, measurement[:,1]=target-if-source). A new world with
+a different measurement layout should provide its own oracle/ceiling rather than rely on that
+one (it raises TypeError for action spaces it does not cover).</pre><div class="member"><h4><code>class Env</code></h4><pre class='doc'>Base world. Subclasses set `self.spec` and implement reset/step.</pre><div class="method"><h5><code>reset(self, key)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>step(self, key, world, actions)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class EnvSpec(self, num_agents: int, meas_dim: int, action_space: Any, horizon: int, jittable: bool = True) -&gt; None</code></h4><pre class='doc'>Everything a solver needs to know about a world without looking inside it.</pre></div></section><section><h2 id="coadapt-envs">coadapt.envs</h2><pre class='doc'>Concrete worlds, each implementing the Env contract in ../env.py.
 
 Stage 1 ships two:
   relay_discrete  — discrete actions (the Phase-1 reference-tracking toy)
@@ -177,10 +185,13 @@ arbitrary number of seeds — this is what makes the harness scale on a GPU.
 
 A Traj bundles the per-round records we need for learning and for metrics:
     obs   [T, N, obs_dim]   actions [T, N, ...]   logp [T, N]
-    reward[T]               per_actor_error [T, N]   dist [T, N] (hops to source, constant)</pre><div class="member"><h4><code>obs_dim(env, net)</code></h4><pre class='doc'>The width of an agent&#x27;s observation vector = own measurement + one parent message.</pre></div><div class="member"><h4><code>observation(env_meas, channel_msg)</code></h4><pre class='doc'>Assemble each agent&#x27;s observation: own measurement ++ delayed parent message.
+    reward[T]               per_actor_error [T, N]   dist [T, N] (hops to source, constant)</pre><div class="member"><h4><code>obs_dim(env, net)</code></h4><pre class='doc'>The width of an agent&#x27;s observation vector = own measurement + one parent message.
+Also checks the 1:1 binding: the env&#x27;s actor count must equal the network&#x27;s node count
+(each solver then builds exactly this many independent policies).</pre></div><div class="member"><h4><code>observation(env_meas, channel_msg)</code></h4><pre class='doc'>Assemble each agent&#x27;s observation: own measurement ++ delayed parent message.
 This is the ONLY function that decides what a policy sees, so partial observability is
 localized here and in network.ping_channel.</pre></div><div class="member"><h4><code>rollout(env, net, agents, key, horizon=None)</code></h4><pre class='doc'>Run ONE episode. Returns a Traj (dict of [T, ...] arrays).</pre></div><div class="member"><h4><code>rollout_batch(env, net, agents, key, n_seeds, horizon=None)</code></h4><pre class='doc'>Run `n_seeds` independent episodes in parallel (vmap over seeds).
-Returns a Traj with a leading seed axis: [S, T, ...] (dist stays [N]).</pre></div></section><section><h2 id="coadapt-solvers">coadapt.solvers</h2><pre class='doc'>Solvers: things that learn a policy for the N agents, and reference bounds.
+Returns a Traj with a leading seed axis: [S, T, ...] (all fields are batched over seeds,
+including the per-round dist -&gt; [S, N]).</pre></div></section><section><h2 id="coadapt-solvers">coadapt.solvers</h2><pre class='doc'>Solvers: things that learn a policy for the N agents, and reference bounds.
 
 Every learning solver is a MODULE exposing the same two entry points, so the runner and the
 comparison script can treat them uniformly and a new baseline plugs in by adding one line
@@ -220,7 +231,7 @@ Same as ppo.py otherwise: independent per-agent actors (no parameter sharing), a
 surrogate, several epochs per batch, and greedy evaluation.
 
 The advantage is per-EPISODE (one number per seed per agent), broadcast across time, which is
-the group-relative signal REINFORCE-with-a-mean-baseline lacks the normalization of.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, clip=0.2, epochs=4, ent_coef=0.01, hidden=64)</code></h4><pre class='doc'>Train N independent GRPO agents. Returns {actor, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-solvers-ppo">coadapt.solvers.ppo</h2><pre class='doc'>ppo.py — from-scratch PPO, one INDEPENDENT learner per agent.
+the group-relative signal REINFORCE-with-a-mean-baseline lacks the normalization of.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, clip=0.2, epochs=4, ent_coef=0.01, hidden=64)</code></h4><pre class='doc'>Train N independent GRPO agents. Returns {policy, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-solvers-ppo">coadapt.solvers.ppo</h2><pre class='doc'>ppo.py — from-scratch PPO, one INDEPENDENT learner per agent.
 
 Same decentralized setup as reinforce.py (each agent has its own actor, no parameter
 sharing), but with the three things that make PPO strong and stable:
@@ -236,7 +247,7 @@ the change confined to solvers/ (agent.py is untouched).
 
 Evaluation metric (`final_return`) uses GREEDY actions (argmax / distribution mean) so the
 reported number reflects the learned policy without exploration noise — this is what lets
-PPO get close to the oracle ceiling.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent PPO agents. Returns {actor, critic, return_curve, final_return}.
+PPO get close to the oracle ceiling.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent PPO agents. Returns {policy, critic, return_curve, final_return}.
 return_curve[it] is the GREEDY mean per-step team reward (comparable to oracle/random).</pre></div></section><section><h2 id="coadapt-solvers-random_oracle">coadapt.solvers.random_oracle</h2><pre class='doc'>random_oracle.py — reference policies that bound every result.
 
   random_return : uniform-random actions. The floor any learner should beat.
@@ -262,7 +273,7 @@ setup (env, network, obs) is unchanged — only the policy that consumes the obs
 
 Each agent has its OWN GRU + heads (no parameter sharing), all stacked on a leading [N,...]
 axis and vmapped, exactly like the memoryless agents. We reuse the environment/network step
-functions but run our own scan so we can thread the hidden state.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent recurrent-PPO agents. Returns {agents, return_curve, final_return}.
+functions but run our own scan so we can thread the hidden state.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent recurrent-PPO agents. Returns {policy, return_curve, final_return}.
 Actor and critic share the GRU trunk (one net per agent with two heads).</pre></div></section><section><h2 id="coadapt-solvers-reinforce">coadapt.solvers.reinforce</h2><pre class='doc'>reinforce.py — REINFORCE written from scratch, one INDEPENDENT learner per agent.
 
 No RL library. The only borrowed machinery is `jax.grad` for autodiff; the algorithm
@@ -282,26 +293,28 @@ Why &quot;one independent learner per agent&quot;:
 Optimizer: plain Adam, hand-coded, with per-parameter moment estimates stored alongside the
 policy parameters (same pytree shape).</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><pre class='doc'>Sensible hyperparameters for this env (falls back to the discrete defaults).</pre></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, hidden=32, ent_coef=0.01)</code></h4><pre class='doc'>Train N independent REINFORCE agents on `env` communicating over `net`.
 
-Returns {&quot;agents&quot;, &quot;return_curve&quot;, &quot;final_return&quot;} where return_curve[it] is the mean
-per-step team reward at iteration it (so it is comparable to the random/oracle baselines).</pre></div></section><section><h2 id="coadapt-solvers-trpo">coadapt.solvers.trpo</h2><pre class='doc'>trpo.py — Trust Region Policy Optimization, from scratch, per agent.
+Returns {&quot;policy&quot;, &quot;return_curve&quot;, &quot;final_return&quot;} where return_curve[it] is the mean
+per-step team reward at iteration it (so it is comparable to the random/oracle baselines).</pre></div></section><section><h2 id="coadapt-solvers-trpo">coadapt.solvers.trpo</h2><pre class='doc'>trpo.py — Trust Region Policy Optimization, from scratch, one INDEPENDENT learner per agent.
 
 TRPO takes the largest policy step that stays within a KL &quot;trust region&quot; of the current
-policy. Instead of a clipped surrogate (PPO) it solves, each iteration:
+policy. For a single agent, each iteration solves:
 
     maximize   surrogate advantage
     subject to mean_KL(old || new) &lt;= delta
 
-via the natural gradient:  step direction = F^{-1} g, where g is the policy-gradient and F is
-the Fisher information matrix. We never form F; we solve `F x = g` with CONJUGATE GRADIENT
-using Fisher-vector products (F v = grad of the KL-gradient dotted with v). A backtracking
-LINE SEARCH then scales the step so the KL constraint holds and the surrogate improves.
+via the natural gradient:  step direction = F^{-1} g (g = policy gradient, F = Fisher matrix).
+We never form F; we solve `F x = g` with CONJUGATE GRADIENT using Fisher-vector products, then
+a backtracking LINE SEARCH scales the step so the KL constraint holds and the surrogate improves.
 
-We keep a per-agent CRITIC (like PPO) for a GAE advantage. The TRPO machinery (CG, FVP, line
-search) is applied to the ENTIRE stacked actor pytree at once; because each agent&#x27;s loss and
-KL depend only on its own parameters, the natural-gradient step is block-diagonal across
-agents — i.e. still independent learners, computed together.
+STRICT DECENTRALIZATION: the entire TRPO update (gradient, CG, trust-region step-scale, and the
+accept/reject line search) is defined for ONE agent on ONE agent&#x27;s own trajectory, then vmapped
+over the agent axis. So each agent has its own natural-gradient direction, its OWN trust-region
+scale, and its OWN accept decision — no agent&#x27;s update depends on another&#x27;s curvature or KL.
+(The earlier version summed KL/surrogate over agents and used a single global step-scale and a
+joint accept, which coupled the agents; that is fixed here.)
 
-This is the heaviest baseline; kept as readable as the math allows, with each step named.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, gamma=0.98, lam=0.95, delta=0.01, cg_iters=10, vf_lr=0.003, vf_epochs=4, hidden=64)</code></h4><pre class='doc'>Train N independent TRPO agents. Returns {actor, critic, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-spaces">coadapt.spaces</h2><pre class='doc'>Action spaces and their probability distributions.
+A per-agent critic (like PPO) supplies the GAE advantage. The critic MSE is a sum of per-agent
+terms, so its gradient is also independent per agent.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, gamma=0.98, lam=0.95, delta=0.01, cg_iters=10, vf_lr=0.003, vf_epochs=4, hidden=64)</code></h4><pre class='doc'>Train N independent TRPO agents. Returns {policy, critic, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-spaces">coadapt.spaces</h2><pre class='doc'>Action spaces and their probability distributions.
 
 Each space knows three things so that a solver never has to special-case the action type:
 
@@ -316,11 +329,11 @@ regardless of the action type. All methods work with arbitrary leading batch dim
 (e.g. [N, param_size] for N agents, or [S, T, N, param_size] for a batched rollout).</pre><div class="member"><h4><code>class Box(self, shape: tuple, low: float, high: float) -&gt; None</code></h4><pre class='doc'>Continuous action, diagonal Gaussian. params = [mean(D), log_std(D)] flattened.
 
 Actions are squashed into [low, high] with a tanh so the policy cannot run off to
-infinity; log_prob includes the tanh change-of-variables correction.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class Discrete(self, n: int) -&gt; None</code></h4><pre class='doc'>One categorical choice in {0, ..., n-1}. params = logits of length n.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class MultiDiscrete(self, nvec: tuple) -&gt; None</code></h4><pre class='doc'>F independent categorical choices, each in {0, ..., K-1}.
+infinity; log_prob includes the tanh change-of-variables correction.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>mode(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class Discrete(self, n: int) -&gt; None</code></h4><pre class='doc'>One categorical choice in {0, ..., n-1}. params = logits of length n.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>mode(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class MultiDiscrete(self, nvec: tuple) -&gt; None</code></h4><pre class='doc'>F independent categorical choices, each in {0, ..., K-1}.
 
 We only need the *rectangular* case (every factor has the same number of options K),
 which keeps the parameters a single [..., F, K] array — required for JAX. `nvec` is
-kept for readability/introspection but must be uniform.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div></section><section><h2 id="coadapt-storage">coadapt.storage</h2><pre class='doc'>storage.py — the storage harness: save/load a run as ONE structured dict file.
+kept for readability/introspection but must be uniform.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>mode(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div></section><section><h2 id="coadapt-storage">coadapt.storage</h2><pre class='doc'>storage.py — the storage harness: save/load a run as ONE structured dict file.
 
 Every experiment is stored the same way so results are machine-readable and comparable, and
 so plotting.py never has to know how a run was produced. The schema is fixed:

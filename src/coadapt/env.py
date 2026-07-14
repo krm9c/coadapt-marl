@@ -18,6 +18,14 @@ values instead of mutating anything, so we can `scan` over time and `vmap` over 
     world       : a small frozen dataclass holding the hidden task state
     reward      : scalar shared team reward in [0, 1]
     actions     : shape depends on the action space (see spaces.py)
+    info        : dict; MUST contain "per_actor_error" -> float32 [N] (per-actor tracking
+                  error). The rollout records it for the error-vs-distance metric, so every
+                  env's step must return this key. Additional keys are free-form.
+
+Reference bound note: `solvers.random_oracle.oracle_return` assumes the relay measurement
+layout (measurement[:,0]=is_source flag, measurement[:,1]=target-if-source). A new world with
+a different measurement layout should provide its own oracle/ceiling rather than rely on that
+one (it raises TypeError for action spaces it does not cover).
 """
 
 from dataclasses import dataclass

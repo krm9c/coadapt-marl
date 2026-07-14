@@ -33,6 +33,10 @@ class Discrete:
         # params: [..., n] logits -> action: [...] int
         return jax.random.categorical(key, params, axis=-1)
 
+    def mode(self, params):
+        # greedy action = argmax logits (used for deterministic evaluation)
+        return jnp.argmax(params, axis=-1)
+
     def log_prob(self, params, action):
         # log softmax then pick the taken action's entry
         logp = jax.nn.log_softmax(params, axis=-1)              # [..., n]
@@ -86,6 +90,10 @@ class MultiDiscrete:
     def sample(self, params, key):
         logits = self._logits(params)                          # [..., F, K]
         return jax.random.categorical(key, logits, axis=-1)    # [..., F] int
+
+    def mode(self, params):
+        # greedy: argmax per factor -> [..., F]
+        return jnp.argmax(self._logits(params), axis=-1)
 
     def log_prob(self, params, action):
         logits = self._logits(params)                          # [..., F, K]
@@ -146,6 +154,11 @@ class Box:
         mean, std = self._mean_std(params)
         raw = mean + std * jax.random.normal(key, mean.shape)  # [..., D]
         return self._squash(raw)                               # [..., D] in [low, high]
+
+    def mode(self, params):
+        # greedy: squashed mean (no exploration noise)
+        mean, _ = self._mean_std(params)
+        return self._squash(mean)
 
     def log_prob(self, params, action):
         mean, std = self._mean_std(params)

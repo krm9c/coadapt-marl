@@ -18,7 +18,6 @@ import jax
 import jax.numpy as jnp
 
 from ..rollout import observation, obs_dim
-from ..network import Network
 from . import common
 
 
@@ -72,7 +71,6 @@ def _gru_step(p, x, h):
 def _rollout(env, net, agents, key, horizon, hidden, space, greedy=False):
     """Run one episode carrying a per-agent GRU hidden state. Returns a traj dict with
     obs/actions/logp/value/reward, each [T, N, ...]. If greedy, take the distribution mode."""
-    from .ppo import _greedy_action
     N = env.spec.num_agents
     kr, kloop = jax.random.split(key)
     meas, world = env.reset(kr)
@@ -86,7 +84,7 @@ def _rollout(env, net, agents, key, horizon, hidden, space, greedy=False):
         # all agents' GRU step at once (vmap over agent axis)
         dist_params, value, h_new = jax.vmap(_gru_step)(agents, obs, h)
         if greedy:
-            actions = _greedy_action(space, dist_params)
+            actions = space.mode(dist_params)
         else:
             keys = jax.random.split(ka, N)
             actions = jax.vmap(space.sample)(dist_params, keys)
@@ -141,7 +139,7 @@ def _critic_loss(agents, obs, ret, hidden):
 
 def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamma=0.98,
           lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64):
-    """Train N independent recurrent-PPO agents. Returns {agents, return_curve, final_return}.
+    """Train N independent recurrent-PPO agents. Returns {policy, return_curve, final_return}.
     Actor and critic share the GRU trunk (one net per agent with two heads)."""
     space = env.spec.action_space
     horizon = env.spec.horizon if horizon is None else horizon
@@ -182,5 +180,5 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
         traj = _rollout_batch(env, net, agents, ke, n_seeds, horizon, hidden, space, greedy=True)
         curve.append(float(traj["reward"].mean()))
 
-    return {"agents": agents, "return_curve": curve,
+    return {"policy": agents, "return_curve": curve,
             "final_return": common.final_return(curve, n_iters)}

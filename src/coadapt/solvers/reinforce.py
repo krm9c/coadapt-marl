@@ -23,21 +23,10 @@ import jax.numpy as jnp
 
 from .. import agent as agent_mod
 from ..rollout import rollout_batch, obs_dim
+from . import common                        # shared discounted_returns / adam / forward helpers
 
 
 # --------------------------------------------------------------------- returns + loss
-def _discounted_returns(rewards, gamma):
-    """rewards: [S, T] shared team reward. Returns G: [S, T] discounted-to-go.
-    Done with a reverse scan (readable and JAX-friendly)."""
-    def step(carry, r_t):
-        carry = r_t + gamma * carry          # G_t = r_t + gamma * G_{t+1}
-        return carry, carry
-    # scan over time reversed; carry starts at 0 (episode ends with bootstrap 0)
-    rev = jnp.flip(rewards, axis=1)          # [S, T] reversed in time
-    _, G_rev = jax.lax.scan(step, jnp.zeros(rewards.shape[0]), rev.T)  # scan over T axis
-    return jnp.flip(G_rev.T, axis=1)         # back to [S, T]
-
-
 def _policy_loss(agents, traj, action_space, gamma, ent_coef):
     """The total loss whose gradient gives every agent's REINFORCE update.
 
@@ -53,7 +42,7 @@ def _policy_loss(agents, traj, action_space, gamma, ent_coef):
     rewards = traj["reward"]                 # [S, T]
 
     # G_t is shared across agents (team reward). Broadcast to [S, T, N] later.
-    G = _discounted_returns(rewards, gamma)  # [S, T]
+    G = common.discounted_returns(rewards, gamma)  # [S, T]
 
     # recompute dist params for every (s,t,agent): vmap the single-agent forward over agents,
     # and map that over the S and T axes.
@@ -78,25 +67,6 @@ def _policy_loss(agents, traj, action_space, gamma, ent_coef):
     return per_agent_loss.sum()
 
 
-# ------------------------------------------------------------------------ Adam (by hand)
-def _adam_init(agents):
-    """Zero first/second moment estimates, same pytree shape as the parameters."""
-    m = jax.tree_util.tree_map(jnp.zeros_like, agents)
-    v = jax.tree_util.tree_map(jnp.zeros_like, agents)
-    return m, v
-
-
-def _adam_step(agents, grads, m, v, t, lr, b1=0.9, b2=0.999, eps=1e-8):
-    """One Adam update over the whole stacked pytree (per-parameter, so per-agent)."""
-    m = jax.tree_util.tree_map(lambda m_, g: b1 * m_ + (1 - b1) * g, m, grads)
-    v = jax.tree_util.tree_map(lambda v_, g: b2 * v_ + (1 - b2) * g * g, v, grads)
-    mhat = jax.tree_util.tree_map(lambda m_: m_ / (1 - b1 ** t), m)
-    vhat = jax.tree_util.tree_map(lambda v_: v_ / (1 - b2 ** t), v)
-    agents = jax.tree_util.tree_map(
-        lambda p, mh, vh: p - lr * mh / (jnp.sqrt(vh) + eps), agents, mhat, vhat)
-    return agents, m, v
-
-
 # Per-env hyperparameters. Discrete likes a small entropy bonus; the continuous Gaussian is
 # higher-variance so it uses a gentler learning rate and no entropy bonus.
 _HP = {
@@ -115,7 +85,7 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
           hidden=32, ent_coef=0.01):
     """Train N independent REINFORCE agents on `env` communicating over `net`.
 
-    Returns {"agents", "return_curve", "final_return"} where return_curve[it] is the mean
+    Returns {"policy", "return_curve", "final_return"} where return_curve[it] is the mean
     per-step team reward at iteration it (so it is comparable to the random/oracle baselines).
     """
     space = env.spec.action_space
@@ -123,7 +93,7 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
 
     key, ki = jax.random.split(key)
     agents = agent_mod.init_agents(ki, env.spec.num_agents, od, space.param_size, hidden)
-    m, v = _adam_init(agents)
+    m, v = common.adam_init(agents)
 
     # one training iteration, jitted for speed: collect a batch, compute grad, Adam step.
     loss_and_grad = jax.value_and_grad(_policy_loss)
@@ -133,7 +103,7 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
         key, kr = jax.random.split(key)
         traj = rollout_batch(env, net, agents, kr, n_seeds, horizon)
         loss, grads = loss_and_grad(agents, traj, space, gamma, ent_coef)
-        agents, m, v = _adam_step(agents, grads, m, v, t, lr)
+        agents, m, v = common.adam_step(agents, grads, m, v, t, lr)
         mean_reward = traj["reward"].mean()        # mean per-step team reward this batch
         return agents, m, v, key, mean_reward
 
@@ -142,8 +112,5 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
         agents, m, v, key, mean_reward = train_iter(agents, m, v, jnp.float32(it), key)
         curve.append(float(mean_reward))
 
-    return {
-        "agents": agents,
-        "return_curve": curve,
-        "final_return": float(sum(curve[-max(1, n_iters // 10):]) / max(1, n_iters // 10)),
-    }
+    return {"policy": agents, "return_curve": curve,
+            "final_return": common.final_return(curve, n_iters)}

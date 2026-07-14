@@ -29,7 +29,12 @@ def observation(env_meas, channel_msg):
 
 
 def obs_dim(env, net):
-    """The width of an agent's observation vector = own measurement + one parent message."""
+    """The width of an agent's observation vector = own measurement + one parent message.
+    Also checks the 1:1 binding: the env's actor count must equal the network's node count
+    (each solver then builds exactly this many independent policies)."""
+    assert env.spec.num_agents == net.N, (
+        f"agent<->actor binding broken: env has {env.spec.num_agents} actors "
+        f"but network has {net.N} nodes")
     return env.spec.meas_dim + net.msg_dim
 
 
@@ -74,7 +79,8 @@ def rollout(env, net, agents, key, horizon=None):
 
 def rollout_batch(env, net, agents, key, n_seeds, horizon=None):
     """Run `n_seeds` independent episodes in parallel (vmap over seeds).
-    Returns a Traj with a leading seed axis: [S, T, ...] (dist stays [N])."""
+    Returns a Traj with a leading seed axis: [S, T, ...] (all fields are batched over seeds,
+    including the per-round dist -> [S, N])."""
     keys = jax.random.split(key, n_seeds)
     batched = jax.vmap(lambda k: rollout(env, net, agents, k, horizon))(keys)
     return batched

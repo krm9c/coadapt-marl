@@ -33,17 +33,14 @@ def default_hparams(env_name):
 
 
 def _group_advantage(rewards, gamma):
-    """Group-relative advantage [S,T,N]: per-episode discounted return, normalized across the
-    seed group (per agent), broadcast over time.
+    """Group-relative advantage, shape [S,T,1] (broadcast over agents in the loss): each
+    episode's discounted return, normalized across the seed group, shared over all timesteps.
     rewards [S,T] shared team reward."""
     G = common.discounted_returns(rewards, gamma)      # [S,T]
     ep_return = G[:, 0]                                 # [S] full-episode return per seed
-    mean = ep_return.mean()
-    std = ep_return.std() + 1e-6
-    adv_seed = (ep_return - mean) / std                # [S] group-relative, one per episode
-    # broadcast to [S,T,N]: every step/agent in an episode shares that episode's advantage
-    S = rewards.shape[0]
-    return jnp.broadcast_to(adv_seed[:, None, None], rewards.shape + (1,))  # [S,T,1]
+    adv_seed = (ep_return - ep_return.mean()) / (ep_return.std() + 1e-6)   # [S] group-relative
+    # broadcast to [S,T,1]: every step in an episode shares that episode's advantage
+    return jnp.broadcast_to(adv_seed[:, None, None], rewards.shape + (1,))
 
 
 def _actor_loss(actor, obs, actions, adv, old_logp, space, clip, ent_coef):
@@ -59,7 +56,7 @@ def _actor_loss(actor, obs, actions, adv, old_logp, space, clip, ent_coef):
 
 def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamma=0.98,
           clip=0.2, epochs=4, ent_coef=0.01, hidden=64):
-    """Train N independent GRPO agents. Returns {actor, return_curve, final_return}."""
+    """Train N independent GRPO agents. Returns {policy, return_curve, final_return}."""
     space = env.spec.action_space
     od = obs_dim(env, net)
     N = env.spec.num_agents
@@ -91,5 +88,5 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
         key, ke = jax.random.split(key)
         curve.append(_greedy_return(env, net, actor, ke, n_seeds, horizon, space))
 
-    return {"actor": actor, "return_curve": curve,
+    return {"policy": actor, "return_curve": curve,
             "final_return": common.final_return(curve, n_iters)}

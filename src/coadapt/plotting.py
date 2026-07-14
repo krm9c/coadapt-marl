@@ -63,7 +63,9 @@ def plot_sweep(run, path):
     series = run["config"]["series"]                 # e.g. [["static","oracle"], ...]
 
     # colour by solver, linestyle by condition, so the legend reads cleanly
-    solver_color = {"random": "gray", "reinforce": "tab:blue", "oracle": "tab:green"}
+    solver_color = {"random": "gray", "oracle": "tab:green", "reinforce": "tab:blue",
+                    "ppo": "tab:orange", "grpo": "tab:purple", "trpo": "tab:red",
+                    "recurrent": "tab:brown"}
     cond_style = {"static": "-", "wall": "--"}
 
     fig, ax = plt.subplots(figsize=(7.5, 4.5))

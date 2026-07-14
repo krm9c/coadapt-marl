@@ -21,7 +21,7 @@ import jax
 import jax.numpy as jnp
 
 from .. import agent as agent_mod
-from ..rollout import rollout_batch, obs_dim, observation
+from ..rollout import rollout_batch, obs_dim
 from . import common
 
 
@@ -57,37 +57,19 @@ def _critic_loss(critic, obs, ret):
     return ((values - ret) ** 2).mean(axis=(0, 1)).sum()
 
 
-def _greedy_action(space, dist_params):
-    """Deterministic action from distribution params: mode of the distribution.
-      Discrete       -> argmax logits
-      MultiDiscrete  -> argmax per factor
-      Box            -> squashed mean
-    Kept here (not in spaces.py) so the change stays inside solvers/."""
-    from ..spaces import Discrete, MultiDiscrete, Box
-    if isinstance(space, Discrete):
-        return dist_params.argmax(-1)                              # [N]
-    if isinstance(space, MultiDiscrete):
-        logits = dist_params.reshape(dist_params.shape[:-1] + (space.F, space.K))
-        return logits.argmax(-1)                                   # [N, F]
-    if isinstance(space, Box):
-        mean, _ = jnp.split(dist_params, 2, axis=-1)
-        return space._squash(mean)                                 # [N, D]
-    raise TypeError(f"greedy not defined for {type(space).__name__}")
-
-
 def _greedy_return(env, net, actor, key, n_seeds, horizon, space):
-    """Mean per-step team reward using GREEDY actions (no sampling) — the eval metric.
-    Reuses the fixed-policy runner from random_oracle so eval matches the reference bounds."""
+    """Mean per-step team reward using GREEDY actions (space.mode, no sampling) — the eval
+    metric. Reuses the fixed-policy runner from random_oracle so eval matches the bounds."""
     from .random_oracle import _run
     def act_fn(obs, key, env, net):
         dist_params = jax.vmap(agent_mod.forward)(actor, obs)      # [N, P]
-        return _greedy_action(space, dist_params)
+        return space.mode(dist_params)                            # deterministic action
     return _run(env, net, act_fn, key, n_seeds, horizon)
 
 
 def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamma=0.98,
           lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64):
-    """Train N independent PPO agents. Returns {actor, critic, return_curve, final_return}.
+    """Train N independent PPO agents. Returns {policy, critic, return_curve, final_return}.
     return_curve[it] is the GREEDY mean per-step team reward (comparable to oracle/random)."""
     space = env.spec.action_space
     od = obs_dim(env, net)
@@ -134,5 +116,5 @@ def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=3e-3, gamm
         key, ke = jax.random.split(key)
         curve.append(_greedy_return(env, net, actor, ke, n_seeds, horizon, space))
 
-    return {"actor": actor, "critic": critic, "return_curve": curve,
+    return {"policy": actor, "critic": critic, "return_curve": curve,
             "final_return": common.final_return(curve, n_iters)}

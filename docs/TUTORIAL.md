@@ -58,14 +58,17 @@ bash examples/01_train_single.sh relay_discrete ppo 300
 ```
 
 This builds the env + network, computes the **random floor** and **oracle ceiling**, trains
-PPO, and writes `results/relay_discrete/ppo.{json,npz,png}`. The console prints:
+PPO, and writes `results/relay_discrete/ppo.{json,npz,png}`. The console prints three raw
+per-step team rewards, e.g.:
 
 ```
-random=0.660  ppo=0.83x  oracle=0.921
+random=0.660  ppo=0.877  oracle=0.921
 ```
 
-Read it as: PPO captured most of the gap between "no better than random" and "the best a
-decentralized relay policy can do". Swap `ppo` for `reinforce`, `grpo`, `trpo`, or
+Read it as: `random` = a uniform-random policy (the floor); `oracle` = the best a decentralized
+relay policy can do (the ceiling given the staleness); `ppo` = the trained solver. The fraction
+of the gap PPO captured is `p = (0.877 − 0.660) / (0.921 − 0.660) ≈ 0.83` — the `compare.py`
+table reports this `p` for every solver. Swap `ppo` for `reinforce`, `grpo`, `trpo`, or
 `recurrent` — they all use the same command.
 
 The static control (`--nu 0 --delay 0`, the default in this script) is the easy case. Edit
