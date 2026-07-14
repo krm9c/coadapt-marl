@@ -1,0 +1,52 @@
+{
+  "config": {
+    "envs": [
+      "relay_discrete",
+      "robot_consensus"
+    ],
+    "Ns": [
+      4
+    ],
+    "solvers": [
+      "reinforce",
+      "ppo",
+      "grpo",
+      "trpo",
+      "recurrent"
+    ],
+    "seeds": 8,
+    "horizon": 30,
+    "iters": 25,
+    "nu": 0.2,
+    "delay": 2
+  },
+  "metrics": {},
+  "curves": {},
+  "meta": {
+    "timestamp": "2026-07-13 21:00:18",
+    "results": {
+      "relay_discrete": {
+        "4": {
+          "random": 0.6079100966453552,
+          "oracle": 0.7341709136962891,
+          "reinforce": 0.6542870402336121,
+          "ppo": 0.6742249131202698,
+          "grpo": 0.6721733212471008,
+          "trpo": 0.6931749582290649,
+          "recurrent": 0.6707767248153687
+        }
+      },
+      "robot_consensus": {
+        "4": {
+          "random": 0.518299400806427,
+          "oracle": 0.7550997138023376,
+          "reinforce": 0.5718638896942139,
+          "ppo": 0.6642971038818359,
+          "grpo": 0.6736113727092743,
+          "trpo": 0.6536861658096313,
+          "recurrent": 0.6374447643756866
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# Core dependencies for the pomdp_marl_non-stationarity portable bundle.
+# Python 3.11+ recommended (developed on 3.13.9). Install with:
+#     pip install -r requirements.txt
+#
+# The code splits into three independent stacks; you only need the ones for the
+# experiment you want to run (see README "Dependencies by experiment").
+
+# --- always needed ---
+numpy>=1.26          # arrays, all experiments (dev: 2.3.5)
+matplotlib>=3.8      # every plot (dev: 3.10.8)
+
+# --- Phase 1: the numpy/torch IPPO-collapse demo (src/coadapt_demo) ---
+torch>=2.2           # recurrent IPPO learner only (dev: 2.9.1)
+
+# --- Phase 2: the all-JAX harness (src/coadapt_harness) ---
+jax>=0.4.30          # harness envs/runner/sweeps/slides (dev: 0.8.1)
+jaxlib>=0.4.30       # (installed automatically with jax on most platforms)
+chex>=0.1.86         # dataclasses / test asserts in the harness (dev: 0.1.91)
+
+# --- Phase 3 (slide 6): real local-LLM code-edit demo (src/coadapt_harness/envs/llm_code) ---
+httpx>=0.27          # talks to a local Ollama server (dev: 0.28.1)
+                     # ALSO requires Ollama running locally with a model pulled;
+                     # NOT a pip package -- see README.
+
+# --- testing ---
+pytest>=8.0          # 51 tests in tests/ (dev: 9.0.2)

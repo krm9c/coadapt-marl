@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — coadapt-marl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<input type="checkbox" id="navtoggle" hidden>
+<label for="navtoggle" class="sidebar-toggle" aria-label="menu">&#9776;</label>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-name">coadapt-marl</div>
+    <div class="sidebar-title">Decentralized multi-agent RL<br>under partial observability</div>
+  </div>
+  <nav class="sidebar-nav"><a class="" href="index.html">Home</a><a class="active" href="api.html">API reference</a><a class="" href="guide_usage.html">Using the code</a><a class="" href="guide_scripts.html">Scripts</a><a class="" href="guide_results.html">Results</a><a class="" href="guide_solvers.html">New solver</a><a class="" href="guide_environments.html">New environment</a></nav>
+  <div class="sidebar-foot">
+    <a href="https://github.com/krm9c/coadapt-marl">GitHub repo</a>
+  </div>
+</aside>
+<main><div class="content"><h1>API reference</h1><p>Every public module, class and function in the <code>coadapt</code> package, with its docstring pulled straight from the source. Read them in pipeline order: spaces → env → envs → network → agent → rollout → solvers → storage → plotting.</p><div class="toc"><b>Modules</b><ul><li><a href="#coadapt">coadapt</a></li><li><a href="#coadapt-agent">coadapt.agent</a></li><li><a href="#coadapt-env">coadapt.env</a></li><li><a href="#coadapt-envs">coadapt.envs</a></li><li><a href="#coadapt-envs-relay_discrete">coadapt.envs.relay_discrete</a></li><li><a href="#coadapt-envs-robot_consensus">coadapt.envs.robot_consensus</a></li><li><a href="#coadapt-network">coadapt.network</a></li><li><a href="#coadapt-plotting">coadapt.plotting</a></li><li><a href="#coadapt-rollout">coadapt.rollout</a></li><li><a href="#coadapt-solvers">coadapt.solvers</a></li><li><a href="#coadapt-solvers-common">coadapt.solvers.common</a></li><li><a href="#coadapt-solvers-grpo">coadapt.solvers.grpo</a></li><li><a href="#coadapt-solvers-ppo">coadapt.solvers.ppo</a></li><li><a href="#coadapt-solvers-random_oracle">coadapt.solvers.random_oracle</a></li><li><a href="#coadapt-solvers-recurrent">coadapt.solvers.recurrent</a></li><li><a href="#coadapt-solvers-reinforce">coadapt.solvers.reinforce</a></li><li><a href="#coadapt-solvers-trpo">coadapt.solvers.trpo</a></li><li><a href="#coadapt-spaces">coadapt.spaces</a></li><li><a href="#coadapt-storage">coadapt.storage</a></li></ul></div><section><h2 id="coadapt">coadapt</h2><pre class='doc'>coadapt — a small, decentralized multi-agent RL harness under partial observability.
+
+Pipeline (read the modules in this order to follow the flow):
+
+    spaces   -&gt; what an action looks like (Discrete / MultiDiscrete / Box)
+    env      -&gt; the Env contract + EnvSpec (the base class)
+    envs/    -&gt; the N-actor worlds: task state, per-actor measurement, team reward
+    network  -&gt; the communication layer: who hears whom, and how stale (partial obs)
+    agent    -&gt; N independent local policies (one per actor), no parameter sharing
+    rollout  -&gt; the observe -&gt; act -&gt; step -&gt; communicate loop (scan over time)
+    solvers  -&gt; from-scratch REINFORCE (one independent learner per agent)
+    storage  -&gt; save a run as a structured dict file
+    plotting -&gt; read those dict files and draw the standard figures
+
+The whole point of the design: environment actor i is bound 1:1 to agent i, each agent
+sees only its own measurement plus *delayed* messages from graph neighbours, and each
+agent trains its own policy — a decentralized, partially-observed cooperative setting.</pre></section><section><h2 id="coadapt-agent">coadapt.agent</h2><pre class='doc'>agent.py — N independent local policies, one per actor, with NO parameter sharing.
+
+Each agent is a small memoryless MLP:  obs -&gt; hidden (tanh) -&gt; action-distribution params.
+The obs an agent sees is its OWN measurement (from the env) concatenated with the DELAYED
+message from its parent (from the network). That concatenation is the only thing the policy
+ever sees — partial observability is therefore structural.
+
+How we keep N *independent* policies while staying fast on a GPU:
+  - We store all N policies as ONE pytree whose leaves have a leading agent axis [N, ...].
+    Agent i&#x27;s parameters are just the i-th slice of every leaf.
+  - `jax.vmap(single_policy_forward)(params, obs)` runs all N MLPs at once, each on its own
+    parameters and its own obs. Same math as a Python loop over agents, but vectorised.
+  - Because every agent has its own leaf slice, updating agent i never touches agent j
+    (guaranteed; there is no shared weight tensor). This is what &quot;strictly decentralized&quot;
+    means here, in contrast to the old shared-parameter IPPO.
+
+The `Agent(params, i)` handle is a thin convenience view for the experimenter / tests: it
+exposes agent i&#x27;s own parameters. The hot path uses the vmapped functions directly.</pre><div class="member"><h4><code>class Agent(self, agents, i)</code></h4><pre class='doc'>A read-only view of ONE agent inside the stacked bundle. For tests / introspection.
+
+`agents` is the stacked pytree; `i` is the agent index. `.policy` returns agent i&#x27;s own
+parameter pytree (its leaf slices), demonstrating that each agent&#x27;s policy is local.</pre><div class="method"><h5><code>forward(self, obs_i)</code></h5><pre class='doc'>Run just this agent&#x27;s policy on a single obs [obs_dim] -&gt; dist params.</pre></div></div><div class="member"><h4><code>act(agents, obs, key, action_space)</code></h4><pre class='doc'>All N agents act at once on their own obs (the decentralized-execution step).
+
+agents : stacked pytree, leaves [N, ...]
+obs    : [N, obs_dim]  each agent&#x27;s own (partial) observation
+returns:
+    actions      : env-native action array (shape depends on the space)
+    dist_params  : [N, param_size]  each agent&#x27;s raw distribution params (also the message)
+    logp         : [N]  log-prob of the action each agent took</pre></div><div class="member"><h4><code>forward(params, obs)</code></h4><pre class='doc'>One agent: obs [obs_dim] -&gt; action-distribution params [param_size].</pre></div><div class="member"><h4><code>init_agents(key, N, obs_dim, param_size, hidden=32)</code></h4><pre class='doc'>Build N INDEPENDENT policies as one stacked pytree with leading axis [N, ...].
+
+We split the key N ways and vmap init_params, so each agent gets its own random weights.</pre></div><div class="member"><h4><code>init_params(key, obs_dim, param_size, hidden=32)</code></h4><pre class='doc'>Random parameters for ONE agent&#x27;s MLP: obs_dim -&gt; hidden -&gt; param_size.
+Plain dict of arrays (a pytree). Small Glorot-ish init.</pre></div></section><section><h2 id="coadapt-env">coadapt.env</h2><pre class='doc'>The environment contract: EnvSpec + the base class every world implements.
+
+An environment here is ONLY the task/world dynamics:
+  - it holds the hidden target the team must match,
+  - it produces each actor&#x27;s own *internal measurement* (what agent i physically senses),
+  - it turns the agents&#x27; actions into a shared team reward.
+
+It does NOT handle communication — that is the job of network.py. Keeping the two apart is
+what makes &quot;partial observability lives in the network&quot; true and testable.
+
+The world is functional (JAX-friendly): reset/step take a key and a state and return new
+values instead of mutating anything, so we can `scan` over time and `vmap` over seeds.
+
+    reset(key)                -&gt; (measurement, world)
+    step(key, world, actions) -&gt; (measurement, world, reward, done, info)
+
+    measurement : float32 [N, meas_dim]   what each actor senses of ITSELF/the world
+    world       : a small frozen dataclass holding the hidden task state
+    reward      : scalar shared team reward in [0, 1]
+    actions     : shape depends on the action space (see spaces.py)</pre><div class="member"><h4><code>class Env</code></h4><pre class='doc'>Base world. Subclasses set `self.spec` and implement reset/step.</pre><div class="method"><h5><code>reset(self, key)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>step(self, key, world, actions)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class EnvSpec(self, num_agents: int, meas_dim: int, action_space: Any, horizon: int, jittable: bool = True) -&gt; None</code></h4><pre class='doc'>Everything a solver needs to know about a world without looking inside it.</pre></div></section><section><h2 id="coadapt-envs">coadapt.envs</h2><pre class='doc'>Concrete worlds, each implementing the Env contract in ../env.py.
+
+Stage 1 ships two:
+  relay_discrete  — discrete actions (the Phase-1 reference-tracking toy)
+  robot_consensus — continuous actions (a leader-follower platoon)
+
+Later stages add the checklist (multi-discrete) and coordination worlds.</pre></section><section><h2 id="coadapt-envs-relay_discrete">coadapt.envs.relay_discrete</h2><pre class='doc'>relay_discrete — the discrete reference-tracking world (the Phase-1 toy, in JAX).
+
+The story in one paragraph:
+  There is a hidden scalar target theta_t in [0,1] that the whole team must match. Only the
+  SOURCE actor (actor 0) senses theta_t directly. Every other actor senses only its own last
+  action. So a non-source actor can only learn theta_t from what its neighbours tell it
+  (handled by network.py) — and because messages are delayed, information about a drifting
+  target arrives late the further you are from the source. The team reward rewards everyone
+  for matching theta_t. When theta_t drifts (nu &gt; 0), distant actors chase a stale value and
+  the reward collapses. When theta_t is fixed (nu = 0), it is an easy static task (the control).
+
+This file owns ONLY the target, the drift, the per-actor measurement, and the reward. Who
+hears whom (and how stale) is network.py&#x27;s job.
+
+Action space: Discrete(K)  — each actor outputs an integer in {0..K-1}; a/(K-1) is its guess
+of theta_t in [0,1].</pre><div class="member"><h4><code>class RelayDiscreteEnv(self, N=8, K=5, horizon=60, nu=0.0, source=0)</code></h4><p class="nodoc">(no docstring)</p><div class="method"><h5><code>reset(self, key)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>step(self, key, world, actions)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class RelayWorld(self, theta: jax.Array, last_action: jax.Array, t: jax.Array) -&gt; None</code></h4><pre class='doc'>The hidden task state. A chex.dataclass so it is a JAX pytree we can scan over.</pre></div></section><section><h2 id="coadapt-envs-robot_consensus">coadapt.envs.robot_consensus</h2><pre class='doc'>robot_consensus — the continuous world (a leader-follower platoon).
+
+The story:
+  N robots on a line. The leader (actor 0) knows a target position ref. Every other robot
+  wants to sit at ref too, but only senses the robot ahead of it (through the network, so
+  possibly delayed). Actions are continuous positions in [low, high]. The reward is how
+  close the whole platoon is to ref. This is the continuous twin of relay_discrete: same
+  &quot;information arrives late down the line&quot; story, but with a continuous action so we exercise
+  the Box action space and a Gaussian policy.
+
+Owns ONLY the target, its drift, the per-robot measurement, and the reward. Communication
+(who senses whom, delayed) is network.py&#x27;s job.
+
+Action space: Box((1,), low, high) — each robot outputs its next position.</pre><div class="member"><h4><code>class RobotConsensusEnv(self, N=8, horizon=60, nu=0.0, source=0, low=-1.0, high=1.0)</code></h4><p class="nodoc">(no docstring)</p><div class="method"><h5><code>reset(self, key)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>step(self, key, world, actions)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class RobotWorld(self, ref: jax.Array, pos: jax.Array, t: jax.Array) -&gt; None</code></h4><pre class='doc'>RobotWorld(ref: jax.Array, pos: jax.Array, t: jax.Array)</pre></div></section><section><h2 id="coadapt-network">coadapt.network</h2><pre class='doc'>network.py — the communication layer, and the ONLY place partial observability lives.
+
+What this module does:
+  - builds a communication graph over the N actors (line / ring / star / grid / tree),
+  - from a chosen source, computes each actor&#x27;s PARENT (the neighbour one hop toward the
+    source) and DISTANCE (hops to the source),
+  - keeps a delay buffer of recent MESSAGES so that what an actor hears from its neighbour
+    is `d` rounds stale (messages arrive late; information from far away arrives later),
+  - exposes the two pings the plan requires:
+        ping_channel(net, i)  -&gt; what agent i is ALLOWED to hear (delayed neighbour message)
+        ping_truth(net,...)   -&gt; ground truth, for the experimenter&#x27;s logs/plots ONLY.
+
+A &quot;message&quot; from actor j is the concatenation of:
+    [ state-feature(j) , action-distribution-params(j) ]
+i.e. what j did (its normalized action) and how j&#x27;s policy is currently behaving. Agents
+communicate BOTH, per the design. Messages are compact float vectors so the delay buffer
+stays small.
+
+The key modelling choice (kept simple on purpose): an actor&#x27;s channel observation is the
+delayed message of its PARENT. On a line this reproduces the classic result that information
+about a change is stale by ~ distance x (1 + delay) — the &quot;information-arrival wall&quot;. The
+source has no parent, so it hears nothing over the channel (it already senses the target).</pre><div class="member"><h4><code>class NetState(self, parent: jax.Array, dist: jax.Array, buffer: jax.Array) -&gt; None</code></h4><pre class='doc'>Everything about communication. The static graph fields never change during a run;
+only `buffer` advances each round. Kept in one pytree so it scans cleanly.</pre></div><div class="member"><h4><code>class Network(self, N, action_space, topology=&#x27;line&#x27;, source=0, delay=0)</code></h4><pre class='doc'>Holds the graph shape + message size and knows how to build/advance NetState.
+
+`msg_dim = state_feature_size + action_param_size`. We fix it at construction so the
+delay buffer has a static shape (required by JAX).</pre><div class="method"><h5><code>init_state(self)</code></h5><pre class='doc'>A fresh NetState with an empty (zero) message buffer.</pre></div><div class="method"><h5><code>make_message(self, action_feature, action_params)</code></h5><pre class='doc'>Pack one round of messages: [N, msg_dim] = concat(feature, dist-params).</pre></div><div class="method"><h5><code>ping_channel(self, net)</code></h5><pre class='doc'>What every agent is ALLOWED to hear this round: the DELAYED message of its parent.
+
+Returns [N, msg_dim]. The source hears a zero message (it has no parent / no need).
+This is the only communication an agent&#x27;s observation may use — enforced by tests.</pre></div><div class="method"><h5><code>ping_truth(self, net, message)</code></h5><pre class='doc'>GROUND TRUTH for the experimenter only: the *current* (undelayed) message of
+every actor. Never wire this into an agent&#x27;s observation — it would erase partial
+observability. Used by storage/plotting to see what actually happened.</pre></div><div class="method"><h5><code>push(self, net, message)</code></h5><pre class='doc'>Advance the delay buffer by inserting this round&#x27;s message at the front and
+dropping the oldest. buffer[0] is newest; buffer[delay] is `delay` rounds old.</pre></div></div></section><section><h2 id="coadapt-plotting">coadapt.plotting</h2><pre class='doc'>plotting.py — the plotting harness: read stored run dicts and draw standard figures.
+
+This module is a PURE CONSUMER of storage.py output. It never runs a simulation; it only
+turns saved numbers into pictures. That separation means a figure can always be regenerated
+from a saved run without recomputing anything.
+
+Each function takes a loaded run dict (see storage.load_run) and an output path, draws one
+sensible figure, and returns the path written.</pre><div class="member"><h4><code>plot_error_by_distance(run, path)</code></h4><pre class='doc'>Per-agent tracking error vs hops-from-source (the information-arrival wall).
+Expects curves[&#x27;error_by_distance&#x27;] = [max_dist+1] and curves[&#x27;dist&#x27;] optional.</pre></div><div class="member"><h4><code>plot_learning_curve(run, path)</code></h4><pre class='doc'>A learning curve: mean per-step team reward vs iteration, with random/oracle lines
+if they were recorded in metrics. `run` is a loaded run dict.</pre></div><div class="member"><h4><code>plot_surface_3d(run, path)</code></h4><pre class='doc'>3-D collapse surfaces: z = achievable (oracle) reward over (delay, nu), one subplot
+per N. Shows how the surface sinks as the network grows — the information-arrival wall.
+
+Expects curves[&#x27;delays&#x27;], curves[&#x27;nus&#x27;], and one Z array per N named &#x27;oracle_N&lt;k&gt;&#x27; of
+shape [len(nus), len(delays)]. config[&#x27;Ns&#x27;] lists the N values (subplot order).</pre></div><div class="member"><h4><code>plot_sweep(run, path)</code></h4><pre class='doc'>Consolidated sweep figure: mean per-step team reward vs N, one line per
+(condition, solver). Expects curves[&#x27;N&#x27;] and curves[&#x27;&lt;condition&gt;_&lt;solver&gt;&#x27;] arrays.
+`run[&#x27;config&#x27;][&#x27;series&#x27;]` lists the (condition, solver) keys to draw.</pre></div></section><section><h2 id="coadapt-rollout">coadapt.rollout</h2><pre class='doc'>rollout.py — the one loop that runs a whole episode: observe -&gt; act -&gt; step -&gt; communicate.
+
+Each round, for every agent i at once (vmapped over the agent axis):
+  1. observe : obs_i = own measurement (from env)  ++  delayed parent message (from network)
+  2. act     : actions, dist_params, logp = agents act on their obs
+  3. step    : env turns actions into the next world + the shared team reward
+  4. commun. : pack this round&#x27;s messages and push them into the network&#x27;s delay buffer
+
+We `scan` over time (one compiled loop) and `vmap` over seeds (many episodes in parallel).
+`horizon` and `n_seeds` are arguments, so any run can use an arbitrary episode length and an
+arbitrary number of seeds — this is what makes the harness scale on a GPU.
+
+A Traj bundles the per-round records we need for learning and for metrics:
+    obs   [T, N, obs_dim]   actions [T, N, ...]   logp [T, N]
+    reward[T]               per_actor_error [T, N]   dist [T, N] (hops to source, constant)</pre><div class="member"><h4><code>obs_dim(env, net)</code></h4><pre class='doc'>The width of an agent&#x27;s observation vector = own measurement + one parent message.</pre></div><div class="member"><h4><code>observation(env_meas, channel_msg)</code></h4><pre class='doc'>Assemble each agent&#x27;s observation: own measurement ++ delayed parent message.
+This is the ONLY function that decides what a policy sees, so partial observability is
+localized here and in network.ping_channel.</pre></div><div class="member"><h4><code>rollout(env, net, agents, key, horizon=None)</code></h4><pre class='doc'>Run ONE episode. Returns a Traj (dict of [T, ...] arrays).</pre></div><div class="member"><h4><code>rollout_batch(env, net, agents, key, n_seeds, horizon=None)</code></h4><pre class='doc'>Run `n_seeds` independent episodes in parallel (vmap over seeds).
+Returns a Traj with a leading seed axis: [S, T, ...] (dist stays [N]).</pre></div></section><section><h2 id="coadapt-solvers">coadapt.solvers</h2><pre class='doc'>Solvers: things that learn a policy for the N agents, and reference bounds.
+
+Every learning solver is a MODULE exposing the same two entry points, so the runner and the
+comparison script can treat them uniformly and a new baseline plugs in by adding one line
+to SOLVERS below:
+
+    solve(env, net, key, *, n_seeds, horizon, n_iters, **hp)
+        -&gt; {&quot;return_curve&quot;: [...], &quot;final_return&quot;: float, ...}
+    default_hparams(env_name) -&gt; dict     # sensible per-env hyperparameters
+
+Learning solvers (each an independent learner PER AGENT, no parameter sharing):
+    reinforce  — vanilla policy gradient (baseline of baselines)
+    ppo        — clipped surrogate + per-agent critic + GAE
+    grpo       — critic-free, group-relative advantage over the seed batch
+    trpo       — KL-constrained natural-gradient step (conjugate gradient + line search)
+    recurrent  — PPO whose policy carries its OWN GRU hidden state (a belief over stale
+                 messages); self-contained, does not touch agent.py
+
+Reference bounds (not learners): random floor and oracle ceiling, in random_oracle.py.</pre></section><section><h2 id="coadapt-solvers-common">coadapt.solvers.common</h2><pre class='doc'>common.py — shared building blocks for the from-scratch solvers.
+
+Kept in one place so every solver (ppo, grpo, trpo, recurrent) reads the same way and we do
+not repeat the returns / GAE / Adam code. Nothing here touches the environment or the agent
+definition — these are pure array helpers.</pre><div class="member"><h4><code>actor_params_all(actor, obs)</code></h4><pre class='doc'>Run every agent&#x27;s actor over a batched obs [S,T,N,obs_dim] -&gt; dist params [S,T,N,P].
+vmap innermost over the agent axis, then over T, then over S.</pre></div><div class="member"><h4><code>adam_init(params)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>adam_step(params, grads, m, v, t, lr, b1=0.9, b2=0.999, eps=1e-08)</code></h4><pre class='doc'>One Adam update over a whole pytree (per-parameter, hence per-agent).</pre></div><div class="member"><h4><code>critic_values_all(critic, obs)</code></h4><pre class='doc'>Run every agent&#x27;s critic over obs [S,T,N,obs_dim] -&gt; values [S,T,N].</pre></div><div class="member"><h4><code>discounted_returns(rewards, gamma)</code></h4><pre class='doc'>rewards [S, T] -&gt; discounted-to-go G [S, T] (reverse scan over time).</pre></div><div class="member"><h4><code>final_return(curve, n_iters)</code></h4><pre class='doc'>Mean per-step team reward over the last 10% of iterations (same metric for all
+solvers, so the comparison table is apples-to-apples).</pre></div><div class="member"><h4><code>gae(rewards, values, gamma, lam)</code></h4><pre class='doc'>Generalized Advantage Estimation.
+
+rewards [S, T]        shared team reward
+values  [S, T, N]     per-agent value estimates
+returns adv [S, T, N], ret [S, T, N]  (ret = adv + values, the critic target)</pre></div><div class="member"><h4><code>standardize_per_agent(adv)</code></h4><pre class='doc'>Zero-mean/unit-std per agent over the (seed, time) batch — stabilizes the gradient.</pre></div></section><section><h2 id="coadapt-solvers-grpo">coadapt.solvers.grpo</h2><pre class='doc'>grpo.py — Group Relative Policy Optimization, from scratch, per agent.
+
+GRPO is PPO WITHOUT a critic. Instead of learning a value baseline, it uses the batch of
+parallel episodes as a &quot;group&quot;: an agent&#x27;s advantage for an episode is its return minus the
+group mean, divided by the group std. Our rollout already runs `n_seeds` episodes in
+parallel, so the group is free — this makes GRPO the cheapest of the strong baselines here
+(no second network to train).
+
+Same as ppo.py otherwise: independent per-agent actors (no parameter sharing), a clipped
+surrogate, several epochs per batch, and greedy evaluation.
+
+The advantage is per-EPISODE (one number per seed per agent), broadcast across time, which is
+the group-relative signal REINFORCE-with-a-mean-baseline lacks the normalization of.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, clip=0.2, epochs=4, ent_coef=0.01, hidden=64)</code></h4><pre class='doc'>Train N independent GRPO agents. Returns {actor, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-solvers-ppo">coadapt.solvers.ppo</h2><pre class='doc'>ppo.py — from-scratch PPO, one INDEPENDENT learner per agent.
+
+Same decentralized setup as reinforce.py (each agent has its own actor, no parameter
+sharing), but with the three things that make PPO strong and stable:
+  1. a per-agent CRITIC (a second MLP, reusing agent.forward) that estimates each agent&#x27;s
+     value, giving a low-variance advantage via GAE,
+  2. a CLIPPED surrogate objective so each update cannot move the policy too far,
+  3. several epochs of minibatch-free full-batch updates per collected rollout.
+
+Everything is vmapped over the agent axis, so the N critics/actors are independent but run in
+one call. We reuse agent.py&#x27;s MLP for BOTH the actor (outputs action-dist params) and the
+critic (outputs a single value) — the critic is just an MLP with param_size = 1. This keeps
+the change confined to solvers/ (agent.py is untouched).
+
+Evaluation metric (`final_return`) uses GREEDY actions (argmax / distribution mean) so the
+reported number reflects the learned policy without exploration noise — this is what lets
+PPO get close to the oracle ceiling.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent PPO agents. Returns {actor, critic, return_curve, final_return}.
+return_curve[it] is the GREEDY mean per-step team reward (comparable to oracle/random).</pre></div></section><section><h2 id="coadapt-solvers-random_oracle">coadapt.solvers.random_oracle</h2><pre class='doc'>random_oracle.py — reference policies that bound every result.
+
+  random_return : uniform-random actions. The floor any learner should beat.
+  oracle_return : the best simple decentralized policy for the relay task — copy the
+                  freshest thing you can about the target. On the relay worlds this is the
+                  &quot;copy your delayed parent, or use the target if you are the source&quot; rule.
+                  It is the achievable ceiling given the staleness in the channel, so it
+                  shows how much of the collapse is the SETTING (not the learner).
+
+Both return the mean per-step team reward, averaged over seeds — directly comparable to
+REINFORCE&#x27;s return_curve entries.</pre><div class="member"><h4><code>oracle_return(env, net, key, n_seeds=16, horizon=None)</code></h4><pre class='doc'>Copy-the-freshest-target rule. obs = [own meas (meas_dim), channel msg (msg_dim)].
+For the relay worlds: measurement[:,0]=is_source, measurement[:,1]=target if source.
+The channel message&#x27;s first `feature_size` slots = parent&#x27;s normalized action.</pre></div><div class="member"><h4><code>random_return(env, net, key, n_seeds=16, horizon=None)</code></h4><p class="nodoc">(no docstring)</p></div></section><section><h2 id="coadapt-solvers-recurrent">coadapt.solvers.recurrent</h2><pre class='doc'>recurrent.py — PPO with a self-contained per-agent GRU (a belief over stale messages).
+
+This is the partial-observability baseline. Memoryless policies cannot integrate DELAYED
+messages into an estimate of the moving target, so they hit a structural ceiling below the
+oracle. A recurrent policy carries a hidden state through time, letting each agent build a
+belief from the history of its own (stale) observations — the standard POMDP remedy.
+
+Constraint honored: the recurrence lives ENTIRELY inside this solver. It defines its own GRU
+parameters and its own rollout; it does NOT modify agent.py or the environment. The problem
+setup (env, network, obs) is unchanged — only the policy that consumes the obs has memory.
+
+Each agent has its OWN GRU + heads (no parameter sharing), all stacked on a leading [N,...]
+axis and vmapped, exactly like the memoryless agents. We reuse the environment/network step
+functions but run our own scan so we can thread the hidden state.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, lam=0.95, clip=0.2, epochs=4, ent_coef=0.01, vf_coef=0.5, hidden=64)</code></h4><pre class='doc'>Train N independent recurrent-PPO agents. Returns {agents, return_curve, final_return}.
+Actor and critic share the GRU trunk (one net per agent with two heads).</pre></div></section><section><h2 id="coadapt-solvers-reinforce">coadapt.solvers.reinforce</h2><pre class='doc'>reinforce.py — REINFORCE written from scratch, one INDEPENDENT learner per agent.
+
+No RL library. The only borrowed machinery is `jax.grad` for autodiff; the algorithm
+(returns, baseline, loss, Adam update) is all here in plain code so the flow is readable.
+
+Why &quot;one independent learner per agent&quot;:
+  - The reward is a shared team scalar (cooperative task), so at time t every agent sees the
+    same reward r_t. We form the discounted return G_t from that shared reward.
+  - But each agent has its OWN policy parameters and its OWN log-probs. Agent i&#x27;s loss uses
+    only agent i&#x27;s log-probs and its own baseline; we take the gradient of agent i&#x27;s loss
+    w.r.t. agent i&#x27;s parameters ONLY. There is no pooling of gradients across agents.
+  - Concretely: we build a per-agent loss, then `jax.grad` w.r.t. the stacked agent pytree.
+    Because agent i&#x27;s loss depends only on agent i&#x27;s leaves, the gradient for agent j&#x27;s
+    leaves comes only from agent j — the learners are independent, just computed in one
+    vectorised call.
+
+Optimizer: plain Adam, hand-coded, with per-parameter moment estimates stored alongside the
+policy parameters (same pytree shape).</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><pre class='doc'>Sensible hyperparameters for this env (falls back to the discrete defaults).</pre></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, lr=0.003, gamma=0.98, hidden=32, ent_coef=0.01)</code></h4><pre class='doc'>Train N independent REINFORCE agents on `env` communicating over `net`.
+
+Returns {&quot;agents&quot;, &quot;return_curve&quot;, &quot;final_return&quot;} where return_curve[it] is the mean
+per-step team reward at iteration it (so it is comparable to the random/oracle baselines).</pre></div></section><section><h2 id="coadapt-solvers-trpo">coadapt.solvers.trpo</h2><pre class='doc'>trpo.py — Trust Region Policy Optimization, from scratch, per agent.
+
+TRPO takes the largest policy step that stays within a KL &quot;trust region&quot; of the current
+policy. Instead of a clipped surrogate (PPO) it solves, each iteration:
+
+    maximize   surrogate advantage
+    subject to mean_KL(old || new) &lt;= delta
+
+via the natural gradient:  step direction = F^{-1} g, where g is the policy-gradient and F is
+the Fisher information matrix. We never form F; we solve `F x = g` with CONJUGATE GRADIENT
+using Fisher-vector products (F v = grad of the KL-gradient dotted with v). A backtracking
+LINE SEARCH then scales the step so the KL constraint holds and the surrogate improves.
+
+We keep a per-agent CRITIC (like PPO) for a GAE advantage. The TRPO machinery (CG, FVP, line
+search) is applied to the ENTIRE stacked actor pytree at once; because each agent&#x27;s loss and
+KL depend only on its own parameters, the natural-gradient step is block-diagonal across
+agents — i.e. still independent learners, computed together.
+
+This is the heaviest baseline; kept as readable as the math allows, with each step named.</pre><div class="member"><h4><code>default_hparams(env_name)</code></h4><p class="nodoc">(no docstring)</p></div><div class="member"><h4><code>solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, gamma=0.98, lam=0.95, delta=0.01, cg_iters=10, vf_lr=0.003, vf_epochs=4, hidden=64)</code></h4><pre class='doc'>Train N independent TRPO agents. Returns {actor, critic, return_curve, final_return}.</pre></div></section><section><h2 id="coadapt-spaces">coadapt.spaces</h2><pre class='doc'>Action spaces and their probability distributions.
+
+Each space knows three things so that a solver never has to special-case the action type:
+
+    param_size          how many numbers a policy must output per agent (the head width)
+    sample(params,key)  draw an action from the distribution described by `params`
+    log_prob(params,a)  log-probability of action `a`
+    entropy(params)     entropy of the distribution (used to encourage exploration)
+
+`params` is always a *flat* float vector (the raw output of a per-agent MLP head). Each
+space reshapes it internally, so the policy network is just `Linear(hidden -&gt; param_size)`
+regardless of the action type. All methods work with arbitrary leading batch dimensions
+(e.g. [N, param_size] for N agents, or [S, T, N, param_size] for a batched rollout).</pre><div class="member"><h4><code>class Box(self, shape: tuple, low: float, high: float) -&gt; None</code></h4><pre class='doc'>Continuous action, diagonal Gaussian. params = [mean(D), log_std(D)] flattened.
+
+Actions are squashed into [low, high] with a tanh so the policy cannot run off to
+infinity; log_prob includes the tanh change-of-variables correction.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class Discrete(self, n: int) -&gt; None</code></h4><pre class='doc'>One categorical choice in {0, ..., n-1}. params = logits of length n.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div><div class="member"><h4><code>class MultiDiscrete(self, nvec: tuple) -&gt; None</code></h4><pre class='doc'>F independent categorical choices, each in {0, ..., K-1}.
+
+We only need the *rectangular* case (every factor has the same number of options K),
+which keeps the parameters a single [..., F, K] array — required for JAX. `nvec` is
+kept for readability/introspection but must be uniform.</pre><div class="method"><h5><code>entropy(self, params)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>feature(self, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>log_prob(self, params, action)</code></h5><p class="nodoc">(no docstring)</p></div><div class="method"><h5><code>sample(self, params, key)</code></h5><p class="nodoc">(no docstring)</p></div></div></section><section><h2 id="coadapt-storage">coadapt.storage</h2><pre class='doc'>storage.py — the storage harness: save/load a run as ONE structured dict file.
+
+Every experiment is stored the same way so results are machine-readable and comparable, and
+so plotting.py never has to know how a run was produced. The schema is fixed:
+
+    {
+      &quot;config&quot;:  {...},    # what was run (env, solver, N, seeds, horizon, hyperparams)
+      &quot;metrics&quot;: {...},     # scalar summary numbers (final_return, random, oracle, ...)
+      &quot;curves&quot;:  {...},     # 1-D arrays over iterations/agents (return_curve, error_by_dist)
+      &quot;meta&quot;:    {...},     # free-form notes (git-free: timestamp passed in, versions, ...)
+    }
+
+Small scalars/lists live in a human-readable JSON; any bulky arrays go in a sidecar .npz so
+the JSON stays readable. `load_run` stitches them back into one dict.</pre><div class="member"><h4><code>load_run(path)</code></h4><pre class='doc'>Read back a run dict saved by save_run, resolving any .npz-backed arrays.</pre></div><div class="member"><h4><code>save_run(path, run)</code></h4><pre class='doc'>Write a run dict to `path` (a .json). Big arrays go to `path`-with-.npz.
+
+`run` must have the four top-level sections; missing ones default to {}.
+Returns the json path written.</pre></div></section></div>
+<footer>docs generated from source &middot; coadapt-marl</footer>
+</main>
+</body></html>

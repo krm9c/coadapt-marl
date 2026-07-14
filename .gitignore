@@ -1,0 +1,11 @@
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# jax / os
+.DS_Store
+
+# do NOT ignore results/ or docs/ — they are published on purpose

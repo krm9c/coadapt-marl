@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — coadapt-marl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<input type="checkbox" id="navtoggle" hidden>
+<label for="navtoggle" class="sidebar-toggle" aria-label="menu">&#9776;</label>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-name">coadapt-marl</div>
+    <div class="sidebar-title">Decentralized multi-agent RL<br>under partial observability</div>
+  </div>
+  <nav class="sidebar-nav"><a class="active" href="index.html">Home</a><a class="" href="api.html">API reference</a><a class="" href="guide_usage.html">Using the code</a><a class="" href="guide_scripts.html">Scripts</a><a class="" href="guide_results.html">Results</a><a class="" href="guide_solvers.html">New solver</a><a class="" href="guide_environments.html">New environment</a></nav>
+  <div class="sidebar-foot">
+    <a href="https://github.com/krm9c/coadapt-marl">GitHub repo</a>
+  </div>
+</aside>
+<main><div class="content">
+<h1>coadapt-marl</h1>
+<p><b>A small, readable, decentralized multi-agent RL harness under partial observability.</b>
+Each environment is a world of <b>N actors</b>; the agent setup is <b>N independent local
+policies</b>, bound one-to-one to the actors. Every agent sees only its own measurement plus
+<b>delayed</b> messages relayed from its graph neighbours — so information about a moving
+target arrives later the farther an agent is from the source, and coordination collapses (the
+<b>information-arrival wall</b>).</p>
+
+<h2>The pipeline</h2>
+<pre><code>spaces  -> action types (Discrete / MultiDiscrete / Box)
+env     -> the Env contract + EnvSpec
+envs/   -> the N-actor worlds (task state, per-actor measurement, team reward)
+network -> the communication layer: who hears whom, and how stale (partial observability)
+agent   -> N independent local policies (no parameter sharing)
+rollout -> the observe -> act -> step -> communicate loop (scan over time, vmap over seeds)
+solvers -> from-scratch learners (reinforce, ppo, grpo, trpo, recurrent)
+storage -> save a run as a structured dict file
+plotting-> read those files and draw the standard figures</code></pre>
+
+<h2>Quick start</h2>
+<pre><code>pip install -r requirements.txt
+python3 -m pytest tests/ -q                         # fast, pure JAX/CPU
+
+bash examples/01_train_single.sh   relay_discrete ppo 300
+bash examples/04_compare_solvers.sh 300 16          # all solvers -> comparison table</code></pre>
+
+<h2>Where to go next</h2>
+<ul>
+<li><a href="guide_usage.html">Using the code</a> — the environments, solvers, entry points.</li>
+<li><a href="guide_scripts.html">Scripts reference</a> — every script and all its flags.</li>
+<li><a href="guide_results.html">Results</a> — output layout, file schema, reading figures.</li>
+<li><a href="guide_solvers.html">Create a new solver</a> — the plug-in interface.</li>
+<li><a href="guide_environments.html">Create a new environment</a> — the Env contract.</li>
+<li><a href="api.html">API reference</a> — every function, from the source.</li>
+</ul>
+</div>
+<footer>docs generated from source &middot; coadapt-marl</footer>
+</main>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New solver — coadapt-marl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<input type="checkbox" id="navtoggle" hidden>
+<label for="navtoggle" class="sidebar-toggle" aria-label="menu">&#9776;</label>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-name">coadapt-marl</div>
+    <div class="sidebar-title">Decentralized multi-agent RL<br>under partial observability</div>
+  </div>
+  <nav class="sidebar-nav"><a class="" href="index.html">Home</a><a class="" href="api.html">API reference</a><a class="" href="guide_usage.html">Using the code</a><a class="" href="guide_scripts.html">Scripts</a><a class="" href="guide_results.html">Results</a><a class="active" href="guide_solvers.html">New solver</a><a class="" href="guide_environments.html">New environment</a></nav>
+  <div class="sidebar-foot">
+    <a href="https://github.com/krm9c/coadapt-marl">GitHub repo</a>
+  </div>
+</aside>
+<main><div class="content">
+<h1>Create a new solver</h1>
+<p>A solver is a module in <code>src/coadapt/solvers/</code> exposing two functions. Add it to
+the registry and it appears in <code>scripts/run.py</code> and <code>scripts/compare.py</code>
+automatically.</p>
+
+<h2>The interface</h2>
+<pre><code>def default_hparams(env_name):
+    "Return a dict of sensible per-env hyperparameters."
+    return dict(lr=3e-3, gamma=0.98, ...)
+
+def solve(env, net, key, *, n_seeds=16, horizon=None, n_iters=200, **hp):
+    "Train and return {'return_curve': [...], 'final_return': float, ...}."
+    ...</code></pre>
+
+<h2>What you get to reuse</h2>
+<ul>
+<li><code>coadapt.agent.init_agents / act</code> — N independent MLP policies as a stacked
+pytree (vmap over the agent axis = N independent learners).</li>
+<li><code>coadapt.rollout.rollout_batch</code> — collect <code>n_seeds</code> episodes; returns
+obs / actions / logp / reward arrays.</li>
+<li><code>coadapt.solvers.common</code> — GAE, discounted returns, per-agent Adam, batched
+forward helpers.</li>
+<li><code>env.spec.action_space</code> — <code>log_prob</code>, <code>entropy</code>,
+<code>sample</code> work for Discrete / MultiDiscrete / Box, so your loss is action-agnostic.</li>
+</ul>
+
+<h2>Register it</h2>
+<pre><code># src/coadapt/solvers/__init__.py
+from . import mymethod
+SOLVERS = { ..., "mymethod": mymethod }</code></pre>
+
+<h2>The constraint</h2>
+<p>Solvers may add machinery inside <code>solvers/</code> (even recurrence — see
+<code>recurrent.py</code>, which owns its own GRU without touching <code>agent.py</code>). The
+environments, network, and agent contract stay fixed, so every solver is compared on the same
+problem.</p>
+</div>
+<footer>docs generated from source &middot; coadapt-marl</footer>
+</main>
+</body></html>
