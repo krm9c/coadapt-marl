@@ -8,4 +8,5 @@ __pycache__/
 # jax / os
 .DS_Store
 
-# do NOT ignore results/ or docs/ — they are published on purpose
+unverified/
+i do NOT ignore results/ or docs/ — they are published on purpose
