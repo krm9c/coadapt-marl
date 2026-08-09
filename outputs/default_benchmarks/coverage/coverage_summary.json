@@ -1,0 +1,79 @@
+{
+  "by_change_type": {
+    "area_expansion": {
+      "fraction_recovered_local": 1.0,
+      "mean_fraction_recovery_time_local": 28.666666666666668,
+      "mean_fraction_shock_local": 0.38687787376543953,
+      "mean_newly_introduced_free_cells": 350.0,
+      "mean_normalized_intensity": 0.4166666666666667,
+      "mean_peak_drop_local": 0.38687787376543953,
+      "mean_raw_intensity": 7.333333333333333,
+      "mean_time_to_cover_new_area_local": 51.333333333333336,
+      "n_distinct_intensities": 3,
+      "n_fraction_applicable_local": 3,
+      "n_seeds": 3,
+      "within_type_association_note": "diagnostic per-type association (n small)",
+      "within_type_pearson_intensity_vs_drop": 0.9991924996578947,
+      "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+    },
+    "comm_degradation": {
+      "fraction_recovered_local": null,
+      "mean_fraction_recovery_time_local": null,
+      "mean_normalized_intensity": 0.7491191223783976,
+      "mean_peak_drop_local": -0.007500000000000062,
+      "mean_raw_intensity": -0.11272021940540057,
+      "n_distinct_intensities": 3,
+      "n_fraction_applicable_local": 0,
+      "n_seeds": 3,
+      "within_type_association_note": "diagnostic per-type association (n small)",
+      "within_type_pearson_intensity_vs_drop": null,
+      "within_type_spearman_intensity_vs_drop": null
+    },
+    "obstacle": {
+      "fraction_recovered_local": null,
+      "mean_fraction_recovery_time_local": null,
+      "mean_normalized_intensity": 0.25,
+      "mean_peak_drop_local": -0.0020535060752452003,
+      "mean_raw_intensity": 28.0,
+      "n_distinct_intensities": 3,
+      "n_fraction_applicable_local": 0,
+      "n_seeds": 3,
+      "within_type_association_note": "diagnostic per-type association (n small)",
+      "within_type_pearson_intensity_vs_drop": 0.9995096052027211,
+      "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+    },
+    "robot_addition": {
+      "fraction_recovered_local": null,
+      "mean_fraction_recovery_time_local": null,
+      "mean_normalized_intensity": 0.6666666666666666,
+      "mean_peak_drop_local": -0.007500000000000062,
+      "mean_raw_intensity": 3.0,
+      "n_distinct_intensities": 2,
+      "n_fraction_applicable_local": 0,
+      "n_seeds": 3,
+      "within_type_association_note": "insufficient distinct intensities (<3) for within-type association",
+      "within_type_pearson_intensity_vs_drop": null,
+      "within_type_spearman_intensity_vs_drop": null
+    },
+    "sensor_degradation": {
+      "fraction_recovered_local": null,
+      "mean_fraction_recovery_time_local": null,
+      "mean_normalized_intensity": 0.39090346469755793,
+      "mean_peak_drop_local": -0.0008333333333333526,
+      "mean_raw_intensity": -0.0704548267651221,
+      "n_distinct_intensities": 3,
+      "n_fraction_applicable_local": 0,
+      "n_seeds": 3,
+      "within_type_association_note": "diagnostic per-type association (n small)",
+      "within_type_pearson_intensity_vs_drop": 0.6210397373275547,
+      "within_type_spearman_intensity_vs_drop": 0.8660254037844387
+    }
+  },
+  "pooled_association_secondary": {
+    "basis": "normalized_intensity only; area_expansion excluded (denominator shock)",
+    "n": 12,
+    "pearson_normalized_intensity_vs_peak_drop_local": -0.2320926407200087,
+    "spearman_normalized_intensity_vs_peak_drop_local": -0.27959351782769853,
+    "status": "SECONDARY/diagnostic only; NOT a primary cross-type association"
+  }
+}

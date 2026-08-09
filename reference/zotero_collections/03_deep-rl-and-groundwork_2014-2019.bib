@@ -1,0 +1,257 @@
+% Zotero collection: 03_deep-rl-and-groundwork_2014-2019 (30 entries)
+% Deep RL & modern groundwork: recurrent/variational deep POMDP RL, first POMDP-RL sample-complexity theory, networked actor-critic, co-learning non-stationarity, age-of-information & fundamental limits.
+% Import: File -> Import -> this file -> new collection. PDFs attach from absolute file paths.
+
+@inproceedings{zhang2018icml,
+  author    = {Zhang, Kaiqing and Yang, Zhuoran and Liu, Han and Zhang, Tong and Ba\c{s}ar, Tamer},
+  title     = {Fully Decentralized Multi-Agent Reinforcement Learning with Networked Agents},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {80}, pages = {5872--5881}, year = {2018},
+  note      = {PDF: papers/zhang_2018.pdf. PMLR v80:zhang18n; arXiv:1802.08757. Relevance: canonical consensus-based decentralized actor-critic, private rewards, TIME-VARYING comm graph; ASSUMES full global-state observability + stationarity; only a.s. asymptotic convergence (Thm 4.6), no rate. The baseline this project departs from.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_2018.pdf:application/pdf},
+}
+
+@article{zhang2018batch,
+  author  = {Zhang, Kaiqing and Yang, Zhuoran and Liu, Han and Zhang, Tong and Ba\c{s}ar, Tamer},
+  title   = {Finite-Sample Analysis for Decentralized Batch Multi-Agent Reinforcement Learning with Networked Agents},
+  journal = {arXiv preprint arXiv:1812.02783}, year = {2018},
+  note    = {PDF: papers/zhangbatch_2018.pdf. arXiv:1812.02783. Relevance: first finite-sample bound for decentralized batch fitted-Q on networked agents (Thm 4.5, O(1/sqrt(T)) statistical + consensus floor); full obs, stationary, offline.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhangbatch_2018.pdf:application/pdf},
+}
+
+@article{hernandezleal2017,
+  author  = {Hernandez-Leal, Pablo and Kaisers, Michael and Baarslag, Tim and Munoz de Cote, Enrique},
+  title   = {A Survey of Learning in Multiagent Environments: Dealing with Non-Stationarity},
+  journal = {arXiv preprint arXiv:1707.09183}, year = {2017},
+  note    = {PDF: papers/hernandezleal_2017.pdf. arXiv:1707.09183. Relevance: canonical taxonomy of OPPONENT-induced non-stationarity (ignore/forget/respond/learn-models/theory-of-mind). Names but does NOT formalize the env-drift vs co-learning-drift attribution problem; stationary env assumed.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/hernandezleal_2017.pdf:application/pdf},
+}
+
+@inproceedings{foerster2018,
+  author    = {Foerster, Jakob and Chen, Richard Y. and Al-Shedivat, Maruan and Whiteson, Shimon and Abbeel, Pieter and Mordatch, Igor},
+  title     = {Learning with Opponent-Learning Awareness},
+  booktitle = {Proceedings of the 17th International Conference on Autonomous Agents and MultiAgent Systems (AAMAS)},
+  pages     = {122--130}, year = {2018},
+  note      = {PDF: papers/foerster_2018.pdf. IFAAMAS. Relevance: originating opponent-shaping (LOLA); differentiates through opponent learning step; TFT/cooperation emerges in IPD. White-box/estimated opponent policy, stationary game, NO convergence guarantee.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/foerster_2018.pdf:application/pdf},
+}
+
+@inproceedings{ortner2019,
+  author    = {Ortner, Ronald and Gajane, Pratik and Auer, Peter},
+  title     = {Variational Regret Bounds for Reinforcement Learning},
+  booktitle = {Proceedings of the 35th Conference on Uncertainty in Artificial Intelligence (UAI)}, year = {2019},
+  note      = {PDF: papers/ortner2019.pdf. arXiv:1905.05857. Relevance: foundational VARIATION-BUDGET dynamic regret O((V_r+V_p)^{1/3} T^{2/3} DS sqrt(A)) (Thm 3, p.4) for gradual+abrupt drift. Does not observe drift but REQUIRES the variation budget as input. Single-agent, full obs, tabular.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/ortner2019.pdf:application/pdf},
+}
+
+@inproceedings{arabneydi2015,
+  author = {Arabneydi, Jalal and Mahajan, Aditya},
+  title  = {Reinforcement Learning in Decentralized Stochastic Control Systems with Partial History Sharing},
+  booktitle = {Proceedings of the American Control Conference (ACC)}, year = {2015},
+  note   = {PDF: papers/nayyar_2020_rl.pdf (Arabneydi-Mahajan ACC paper). arXiv:2012.02051. NEAR-MISS (common-information line): delayed/partial SHARING reduced to a centralized POMDP; exponential finite-state approx, RL converges to eps-team-optimal. MISSING: COOPERATIVE team (not equilibrium among strategic learners); leans on common-information reduction.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/nayyar_2020_rl.pdf:application/pdf},
+}
+
+@inproceedings{mertikopoulos2018,
+  author = {Mertikopoulos, Panayotis and Papadimitriou, Christos and Piliouras, Georgios},
+  title  = {Cycles in Adversarial Regularized Learning},
+  booktitle = {Proceedings of the 29th ACM-SIAM Symposium on Discrete Algorithms (SODA)}, pages = {2703--2717}, year = {2018},
+  note   = {PDF: papers/mertikopoulos_2018.pdf. arXiv:1709.02738. NEAR-MISS: Poincare recurrence of FTRL in zero-sum (incl. polymatrix/networked) games (Thm 4.2). But REQUIRES an interior existing NE; network = payoff coupling with FULL observation, static game.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/mertikopoulos_2018.pdf:application/pdf},
+}
+
+@article{leibo2019,
+  author = {Leibo, Joel Z. and Hughes, Edward and Lanctot, Marc and Graepel, Thore},
+  title  = {Autocurricula and the Emergence of Innovation from Social Interaction: A Manifesto for Multi-Agent Intelligence Research},
+  journal = {arXiv preprint arXiv:1903.00742}, year = {2019},
+  note   = {PDF: papers/leibo_2019.pdf. NEAR-MISS (conceptual manifesto): the closest VERBAL statement of an endogenous perpetually-branching target ("each strategy change creates a new adaptive landscape... a feedback loop"). Pure metaphor, no formalism, no theorem.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/leibo_2019.pdf:application/pdf},
+}
+
+@article{das2017cikf,
+  author = {Das, Subhro and Moura, Jos\'{e} M. F.},
+  title  = {Consensus+Innovations Distributed Kalman Filter with Optimized Gains},
+  journal = {IEEE Transactions on Signal Processing}, volume = {65}, number = {2}, pages = {467--481}, year = {2017},
+  note = {PDF: papers/das_2017_cikf.pdf. arXiv:1605.06096. TOOL (closest analogue): Thm 3 tracking-CAPACITY C(topology) -- bounded MSE iff dynamics instability ||A||_2 < connectivity-determined C. Drift-x-connectivity collapse in estimation form; topology via Laplacian/Grammian eigenvalues, not diameter.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/das_2017_cikf.pdf:application/pdf},
+}
+
+@article{sun2017update,
+  author = {Sun, Yin and Uysal-Biyikoglu, Elif and Yates, Roy D. and Koksal, C. Emre and Shroff, Ness B.},
+  title  = {Update or Wait: How to Keep Your Data Fresh},
+  journal = {IEEE Transactions on Information Theory}, volume = {63}, number = {11}, pages = {7492--7508}, year = {2017},
+  note = {PDF: papers/sun_2017.pdf. arXiv:1601.02284. TOOL: general nonlinear age-penalty g(Delta) (value-of-information); fresh-as-possible not optimal for fast-growing g. Coordination-value-vs-staleness is an instance of g.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sun_2017.pdf:application/pdf},
+}
+
+@article{bedewy2019multihop,
+  author = {Bedewy, Ahmed M. and Sun, Yin and Shroff, Ness B.},
+  title  = {Age-Optimal Information Updates in Multihop Networks},
+  journal = {IEEE/ACM Transactions on Networking}, volume = {27}, number = {4}, pages = {1248--1257}, year = {2019},
+  note = {PDF: papers/bedewy_2019.pdf. arXiv:1701.05711. TOOL: multi-hop age stochastically ordered by hop-depth (distant nodes stalest); prmp-LGFS jointly age-optimal. Justifies "staleness ~ graph-distance x delay"; ordering, not a closed-form error(diameter) LB.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bedewy_2019.pdf:application/pdf},
+}
+
+@article{bedewy2019queues,
+  author = {Bedewy, Ahmed M. and Sun, Yin and Shroff, Ness B.},
+  title  = {Minimizing the Age of Information Through Queues},
+  journal = {IEEE Transactions on Information Theory}, volume = {65}, number = {8}, pages = {5215--5232}, year = {2019},
+  note = {PDF: papers/bedewyqueue_2019.pdf. arXiv:1709.04956. TOOL: LGFS age-optimal in stochastic order (per-hop delay-generation primitive). No estimation error.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bedewyqueue_2019.pdf:application/pdf},
+}
+
+@article{kadota2018broadcast,
+  author = {Kadota, Igor and Sinha, Abhishek and Uysal-Biyikoglu, Elif and Singh, Rahul and Modiano, Eytan},
+  title  = {Scheduling Policies for Minimizing Age of Information in Broadcast Wireless Networks},
+  journal = {IEEE/ACM Transactions on Networking}, volume = {26}, number = {6}, pages = {2637--2650}, year = {2018},
+  note = {PDF: papers/kadota_2018.pdf. TOOL: AoI LOWER-BOUND machinery (renewal/queueing) over unreliable links. Scheduling not estimation.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/kadota_2018.pdf:application/pdf},
+}
+
+@inproceedings{scaman2017,
+  author = {Scaman, Kevin and Bach, Francis and Bubeck, S\'ebastien and Lee, Yin Tat and Massouli\'e, Laurent},
+  title  = {Optimal Algorithms for Smooth and Strongly Convex Distributed Optimization in Networks},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2017},
+  note = {PDF: papers/scaman_2017.pdf. arXiv:1702.08704. TOOL: MATCHING spectral-gap/diameter lower bound for distributed optimization (comm rounds ~ diameter on the linear graph). Static-target analogue our drifting wall generalizes.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/scaman_2017.pdf:application/pdf},
+}
+
+@article{shahrampour2018,
+  author = {Shahrampour, Shahin and Jadbabaie, Ali},
+  title  = {Distributed Online Optimization in Dynamic Environments Using Mirror Descent},
+  journal = {IEEE Transactions on Automatic Control}, volume = {63}, number = {3}, pages = {714--725}, year = {2018},
+  note = {PDF: papers/shahrampour_2018.pdf. arXiv:1609.02845. CLOSEST TEMPLATE: dynamic-regret UPPER bound O(sqrt(C_T T/(1-sigma_2(W)))) coupling DRIFT (C_T) x NETWORK mixing. Upper-bound, delay-free, FULL local-gradient obs -- our partial-obs co-learning wall is what this must be lower-bounded against.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/shahrampour_2018.pdf:application/pdf},
+}
+
+@inproceedings{cai2019neuraltd,
+  author = {Cai, Qi and Yang, Zhuoran and Lee, Jason D. and Wang, Zhaoran},
+  title  = {Neural Temporal-Difference and {Q}-Learning Provably Converge to Global Optima},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2019},
+  note = {PDF: papers/cai_2019_neuraltd.pdf. arXiv:1905.10027. TOOL: wide NN (NTK); neural TD -> global MSPBE optimum 1/T. SINGLE-agent, STATIONARY, FULL obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cai_2019_neuraltd.pdf:application/pdf},
+}
+
+@inproceedings{liu2019neuraltrpo,
+  author = {Liu, Boyi and Cai, Qi and Yang, Zhuoran and Wang, Zhaoran},
+  title  = {Neural Proximal/Trust Region Policy Optimization Attains Globally Optimal Policy},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2019},
+  note = {PDF: papers/liu_2019_neuraltrpo.pdf. arXiv:1906.10306. TOOL: overparam NN AC via infinite-dim mirror descent; neural PPO/TRPO globally optimal, sublinear. SINGLE-agent, STATIONARY, FULL obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/liu_2019_neuraltrpo.pdf:application/pdf},
+}
+
+@inproceedings{chizat2018,
+  author = {Chizat, Lena{\"i}c and Bach, Francis},
+  title  = {On the Global Convergence of Gradient Descent for Over-parameterized Models using Optimal Transport},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2018},
+  note = {PDF: papers/chizat_2018.pdf. arXiv:1805.09545. TOOL: 2-layer NN = measure over neurons; training = W2 gradient flow; limit is global minimizer (Thm 3.5). Measure = PARAMETERS not value; STATIONARY functional, full-info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/chizat_2018.pdf:application/pdf},
+}
+
+@article{mei2018,
+  author = {Mei, Song and Montanari, Andrea and Nguyen, Phan-Minh},
+  title  = {A Mean Field View of the Landscape of Two-Layer Neural Networks},
+  journal = {Proceedings of the National Academy of Sciences}, volume = {115}, number = {33}, year = {2018},
+  note = {PDF: papers/mei_2018.pdf. arXiv:1804.06561. TOOL: SGD -> distributional-dynamics PDE (Wasserstein gradient flow of risk R(rho)); optimum = optimal measure rho. STATIONARY, full-info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/mei_2018.pdf:application/pdf},
+}
+
+@inproceedings{guo2019mfg,
+  author = {Guo, Xin and Hu, Anran and Xu, Renyuan and Zhang, Junzi},
+  title  = {Learning Mean-Field Games},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2019},
+  note = {PDF: papers/guo_2019.pdf. arXiv:1901.09585. TOOL: GMFG equilibrium = measure L* in P(SxA); unique NE under contraction; GMF-Q converges in d_TV via eps-net. EXPLICITLY STATIONARY NE (p.5), full-info, non-networked.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/guo_2019.pdf:application/pdf},
+}
+
+@article{pham2017mkv,
+  author = {Pham, Huy\^en and Wei, Xiaoli},
+  title  = {Dynamic Programming for Optimal Control of Stochastic {McKean-Vlasov} Dynamics},
+  journal = {SIAM Journal on Control and Optimization}, volume = {55}, number = {2}, year = {2017},
+  note = {PDF: papers/Pham_2018.pdf. arXiv:1604.04057. TOOL: DPP + viscosity Bellman/HJB on Wasserstein space P2 for McKean-Vlasov control; value V(t,mu) of an evolving measure. Endogenous-coupling TEMPLATE but exchangeable (no network), no partial obs, no exogenous drift.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/Pham_2018.pdf:application/pdf},
+}
+
+@article{piccoli2019mde,
+  author = {Piccoli, Benedetto},
+  title  = {Measure Differential Equations},
+  journal = {Archive for Rational Mechanics and Analysis}, volume = {233}, year = {2019},
+  note = {PDF: papers/Piccoli_2019.pdf. arXiv:1708.09738. TOOL: foundational measure differential equations (PVF-driven evolving measure); existence/uniqueness in Wasserstein, semigroup via Dirac germ. Descriptive; no control/target/network.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/Piccoli_2019.pdf:application/pdf},
+}
+
+@inproceedings{rowland2018cdrl,
+  author = {Rowland, Mark and Bellemare, Marc G. and Dabney, Will and Munos, R\'emi and Teh, Yee Whye},
+  title  = {An Analysis of Categorical Distributional Reinforcement Learning},
+  booktitle = {Artificial Intelligence and Statistics (AISTATS)}, year = {2018},
+  note = {PDF: papers/Rowland_2018.pdf. arXiv:1802.08163. TOOL: rigorous distributional RL -- return-distribution is a per-state MEASURE; distributional Bellman is a gamma-contraction in Cramer distance -> convergence. This is "value IS a measure" (over returns) -- but STATIONARY fixed point, single-agent, full obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/Rowland_2018.pdf:application/pdf},
+}
+
+@book{cardaliaguet2019master,
+  author = {Cardaliaguet, Pierre and Delarue, Fran\c{c}ois and Lasry, Jean-Michel and Lions, Pierre-Louis},
+  title  = {The Master Equation and the Convergence Problem in Mean Field Games},
+  publisher = {Princeton University Press (Annals of Mathematics Studies 201)}, year = {2019},
+  note = {PDF: papers/cardaliaguet_2015.pdf. arXiv:1509.02505. THE master equation: equilibrium is an ENDOGENOUS, stochastic (common-noise) time-varying MEASURE FLOW on Wasserstein space (Thm 2.11). Uniqueness needs Lasry-Lions monotonicity; WELL-POSEDNESS not stability/tracking; full-state, exchangeable, no network.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cardaliaguet_2015.pdf:application/pdf},
+}
+
+@article{cecchin2019,
+  author = {Cecchin, Alekos and Dai Pra, Paolo and Fischer, Markus and Pelino, Guglielmo},
+  title  = {On the Convergence Problem in Mean Field Games: A Two State Model without Uniqueness},
+  journal = {SIAM Journal on Control and Optimization}, volume = {57}, number = {4}, year = {2019},
+  note = {PDF: papers/cecchin_2019.pdf. arXiv:1810.05492. KEY: WITHOUT monotonicity the master equation loses classical well-posedness -- 3 equilibria, entropy-solution selection with a SHOCK in the measure variable. The branching-endogenous-target pathology, but only a selection principle, no stability theory.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cecchin_2019.pdf:application/pdf},
+}
+
+@article{sen2019partialmfg,
+  author = {\c{S}en, Nevroz and Caines, Peter E.},
+  title  = {Mean Field Game Theory for Agents with Individual-State Partial Observations},
+  journal = {SIAM Journal on Control and Optimization}, volume = {57}, year = {2019},
+  note = {PDF: papers/sencaines_2017.pdf. arXiv:1708.07171. TOOL (only PARTIAL-OBS MFG): best response = function of the nonlinear-FILTER conditional density AND the mean field (separation principle). But the mean-field target stays DETERMINISTIC + exchangeable; only eps-Nash; no network, no stability, no common-noise+partial-obs combination.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sencaines_2017.pdf:application/pdf},
+}
+
+@article{averboukh2019krasovskii,
+  author = {Averboukh, Yurii},
+  title  = {Krasovskii--Subbotin Approach to Mean Field Type Differential Games},
+  journal = {Dynamic Games and Applications}, volume = {9}, year = {2019},
+  note = {PDF: papers/averboukh_2018.pdf. arXiv:1802.00487. TOOL: first-order mean-field-type zero-sum game on P2(T^d); existence of value via Krasovskii-Subbotin u/v-stability. Full-info, autonomous, single-valued.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/averboukh_2018.pdf:application/pdf},
+}
+
+@inproceedings{hausknecht2015,
+  author = {Hausknecht, Matthew and Stone, Peter},
+  title = {Deep Recurrent Q-Learning for Partially Observable {MDPs}},
+  booktitle = {AAAI Fall Symposium Series},
+  year = {2015},
+  eprint = {1507.06527},
+  archiveprefix = {arXiv},
+  note = {DRQN: recurrence as an implicit belief.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/hausknecht2015.pdf:application/pdf},
+}
+
+@inproceedings{igl2018,
+  author = {Igl, Maximilian and Zintgraf, Luisa and Le, Tuan Anh and Wood, Frank and Whiteson, Shimon},
+  title = {Deep Variational Reinforcement Learning for {POMDPs}},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series = {PMLR},
+  volume = {80},
+  pages = {2117--2126},
+  year = {2018},
+  eprint = {1806.02426},
+  archiveprefix = {arXiv},
+  note = {DVRL: explicit learned particle belief (assumes stationary latent).},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/igl2018.pdf:application/pdf},
+}
+
+@book{oliehoek2016,
+  author = {Oliehoek, Frans A. and Amato, Christopher},
+  title = {A Concise Introduction to Decentralized {POMDPs}},
+  series = {SpringerBriefs in Intelligent Systems},
+  publisher = {Springer},
+  year = {2016},
+  doi = {10.1007/978-3-319-28929-8},
+  note = {The standard Dec-POMDP monograph (free author pre-print).},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/oliehoek2016.pdf:application/pdf},
+}

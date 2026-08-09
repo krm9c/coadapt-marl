@@ -1,0 +1,242 @@
+% Zotero collection: 02_scalable-planning_2001-2013 (25 entries)
+% Scalable planning & representations: point-based (PBVI/Perseus/HSVI/SARSOP) and online (POMCP/DESPOT) solvers, PSRs, early distributed-estimation/consensus tools.
+% Import: File -> Import -> this file -> new collection. PDFs attach from absolute file paths.
+
+@article{bhs2005,
+  author = {Bena{\"i}m, Michel and Hofbauer, Josef and Sorin, Sylvain},
+  title  = {Stochastic Approximations and Differential Inclusions},
+  journal = {SIAM Journal on Control and Optimization}, volume = {44}, number = {1}, pages = {328--348}, year = {2005},
+  note   = {PDF: papers/bhs_2005.pdf. NEAR-MISS (set-valued SA anchor): limit of SA is a compact connected internally-chain-transitive SET (Thm 4.1-4.2). But the set is determined a priori by a FIXED autonomous inclusion (Hyp 1.1), full info, and is REACHED -- a positive convergence-to-a-set result, NOT endogenous branching / non-existence.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bhs_2005.pdf:application/pdf},
+}
+
+@article{hartmascolell2003,
+  author = {Hart, Sergiu and Mas-Colell, Andreu},
+  title  = {Uncoupled Dynamics Do Not Lead to {Nash} Equilibrium},
+  journal = {American Economic Review}, volume = {93}, number = {5}, pages = {1830--1836}, year = {2003},
+  note   = {PDF: papers/hart_2003.pdf. NEAR-MISS: impossibility -- no uncoupled dynamic is Nash-convergent for all games (Thm 1). But fixed game, full action info, and a UNIQUE EXISTING equilibrium; it is failure to REACH an existing target, exactly the case the claim distinguishes itself from.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/hart_2003.pdf:application/pdf},
+}
+
+@article{sato2003,
+  author = {Sato, Yuzuru and Crutchfield, James P.},
+  title  = {Coupled Replicator Equations for the Dynamics of Learning in Multiagent Systems},
+  journal = {Physical Review E}, volume = {67}, number = {1}, pages = {015206}, year = {2003},
+  note   = {PDF: papers/sato_2003.pdf. arXiv:nlin/0204057. MOST DANGEROUS (vector C): RIGOROUS non-convergence of co-learning -- coupled replicator ODEs from RL agents are Hamiltonian, chaotic, no attractor. FORMAL not metaphorical. But target is a FIXED exogenous Nash (static payoffs A,B); chaos AROUND a static unstable fixed point, NOT a branching endogenous set-valued value. Refutes any loose "no rigorous non-convergence model exists.")}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sato_2003.pdf:application/pdf},
+}
+
+@article{karmoura2012,
+  author = {Kar, Soummya and Moura, Jos\'{e} M. F. and Ramanan, Kavita},
+  title  = {Distributed Parameter Estimation in Sensor Networks: Nonlinear Observation Models and Imperfect Communication},
+  journal = {IEEE Transactions on Information Theory}, volume = {58}, number = {6}, pages = {3575--3605}, year = {2012},
+  note = {PDF: papers/karmoura_2012.pdf. arXiv:0809.0009. TOOL: canonical consensus+innovations estimator template under random topology / imperfect comm. STATIC parameter -> no drift/staleness bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/karmoura_2012.pdf:application/pdf},
+}
+
+@article{kar2011gikf,
+  author = {Kar, Soummya and Moura, Jos\'{e} M. F.},
+  title  = {Gossip and Distributed Kalman Filtering: Weak Consensus under Weak Detectability},
+  journal = {IEEE Transactions on Signal Processing}, volume = {59}, number = {4}, pages = {1766--1784}, year = {2011},
+  note = {PDF: papers/kar_2011_gikf.pdf. arXiv:1004.0381. TOOL: random-gossip DKF; observability is a NETWORK property (no node individually observable) -- matches locally-observed latent that must propagate. Error = invariant measure, not a staleness curve.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/kar_2011_gikf.pdf:application/pdf},
+}
+
+@article{tusayed2012,
+  author = {Tu, Sheng-Yuan and Sayed, Ali H.},
+  title  = {Diffusion Strategies Outperform Consensus Strategies for Distributed Estimation over Adaptive Networks},
+  journal = {IEEE Transactions on Signal Processing}, volume = {60}, number = {12}, pages = {6217--6234}, year = {2012},
+  note = {PDF: papers/tusayed_2012.pdf. arXiv:1205.3993. TOOL: explicit topology->error map, MSD via eigenvalues of the network operator; error blows up as spectral radius->1. CAUTION we saw empirically: naive consensus fusion can be worse than no cooperation.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/tusayed_2012.pdf:application/pdf},
+}
+
+@article{zhao2012track,
+  author = {Zhao, Xiaochuan and Tu, Sheng-Yuan and Sayed, Ali H.},
+  title  = {Diffusion Adaptation over Networks under Imperfect Information Exchange and Non-Stationary Data},
+  journal = {IEEE Transactions on Signal Processing}, volume = {60}, number = {7}, pages = {3460--3475}, year = {2012},
+  note = {PDF: papers/zhao_2012_track.pdf. arXiv:1112.6212. TOOL: diffusion tracking of a RANDOM-WALK target; Thm 5.1 steady-state MSD has an irreducible term ~ drift-innovation variance -> estimation-side "belief helps but cannot escape the drift". No diameter/delay.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhao_2012_track.pdf:application/pdf},
+}
+
+@article{chensayed2012,
+  author = {Chen, Jianshu and Sayed, Ali H.},
+  title  = {Diffusion Adaptation Strategies for Distributed Optimization and Learning over Networks},
+  journal = {IEEE Transactions on Signal Processing}, volume = {60}, number = {8}, pages = {4289--4305}, year = {2012},
+  note = {PDF: papers/chensayed_2012.pdf. arXiv:1111.0034. TOOL: the estimation->LEARNING bridge (distributed stochastic-gradient diffusion + MSE analysis). Static optimum, no delay.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/chensayed_2012.pdf:application/pdf},
+}
+
+@article{sinopoli2004,
+  author = {Sinopoli, Bruno and Schenato, Luca and Franceschetti, Massimo and Poolla, Kameshwar and Jordan, Michael I. and Sastry, Shankar S.},
+  title  = {Kalman Filtering with Intermittent Observations},
+  journal = {IEEE Transactions on Automatic Control}, volume = {49}, number = {9}, pages = {1453--1464}, year = {2004},
+  note = {PDF: papers/sinopoli_2004.pdf. DOI:10.1109/TAC.2004.834121. TOOL: critical arrival rate lambda_c -> error covariance DIVERGES below it (phase transition). Composed with graph-distance-dependent arrival = a diameter x delay phase transition (composition is ours). Single-agent.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sinopoli_2004.pdf:application/pdf},
+}
+
+@inproceedings{olshevsky2010lb,
+  author = {Olshevsky, Alex and Tsitsiklis, John N.},
+  title  = {A Lower Bound for Distributed Averaging Algorithms on the Line Graph},
+  booktitle = {IEEE Conference on Decision and Control (CDC) / IEEE TAC}, year = {2011},
+  note = {PDF: papers/olshevsky_2010_lb.pdf. arXiv:1003.5941. TOOL: pure-DIAMETER impossibility -- scalar-memory local averaging needs Omega(n^2)=Omega(diameter^2) on the line; hard-instance (line) + hop-locality argument to reuse.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/olshevsky_2010_lb.pdf:application/pdf},
+}
+
+@article{olshevsky2009conv,
+  author = {Olshevsky, Alex and Tsitsiklis, John N.},
+  title  = {Convergence Speed in Distributed Consensus and Averaging},
+  journal = {SIAM Journal on Control and Optimization}, volume = {48}, number = {1}, pages = {33--55}, year = {2009},
+  note = {PDF: papers/olshevsky_2009_convspeed.pdf. arXiv:math/0612682. TOOL: diameter floor ceil(d(G)/2) + Omega(n^2 log 1/eps) consensus LB (peer-reviewed SIAM-JCO). The diameter-indexed coordination-time lower bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/olshevsky_2009_convspeed.pdf:application/pdf},
+}
+
+@article{grover2013,
+  author = {Grover, Pulkit and Park, Se Yong and Sahai, Anant},
+  title  = {The Finite-Dimensional {W}itsenhausen Counterexample},
+  journal = {IEEE Transactions on Automatic Control / WiOpt}, year = {2013},
+  note = {PDF: papers/grover_2013_witsenhausen.pdf. arXiv:1003.0514. TOOL: information-STRUCTURE lower-bound mechanism (implicit-signaling / sphere-packing) -- why hops cost. Not diameter-indexed; the mechanism under a diameter wall.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/grover_2013_witsenhausen.pdf:application/pdf},
+}
+
+@article{tsianos2012,
+  author = {Tsianos, Konstantinos I. and Rabbat, Michael G.},
+  title  = {The Impact of Communication Delays on Distributed Consensus Algorithms},
+  journal = {arXiv preprint arXiv:1207.5839}, year = {2012},
+  note = {PDF: papers/consensus_delays_2012.pdf. TOOL: builds the "distance x delay" object -- delay-augmented diameter D_hat <= (B+1)D+B+1 (Lemma 4). UPPER: delay only polynomially hurts; our claim lower-bounds coordination once DRIFT is added.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/consensus_delays_2012.pdf:application/pdf},
+}
+
+@article{madani2003,
+  author = {Madani, Omid and Hanks, Steve and Condon, Anne},
+  title = {On the Undecidability of Probabilistic Planning and Related Stochastic Optimization Problems},
+  journal = {Artificial Intelligence},
+  volume = {147},
+  number = {1--2},
+  pages = {5--34},
+  year = {2003},
+  doi = {10.1016/S0004-3702(02)00378-8},
+  note = {Infinite-horizon POMDP is undecidable.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/madani2003.pdf:application/pdf},
+}
+
+@inproceedings{pineau2003,
+  author = {Pineau, Joelle and Gordon, Geoffrey and Thrun, Sebastian},
+  title = {Point-based Value Iteration: An Anytime Algorithm for {POMDPs}},
+  booktitle = {Proceedings of the 18th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages = {1025--1032},
+  year = {2003},
+  note = {PBVI: back up only at reachable belief points. Scalability breakthrough.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/pineau2003.pdf:application/pdf},
+}
+
+@article{spaan2005,
+  author = {Spaan, Matthijs T. J. and Vlassis, Nikos},
+  title = {Perseus: Randomized Point-based Value Iteration for {POMDPs}},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {24},
+  pages = {195--220},
+  year = {2005},
+  doi = {10.1613/jair.1659},
+  note = {Randomized point-based backups.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/spaan2005.pdf:application/pdf},
+}
+
+@inproceedings{smith2004,
+  author = {Smith, Trey and Simmons, Reid},
+  title = {Heuristic Search Value Iteration for {POMDPs}},
+  booktitle = {Proceedings of the 20th Conference on Uncertainty in Artificial Intelligence (UAI)},
+  pages = {520--527},
+  year = {2004},
+  note = {HSVI: bracketed upper/lower value bounds.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/smith2004.pdf:application/pdf},
+}
+
+@inproceedings{kurniawati2008,
+  author = {Kurniawati, Hanna and Hsu, David and Lee, Wee Sun},
+  title = {{SARSOP}: Efficient Point-Based {POMDP} Planning by Approximating Optimally Reachable Belief Spaces},
+  booktitle = {Robotics: Science and Systems IV},
+  year = {2008},
+  doi = {10.15607/RSS.2008.IV.009},
+  note = {SARSOP: the de-facto offline solver.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/kurniawati2008.pdf:application/pdf},
+}
+
+@article{ross2008,
+  author = {Ross, St{\'e}phane and Pineau, Joelle and Paquet, S{\'e}bastien and Chaib-draa, Brahim},
+  title = {Online Planning Algorithms for {POMDPs}},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {32},
+  pages = {663--704},
+  year = {2008},
+  doi = {10.1613/jair.2567},
+  note = {Survey of online POMDP planning; AEMS.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/ross2008.pdf:application/pdf},
+}
+
+@inproceedings{silver2010,
+  author = {Silver, David and Veness, Joel},
+  title = {Monte-Carlo Planning in Large {POMDPs}},
+  booktitle = {Advances in Neural Information Processing Systems 23 (NIPS)},
+  pages = {2164--2172},
+  year = {2010},
+  note = {POMCP: MCTS + particle-filter belief. The online breakthrough.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/silver2010.pdf:application/pdf},
+}
+
+@inproceedings{somani2013,
+  author = {Somani, Adhiraj and Ye, Nan and Hsu, David and Lee, Wee Sun},
+  title = {{DESPOT}: Online {POMDP} Planning with Regularization},
+  booktitle = {Advances in Neural Information Processing Systems 26 (NIPS)},
+  pages = {1772--1780},
+  year = {2013},
+  note = {DESPOT: determinized sparse trees.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/somani2013.pdf:application/pdf},
+}
+
+@inproceedings{littman2001,
+  author = {Littman, Michael L. and Sutton, Richard S. and Singh, Satinder},
+  title = {Predictive Representations of State},
+  booktitle = {Advances in Neural Information Processing Systems 14 (NIPS)},
+  pages = {1555--1561},
+  year = {2001},
+  note = {PSRs: state as predictions about future observations.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/littman2001.pdf:application/pdf},
+}
+
+@article{bernstein2002,
+  author = {Bernstein, Daniel S. and Givan, Robert and Immerman, Neil and Zilberstein, Shlomo},
+  title = {The Complexity of Decentralized Control of {Markov} Decision Processes},
+  journal = {Mathematics of Operations Research},
+  volume = {27},
+  number = {4},
+  pages = {819--840},
+  year = {2002},
+  doi = {10.1287/moor.27.4.819.297},
+  note = {Dec-POMDP is NEXP-complete.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bernstein2002.pdf:application/pdf},
+}
+
+@inproceedings{nair2003,
+  author = {Nair, Ranjit and Tambe, Milind and Yokoo, Makoto and Pynadath, David and Marsella, Stacy},
+  title = {Taming Decentralized {POMDPs}: Towards Efficient Policy Computation for Multiagent Settings},
+  booktitle = {Proceedings of the 18th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages = {705--711},
+  year = {2003},
+  note = {JESP: joint equilibrium-based search.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/nair2003.pdf:application/pdf},
+}
+
+@article{nayyar2013,
+  author = {Nayyar, Ashutosh and Mahajan, Aditya and Teneketzis, Demosthenis},
+  title = {Decentralized Stochastic Control with Partial History Sharing: A Common Information Approach},
+  journal = {IEEE Transactions on Automatic Control},
+  volume = {58},
+  number = {7},
+  pages = {1644--1658},
+  year = {2013},
+  doi = {10.1109/TAC.2013.2239000},
+  eprint = {1209.1695},
+  archiveprefix = {arXiv},
+  note = {THE common-information approach (fictitious coordinator).},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/nayyar2013.pdf:application/pdf},
+}

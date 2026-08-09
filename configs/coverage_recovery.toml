@@ -1,0 +1,128 @@
+# Default coverage recovery benchmark configuration (CORRECTED: stratified 5x3).
+#
+# Semantics (see scripts/default_benchmark_lib.py):
+#   Exactly `rounds` rounds per trial, and the four existing coverage policies
+#   (StaticSweep reference, LocalGreedy local, MapSharing communication,
+#   OracleCoveragePlanner oracle).
+#
+# CORRECTED design (B1): STRATIFIED trials instead of one-random-type-per-seed.
+#   For EACH of the configured change types, run every seed in `seeds` (5 types x
+#   3 seeds = 15 trials by default), each with a reproducibly sampled intensity
+#   drawn from that type's range. The event is applied ONCE at `change_round`. All
+#   four algorithms for a (change_type, seed) trial receive the identical event
+#   type / intensity / geometry / obstacle placement / initial conditions
+#   (same-event pairing). `change_types` may still be a subset to run fewer types.
+#
+#   Recovery is defined by:
+#     - fraction recovery (return to ratio * pre-event level, held hold_rounds);
+#       for area_expansion the denominator is shocked, flagged and EXCLUDED from
+#       pooled intensity/drop association (fraction_denominator_shocked=True);
+#     - progress recovery based on ABSOLUTE new covered-free-cell counts per round
+#       (new_covered_cells integer), using POST-EVENT rows only for the rolling
+#       window (no pre-event leakage); undefined when the pre-event rate is <=
+#       progress_epsilon (measured in cells/round).
+#
+#   Each trial records both the explicit RAW intensity and a within-type
+#   normalized_intensity in [0,1] where LARGER ALWAYS means more disruptive.
+#
+# Every field below is validated explicitly at load time.
+
+rounds = 200
+seeds = [0, 1, 2]
+
+# The single change event is applied at this round (1 <= change_round < rounds).
+change_round = 60
+
+# Whether to run the full stratified 5x3 grid (every change type x every seed).
+# When true (default), each configured change type runs all seeds. Set false to
+# fall back to legacy one-sampled-type-per-seed behaviour (kept for compatibility).
+stratified = true
+
+# Allowed change types. When stratified=true each of these runs on every seed.
+change_types = [
+    "area_expansion",
+    "robot_addition",
+    "comm_degradation",
+    "obstacle",
+    "sensor_degradation",
+]
+
+[intensity.area_expansion]
+# Cells added per dimension (added to BOTH grid rows and cols), respecting the
+# domain max grid (32). Larger => bigger free-cell denominator shock.
+# normalized_intensity = (cells_per_side - min) / (max - min); larger cells => 1.
+cells_per_side_min = 4
+cells_per_side_max = 12
+
+[intensity.robot_addition]
+# Number of robots added (capped at the domain's 10 total agent ids).
+# normalized_intensity = (robots_added - min) / (max - min); more robots => 1.
+robots_added_min = 1
+robots_added_max = 4
+
+[intensity.comm_degradation]
+# The communication radius is SET to a sampled new radius (unambiguous; no
+# toggling). Smaller radius => more degraded communication => MORE disruptive.
+# normalized_intensity INVERTS radius: (max - new_radius) / (max - min); a smaller
+# radius maps to a LARGER severity (1.0 at new_radius_min).
+new_radius_min = 0.05
+new_radius_max = 0.30
+
+[intensity.obstacle]
+# Number of square blocked patches and their side length (in grid cells), placed
+# reproducibly from the seed. Severity combines patch count and size transparently
+# via blocked area = block_count * block_size^2, normalized between the minimum
+# (count_min * size_min^2) and maximum (count_max * size_max^2) blocked area.
+block_count_min = 1
+block_count_max = 4
+block_size_min = 2
+block_size_max = 5
+
+[intensity.sensor_degradation]
+# The sensor radius is SET to a sampled new value (unambiguous; no toggling).
+# Smaller => more degraded sensing => MORE disruptive. Nominal sensor radius 0.10.
+# normalized_intensity INVERTS radius: (max - new_sensor_radius) / (max - min).
+new_sensor_radius_min = 0.04
+new_sensor_radius_max = 0.09
+
+[recovery]
+# Fraction recovery: coverage returns to `fraction_recovery_ratio` * pre-event
+# coverage level, held for `hold_rounds` consecutive rounds, before end. For
+# area_expansion the free-cell denominator changes at the event, so the pre-event
+# coverage LEVEL is a moving target; fraction recovery there is flagged
+# denominator-shocked and its fraction_drop is EXCLUDED from pooled association.
+fraction_recovery_ratio = 0.95
+# Req 3: a fraction disruption is QUALIFYING only if the peak post-event fraction
+# drop EXCEEDS this epsilon. If the peak drop <= epsilon the perturbation did not
+# meaningfully reduce coverage fraction, so fraction recovery is NOT APPLICABLE:
+# recovered=false, time=NA, censored=false, applicable=false. Chosen BEFORE the
+# rerun. (Measured in coverage-fraction units.)
+fraction_disruption_epsilon = 0.01
+# Req 2: target fraction of the NEWLY INTRODUCED free-cell area that must be
+# covered for time_to_cover_new_area_fraction (area_expansion only). Distinct from
+# fraction_recovery_ratio (which is a fraction-of-pre-event-level target); this is
+# a fraction of the NEW area. Uses new_area_covered >= target * new_area_total,
+# measured strictly post-event.
+new_area_target_fraction = 0.95
+# Progress recovery: rolling ABSOLUTE new-covered-cells-per-round rate returns to
+# `progress_recovery_ratio` * pre-event rate, held for `hold_rounds` consecutive
+# rounds, using POST-EVENT rows only. Only defined when the pre-event rate is
+# > progress_epsilon cells/round.
+progress_recovery_ratio = 0.50
+hold_rounds = 3
+# Rolling window (in rounds) for the new-covered-cells-per-round progress rate.
+# Post-event progress recovery cannot be evaluated until the window is filled with
+# post-event rows (no pre-event leakage).
+progress_window = 5
+# Minimum pre-event progress rate (ABSOLUTE new covered cells per round) for
+# progress recovery to be defined; below this the metric is undefined/censored.
+progress_epsilon = 0.05
+# Window (rounds) after the event over which peak drop is measured (post-event).
+post_event_window = 20
+
+[output]
+directory = "outputs/default_benchmarks/coverage"
+plot_dpi = 110
+# Communication cost unit conversion (C3): primary cost unit is payload scalar
+# ELEMENTS; also reported in bits under a documented 32-bits-per-element convention.
+bits_per_payload_element = 32

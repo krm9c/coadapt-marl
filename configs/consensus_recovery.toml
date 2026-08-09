@@ -1,0 +1,117 @@
+# Default consensus recovery benchmark configuration (HIGH-CONTRAST ARRIVALS).
+#
+# Semantics (see scripts/default_benchmark_lib.py):
+#   Exactly `rounds` rounds per seed for BOTH the [slow] and [fast] schedules.
+#   Start with `initial_agents`. A stochastic arrival schedule is generated from
+#   each seed: events occur at random interarrival gaps, each event adds a fixed
+#   integer number of agents in [agents_per_event_min, agents_per_event_max],
+#   subject only to `max_agents`. `max_agents` is chosen large enough that it does
+#   NOT bind before `rounds` on the default schedules.
+#
+#   The four consensus algorithms are run (StaticLocalOnly reference, frozen
+#   StaticConsensusBaseline, adaptive LocalAdaptiveConsensus, exact OracleAverage).
+#
+# HIGH-CONTRAST ARRIVAL VALUES (default, promoted from the ad hoc experiment):
+#   Initial agents start near the MIDDLE of the state range and new agents arrive
+#   at the EXTREMES. This keeps each arrival a MEANINGFUL shock to the moving
+#   global average even as the network grows: a uniform[0,1] pool washes out the
+#   effect of a single arrival once the population is large, whereas extreme
+#   arrivals continue to move the target average. This makes the slow-vs-fast
+#   recovery contrast the DEFAULT consensus benchmark (was: uniform[0,1] pool with
+#   +3 arrivals; that ad hoc setting is superseded).
+#
+#     initial_value_low / initial_value_high  -> initial agents ~ Uniform[lo, hi].
+#     new_agent_low / new_agent_high          -> new-agent extreme endpoints.
+#     new_agent_extreme_probability           -> per new agent, probability of
+#         picking an EXTREME endpoint (new_agent_low OR new_agent_high, coin flip);
+#         with the complementary probability the new agent is Uniform[low, high].
+#         Default 1.0 => every arrival is an extreme (maximum contrast).
+#
+# CORRECTED recovery semantics (strict post-event, eligibility, significance):
+#   - The recovery search starts STRICTLY AFTER the event round: rounds in
+#     (r, next_event) = range(r+1, next_event). Recovery time is therefore >= 1
+#     for any recovered event (no time-zero recovery).
+#   - Peak post-event MAE is measured over rounds r+1 .. min(r+1+post_event_window,
+#     next_event), i.e. post-event rounds only (NOT the event round r itself).
+#   - ELIGIBILITY: an event is eligible for recovery only if the next-event/end gap
+#     permits recovery_hold_rounds after r with a strict start, i.e.
+#     next_event - r >= recovery_hold_rounds + 1. Ineligible events are flagged
+#     (eligible=False) and EXCLUDED from the recovery-fraction denominator, but are
+#     kept in the event CSV (not silently censored as failures).
+#   - SIGNIFICANCE: an event is a "significant perturbation" iff its peak post-event
+#     MAE > recovery_mae_tolerance. Recovery fraction is reported both (a) among all
+#     evaluable events and (b) among evaluable SIGNIFICANT perturbations. The primary
+#     timescale hypothesis uses significant-perturbation recovery/censoring and
+#     ABSOLUTE recovery time (recovery_round - event_round), NOT recovery_time / gap.
+#
+# Every field below is validated explicitly at load time.
+
+rounds = 200
+seeds = [0, 1, 2]
+
+initial_agents = 3
+# max_agents must be large enough that arrivals do not truncate before `rounds`.
+# Fast (interarrival 6-12, +5 per event) adds ~5 agents every ~9 rounds over 200
+# rounds => at most ~120 agents on the default seeds; 200 leaves generous headroom
+# so the cap does not bind. Only the first `max_agents` entries of the reproducible
+# value pool are ever used, so `max_agents` does not change any used value.
+max_agents = 200
+# Fixed comparable perturbation SIZE across slow/fast (A4): each event adds EXACTLY
+# agents_per_event_min == agents_per_event_max agents so a fast event and a slow
+# event are the same-size disturbance (perturbation size is comparable). When min
+# equals max, the arrival generator does NOT consume an RNG draw for the count, so
+# the schedule depends only on the interarrival distribution.
+agents_per_event_min = 5
+agents_per_event_max = 5
+
+# ---------------------------------------------------------------------------
+# High-contrast new-agent value generation (see header). New agent scalar states
+# are drawn from a reproducible per-seed RNG so the moving global average is well
+# defined. Initial agents are sampled Uniform[initial_value_low, initial_value_high]
+# (the middle range); new agents are sampled at the extremes with probability
+# new_agent_extreme_probability, else Uniform[new_agent_low, new_agent_high].
+# ---------------------------------------------------------------------------
+initial_value_low = 0.45
+initial_value_high = 0.55
+new_agent_low = 0.0
+new_agent_high = 1.0
+new_agent_extreme_probability = 1.0
+
+# Slow schedule: agents arrive infrequently (large interarrival gaps).
+[slow]
+interarrival_min = 25
+interarrival_max = 45
+first_event_min = 20
+first_event_max = 40
+
+# Fast schedule: agents arrive frequently, but the interarrival is CORRECTED (A4)
+# to be at least recovery_hold_rounds + 1 (=4) and widened to 6-12 so the recovery
+# window is not mechanically impossible and each fast event has room to recover.
+[fast]
+interarrival_min = 6
+interarrival_max = 12
+first_event_min = 6
+first_event_max = 12
+
+[recovery]
+# CORRECTED (A4): recovery_mae_tolerance tightened to 0.01 (documented BEFORE the
+# rerun; NOT retuned afterward) so that a high-contrast arrival registers as a
+# genuine perturbation (peak post-event MAE > tolerance) at least for the
+# significant subset. Adaptive MAE must fall to <= this tolerance and stay there
+# for recovery_hold_rounds consecutive rounds, all STRICTLY AFTER the event and
+# before the next event, to count as recovered for that event.
+recovery_mae_tolerance = 0.01
+recovery_hold_rounds = 3
+# Peak post-event MAE is measured over the first post_event_window POST-EVENT
+# rounds (r+1 onward), capped at the next event / end.
+post_event_window = 10
+
+[output]
+directory = "outputs/default_benchmarks/consensus"
+plot_dpi = 110
+# Communication cost unit conversion (C3): the default benchmark's primary cost
+# unit is payload scalar ELEMENTS (integers exchanged). For compatibility with
+# Gate 5's future bit metric, delivered payload elements are also reported in bits
+# using this documented, encoding-agnostic assumption (32 bits per float32-style
+# scalar element). This is an explicit unit convention, not a measured encoding.
+bits_per_payload_element = 32

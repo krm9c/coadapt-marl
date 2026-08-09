@@ -1,0 +1,244 @@
+% Zotero collection: 04_modern-theory_2020-2021 (29 entries)
+% Modern theory: revealing-POMDP / PSR learnability and lower bounds, latent MDPs, non-stationary RL, mean-field & measure-valued control tools.
+% Import: File -> Import -> this file -> new collection. PDFs attach from absolute file paths.
+
+@inproceedings{kwon2021,
+  title     = {{RL} for Latent {MDPs}: Regret Guarantees and a Lower Bound},
+  author    = {Kwon, Jeongyeol and Efroni, Yonathan and Caramanis, Constantine and Mannor, Shie},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2021},
+  note      = {PDF: papers/kwon_2021.pdf. arXiv:2102.04939. Relevance: Canonical non-stationarity-as-partial-observability model (latent MDP = POMDP with hidden context selecting the active MDP); Omega((SA/M)^M/eps^2) exponential lower bound (Thm 3.1 p.7), poly upper bound under separation + hindsight context.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/kwon_2021.pdf:application/pdf},
+}
+
+@article{xie2020,
+  title   = {Deep Reinforcement Learning amidst Lifelong Non-Stationarity},
+  author  = {Xie, Annie and Harrison, James and Finn, Chelsea},
+  journal = {arXiv preprint arXiv:2006.10701},
+  year    = {2020},
+  note    = {PDF: papers/xie_2020.pdf. arXiv:2006.10701. Relevance: Formalizes lifelong non-stationarity as a dynamic-parameter MDP (DP-MDP) — latent parameters evolving by hidden dynamics, a POMDP/latent-context view of continual RL; LILAC tracks the latent factor. Background, no bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/xie_2020.pdf:application/pdf},
+}
+
+@inproceedings{qu2020localized,
+  author    = {Qu, Guannan and Wierman, Adam and Li, Na},
+  title     = {Scalable Reinforcement Learning of Localized Policies for Multi-Agent Networked Systems},
+  booktitle = {Proceedings of the 2nd Conference on Learning for Dynamics and Control (L4DC)},
+  series    = {PMLR}, volume = {120}, pages = {256--266}, year = {2020},
+  note      = {PDF: papers/qulocalized_2020.pdf. PMLR v120; Operations Research 2022. Relevance: exponential-decay-of-correlation defeats exponential blowup; Scalable Actor-Critic O(rho^{kappa+1}) bias, poly(n) complexity (Thm 5). ASSUMES FIXED graph + full local (kappa-hop) state observability + stationarity.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/qulocalized_2020.pdf:application/pdf},
+}
+
+@inproceedings{qu2020average,
+  author    = {Qu, Guannan and Lin, Yiheng and Wierman, Adam and Li, Na},
+  title     = {Scalable Multi-Agent Reinforcement Learning for Networked Systems with Average Reward},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS)}, year = {2020},
+  note      = {PDF: papers/quavg_2020.pdf. arXiv:2006.06626. Relevance: average-reward scalable networked MARL; PROVES exponential decay under bounded interaction (Thm 1), O(rho^{kappa+1}) stationarity (Thm 2). Fixed graph, full local obs, stationary; asymptotic only.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/quavg_2020.pdf:application/pdf},
+}
+
+@inproceedings{lin2021,
+  author    = {Lin, Yiheng and Qu, Guannan and Huang, Longbo and Wierman, Adam},
+  title     = {Multi-Agent Reinforcement Learning in Stochastic Networked Systems},
+  booktitle = {Advances in Neural Information Processing Systems 34 (NeurIPS)}, pages = {7825--7837}, year = {2021},
+  note      = {PDF: papers/lin_2021.pdf. arXiv:2006.06555. Relevance: generalizes exp-decay to mu-decay for STOCHASTIC non-local dependencies; eps^{-2} iteration complexity (Thm 2.5). Dependencies are i.i.d.-sampled, NOT time-varying/Markovian (authors flag this as open) -- closest baseline to non-stationary graphs; still full local obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/lin_2021.pdf:application/pdf},
+}
+
+@inproceedings{cheung2020,
+  author    = {Cheung, Wang Chi and Simchi-Levi, David and Zhu, Ruihao},
+  title     = {Reinforcement Learning for Non-Stationary Markov Decision Processes: The Blessing of (More) Optimism},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)}, year = {2020},
+  note      = {PDF: papers/cheung2020.pdf. arXiv:1906.02922. Relevance: sliding-window + confidence-widening (SWUCRL2-CW) and PARAMETER-FREE BORL (Bandit-over-RL) achieving Dyn-Reg O~(T^{3/4}) without knowing budget (Thm 2, p.17). Single-agent, full obs, tabular; rate suboptimal.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cheung2020.pdf:application/pdf},
+}
+
+@inproceedings{wei2021,
+  author    = {Wei, Chen-Yu and Luo, Haipeng},
+  title     = {Non-stationary Reinforcement Learning without Prior Knowledge: An Optimal Black-box Approach},
+  booktitle = {Proceedings of the 34th Conference on Learning Theory (COLT)},
+  series    = {PMLR}, volume = {134}, pages = {1--55}, year = {2021},
+  note      = {PDF: papers/wei2021.pdf. PMLR v134 (COLT Best Paper). Relevance: MASTER -- parameter-free black-box reduction, OPTIMAL Dyn-Reg O(min{sqrt(LT), Delta^{1/3}T^{2/3}}) with NO knowledge of L or Delta (Thm 2, p.7). Needs a stationary base learner with optimal regret -- which does NOT exist for POMDPs; single-agent, full obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/wei2021.pdf:application/pdf},
+}
+
+@inproceedings{alegre2021,
+  author    = {Alegre, Lucas N. and Bazzan, Ana L. C. and da Silva, Bruno C.},
+  title     = {Minimum-Delay Adaptation in Non-Stationary Reinforcement Learning via Online High-Confidence Change-Point Detection},
+  booktitle = {Proceedings of the 20th International Conference on Autonomous Agents and Multiagent Systems (AAMAS)}, year = {2021},
+  note      = {PDF: papers/dasilva2021.pdf. arXiv:2105.09452. Relevance: MBCD -- deep continuous-control observable-only context detection (CUSUM-type) with min detection delay + bounded false-alarm; non-stationary Half-Cheetah. Assumes distinguishable exogenous modes; no dynamic-regret bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/dasilva2021.pdf:application/pdf},
+}
+
+@article{padakandla2020,
+  author  = {Padakandla, Sindhu and Prabuchandran, K. J. and Bhatnagar, Shalabh},
+  title   = {Reinforcement Learning Algorithm for Non-stationary Environments},
+  journal = {Applied Intelligence}, volume = {50}, pages = {3590--3606}, year = {2020}, doi = {10.1007/s10489-020-01758-5},
+  note    = {PDF: papers/padakandla2020.pdf. arXiv:1905.03970. Relevance: Context-QL -- model-free continual RL, ODCP change detection on (s,r,s') stream, piecewise-stationary unknown models (fast-mixing assumption). Traffic-signal demo. No regret bound; single-agent.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/padakandla2020.pdf:application/pdf},
+}
+
+@inproceedings{rahman2021,
+  author    = {Rahman, Arrasy and H{\"o}pner, Niklas and Christianos, Filippos and Albrecht, Stefano V.},
+  title     = {Towards Open Ad Hoc Teamwork Using Graph-based Policy Learning},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {139}, year = {2021},
+  note      = {PDF: papers/rahman_2021.pdf. arXiv:2006.10412. Relevance: Open Stochastic Bayesian Game -- agents ENTER/LEAVE without notice (V_t changes); GNN coordination-graph policy generalizes to unseen team sizes. ASSUMES full observability + fixed per-agent type; empirical, no guarantee.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/rahman_2021.pdf:application/pdf},
+}
+
+@inproceedings{heliou2020,
+  author = {H{\'e}liou, Am{\'e}lie and Mertikopoulos, Panayotis and Zhou, Zhengyuan},
+  title  = {Gradient-free Online Learning in Games with Delayed Rewards},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  series = {PMLR}, volume = {119}, year = {2020},
+  note   = {PDF: papers/heliou_2020.pdf. PMLR v119. KILLS the broad claim: N agents learn simultaneously, observe others ONLY through delayed + bandit/payoff feedback (unbounded delay), w.p.1 last-iterate convergence to Nash (Thm 2, p.7). Authors claim first-ness. MISSING vs our target: CONTINUOUS monotone game, static (no Markov state), fixed equilibrium.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/heliou_2020.pdf:application/pdf},
+}
+
+@article{yongacoglu2021,
+  author = {Yongacoglu, Bora and Arslan, G{\"u}rdal and Y{\"u}ksel, Serdar},
+  title  = {Decentralized Learning for Optimality in Stochastic Dynamic Teams and Games with Local Control and Global State Information},
+  journal = {arXiv preprint arXiv:1903.05812}, year = {2021},
+  note   = {PDF: papers/yongacoglu_2021_globalstate.pdf. arXiv:1903.05812. NEAR-MISS: independent learners, two-timescale Q-learning to team-optimal in Markov games. MISSING: each agent observes GLOBAL state directly (full obs) -- the explicit counter-case to our partial/delayed requirement.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/yongacoglu_2021_globalstate.pdf:application/pdf},
+}
+
+@inproceedings{sayin2021,
+  author = {Sayin, Muhammed O. and Zhang, Kaiqing and Leslie, David S. and Ba\c{s}ar, Tamer and Ozdaglar, Asuman},
+  title  = {Decentralized {Q}-Learning in Zero-Sum {Markov} Games},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2021},
+  note   = {PDF: papers/sayin_2021.pdf. arXiv:2106.02748. MOST DANGEROUS (vector A): radically-uncoupled decentralized co-learning, partial obs, non-stationarity, via two-timescale SA -> autonomous limiting ODE + Lyapunov. Converges to the UNIQUE exogenous Nash value (Thm 1). MISSING: target unique/exogenous, no branching/set-valued/non-existence.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sayin_2021.pdf:application/pdf},
+}
+
+@inproceedings{skoulakis2021,
+  author = {Skoulakis, Stratis and Fiez, Tanner and Sim, Ryann and Piliouras, Georgios and Ratliff, Lillian J.},
+  title  = {Evolutionary Game Theory Squared: Evolving Agents in Endogenously Evolving Zero-Sum Games},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence}, year = {2021},
+  note   = {PDF: papers/cai_perf_2020.pdf (mislabeled; Skoulakis et al.). arXiv:2012.08382. OVERALL MOST DANGEROUS: agents AND the game co-evolve (genuinely endogenous, multi-agent), proven Poincare recurrent -> NO pointwise convergence. BUT recovers the NE of the TIME-AVERAGE game as an exogenous well-posed comparator and NEEDS ZERO-SUM structure (authors: technique dead-ends off zero-sum). The escape hatch our general-sum setting lacks.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cai_perf_2020.pdf:application/pdf},
+}
+
+@inproceedings{perdomo2020,
+  author = {Perdomo, Juan C. and Zrnic, Tijana and Mendler-D{\"u}nner, Celestine and Hardt, Moritz},
+  title  = {Performative Prediction},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2020},
+  note   = {PDF: papers/perdomo_2020.pdf. arXiv:2002.06673. WOUND (endogenous-target anchor): models endogenous distribution shift D(theta). Proves a performatively stable point EXISTS + retraining converges under bounded sensitivity/contractivity (Banach FP); non-existence at epsilon=1 flagged but NOT modeled. Single decision-maker.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/perdomo_2020.pdf:application/pdf},
+}
+
+@inproceedings{jagadeesan2021,
+  author = {Jagadeesan, Meena and Mendler-D{\"u}nner, Celestine and Hardt, Moritz},
+  title  = {Alternative Microfoundations for Strategic Classification},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2021},
+  note   = {PDF: papers/jagadeesan_2021.pdf. arXiv:2106.12705. WOUND (the rare PROVEN non-existence): stable points provably CEASE TO EXIST when a fraction of agents is non-strategic (Prop 2). But single decision-maker, point-valued target, and NO regret/tracking notion built over the non-existent regime -- stops at "the point isn't there."}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/jagadeesan_2021.pdf:application/pdf},
+}
+
+@article{sun2020wiener,
+  author = {Sun, Yin and Polyanskiy, Yury and Uysal-Biyikoglu, Elif},
+  title  = {Sampling of the {W}iener Process for Remote Estimation over a Channel with Random Delay},
+  journal = {IEEE Transactions on Information Theory}, volume = {66}, number = {2}, pages = {1118--1135}, year = {2020},
+  note = {PDF: papers/sun_2020.pdf. arXiv:1701.06734. KEY TOOL: for a Wiener (martingale) latent, MMSE of freshest sample = AGE exactly, MSE(lag) LINEAR in staleness (App.A eq.10). The exact error-vs-lag law we observed; single-hop.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sun_2020.pdf:application/pdf},
+}
+
+@article{ornee2021ou,
+  author = {Ornee, Tasmeen Zaman and Sun, Yin},
+  title  = {Sampling and Remote Estimation for the {O}rnstein--{U}hlenbeck Process Through Queues: Age of Information and Beyond},
+  journal = {IEEE/ACM Transactions on Networking}, volume = {29}, number = {5}, pages = {1962--1975}, year = {2021},
+  note = {PDF: papers/ornshtein_2021.pdf. arXiv:1902.03552. KEY TOOL + FORK: OU (mean-reverting) error p(Delta)=(sigma^2/2theta)(1-e^{-2theta Delta}) SATURATES; Wiener limit -> linear/unbounded. Random-walk vs mean-reverting latent decides HARD COLLAPSE vs BOUNDED PENALTY.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/ornshtein_2021.pdf:application/pdf},
+}
+
+@inproceedings{niu2021magic,
+  author = {Niu, Yaru and Paleja, Rohan and Gombolay, Matthew},
+  title  = {Multi-Agent Graph-Attention Communication and Teaming},
+  booktitle = {Proc. Int. Conf. on Autonomous Agents and MultiAgent Systems (AAMAS)}, year = {2021},
+  note = {PDF: papers/niu_2021_magic.pdf. TOOL (learned dynamic graph): end-to-end graph-attention Scheduler emits a per-timestep comm graph + GAT processor. Adapts to REWARD, not diameter/drift -- the mechanism to repurpose.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/niu_2021_magic.pdf:application/pdf},
+}
+
+@inproceedings{wang2019neuralpg,
+  author = {Wang, Lingxiao and Cai, Qi and Yang, Zhuoran and Wang, Zhaoran},
+  title  = {Neural Policy Gradient Methods: Global Optimality and Rates of Convergence},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2020},
+  note = {PDF: papers/wang_2019_neuralpg.pdf. arXiv:1909.01150. TOOL: overparametrized 2-layer NN (NTK); neural natural PG globally optimal, sublinear rate. SINGLE-agent, STATIONARY, FULL obs. NTK = linear-in-features analysis wearing a neural costume.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/wang_2019_neuralpg.pdf:application/pdf},
+}
+
+@inproceedings{fu2020stac,
+  author = {Fu, Zuyue and Yang, Zhuoran and Wang, Zhaoran},
+  title  = {Single-Timescale Actor-Critic Provably Finds Globally Optimal Policy},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2021},
+  note = {PDF: papers/fu_2020_stac.pdf. arXiv:2008.00483. TOOL: deep NN (NTK) + linear FA; single-timescale AC globally optimal O(K^{-1/2}). SINGLE-agent, STATIONARY, FULL obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/fu_2020_stac.pdf:application/pdf},
+}
+
+@article{li2021mfppo,
+  author = {Li, Yan and Wang, Lingxiao and Yang, Jiachen and Wang, Ethan and Wang, Zhaoran and Zhao, Tuo and Zha, Hongyuan},
+  title  = {Permutation Invariant Policy Optimization for Mean-Field Multi-Agent Reinforcement Learning},
+  journal = {arXiv preprint arXiv:2105.08268}, year = {2021},
+  note = {PDF: papers/cui_2021_pimarl.pdf. arXiv:2105.08268. TOOL: MULTI-agent (mean-field, homogeneous, perm-invariant); overparam 2-layer NN (NTK); MF-PPO global opt, sample complexity indep of N. STATIONARY, effectively FULL obs (state+population).}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cui_2021_pimarl.pdf:application/pdf},
+}
+
+@article{sirignano2020,
+  author = {Sirignano, Justin and Spiliopoulos, Konstantinos},
+  title  = {Mean Field Analysis of Neural Networks: A Central Limit Theorem},
+  journal = {Stochastic Processes and their Applications}, volume = {130}, number = {3}, year = {2020},
+  note = {PDF: papers/sirignano_2020.pdf. arXiv:1808.09372. TOOL: CLT for NN empirical measure around mean-field limit; Gaussian SPDE fluctuations (weak/Sobolev). STATIONARY, full-info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sirignano_2020.pdf:application/pdf},
+}
+
+@inproceedings{perrin2020,
+  author = {Perrin, Sarah and P\'erolat, Julien and Lauri\`ere, Mathieu and Geist, Matthieu and Elie, Romuald and Pietquin, Olivier},
+  title  = {Fictitious Play for Mean Field Games: Continuous Time Analysis and Applications},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2020},
+  note = {PDF: papers/perrin_2020.pdf. arXiv:2007.03458. TOOL: continuous-time fictitious play for MFG; exploitability -> 0 at O(1/t); common noise. Fixed equilibrium target, full-info, non-networked.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/perrin_2020.pdf:application/pdf},
+}
+
+@article{caines2021graphon,
+  author = {Caines, Peter E. and Huang, Minyi},
+  title  = {Graphon Mean Field Games and the {GMFG} Equations},
+  journal = {SIAM Journal on Control and Optimization}, volume = {59}, year = {2021},
+  note = {PDF: papers/caineshuang_2020.pdf. arXiv:2008.10216. TOOL (only NON-exchangeable/networked MFG): equilibrium = vertex-indexed ensemble of local mean fields on a graphon. But FULL state, uniqueness by small-coupling contraction, eps-Nash, NO delay/staleness on the local mean fields, no stability.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/caineshuang_2020.pdf:application/pdf},
+}
+
+@article{bayraktar2020nonuniqueness,
+  author = {Bayraktar, Erhan and Zhang, Xin},
+  title  = {On Non-uniqueness in Mean Field Games},
+  journal = {Proceedings of the American Mathematical Society}, volume = {148}, year = {2020},
+  note = {PDF: papers/bayraktar_2019.pdf. arXiv:1908.06207. Finite-state companion to Cecchin: anti-monotone cost -> multiple equilibria, entropy selection. Evidence that dropping monotonicity gives BRANCHING endogenous targets.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bayraktar_2019.pdf:application/pdf},
+}
+
+@article{moonbasar2020,
+  author = {Moon, Jun and Ba\c{s}ar, Tamer},
+  title  = {Zero-Sum Differential Games on the {Wasserstein} Space},
+  journal = {Communications in Information and Systems}, volume = {20}, year = {2020},
+  note = {PDF: papers/moonbasar_2020.pdf. arXiv:1912.06084. TOOL: zero-sum differential GAME on P2; value = unique viscosity solution of infinite-dim HJI on Wasserstein space. FULL-info, autonomous (terminal-cost target), single-valued.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/moonbasar_2020.pdf:application/pdf},
+}
+
+@article{pogodaevstaritsyn2020,
+  author = {Pogodaev, Nikolay and Staritsyn, Maxim},
+  title  = {Impulsive Control of Nonlocal Transport Equations},
+  journal = {arXiv preprint arXiv:1908.00315}, year = {2020},
+  note = {PDF: papers/pogodaevstaritsyn_2019.pdf. TOOL: impulsive (measure-driven) CONTROL of a nonlocal continuity equation on P1; well-posedness + Pontryagin Maximum Principle. Autonomous, no tracking bound, full-info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/pogodaevstaritsyn_2019.pdf:application/pdf},
+}
+
+@inproceedings{jin2020,
+  author = {Jin, Chi and Kakade, Sham M. and Krishnamurthy, Akshay and Liu, Qinghua},
+  title = {Sample-Efficient Reinforcement Learning of Undercomplete {POMDPs}},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS)},
+  year = {2020},
+  eprint = {2006.12484},
+  archiveprefix = {arXiv},
+  note = {First poly-sample RL for undercomplete POMDPs.},
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/jin2020.pdf:application/pdf},
+}

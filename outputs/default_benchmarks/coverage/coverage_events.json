@@ -1,0 +1,277 @@
+{
+  "events": [
+    {
+      "change_type": "area_expansion",
+      "intensity": {
+        "cells_per_side": 5
+      },
+      "normalized_intensity": 0.125,
+      "provenance": {
+        "applied_round": 60,
+        "cells_per_side": 5,
+        "event_type": "area_expansion",
+        "grid_cols": 25,
+        "grid_rows": 25,
+        "new_area_mask_hash": "3055df528d3551137cbf3e06b2ef5288133ad45adac112f37c347d5d3805ad2d",
+        "new_area_total_free_cells": 225,
+        "new_free_cells": 625,
+        "newly_introduced_free_cells": 225,
+        "old_free_cells": 400
+      },
+      "raw_intensity": 5.0,
+      "seed": 0
+    },
+    {
+      "change_type": "area_expansion",
+      "intensity": {
+        "cells_per_side": 8
+      },
+      "normalized_intensity": 0.5,
+      "provenance": {
+        "applied_round": 60,
+        "cells_per_side": 8,
+        "event_type": "area_expansion",
+        "grid_cols": 28,
+        "grid_rows": 28,
+        "new_area_mask_hash": "6516b1e9715449ee4ec50e9a6c1b353fac39660e27cd174716189e3d392f18d2",
+        "new_area_total_free_cells": 384,
+        "new_free_cells": 784,
+        "newly_introduced_free_cells": 384,
+        "old_free_cells": 400
+      },
+      "raw_intensity": 8.0,
+      "seed": 1
+    },
+    {
+      "change_type": "area_expansion",
+      "intensity": {
+        "cells_per_side": 9
+      },
+      "normalized_intensity": 0.625,
+      "provenance": {
+        "applied_round": 60,
+        "cells_per_side": 9,
+        "event_type": "area_expansion",
+        "grid_cols": 29,
+        "grid_rows": 29,
+        "new_area_mask_hash": "b9fb402fd1a187a67a7a6f1ad2e4316a8417a2fe7f7eafd128af84d10afabfee",
+        "new_area_total_free_cells": 441,
+        "new_free_cells": 841,
+        "newly_introduced_free_cells": 441,
+        "old_free_cells": 400
+      },
+      "raw_intensity": 9.0,
+      "seed": 2
+    },
+    {
+      "change_type": "robot_addition",
+      "intensity": {
+        "robots_added": 4
+      },
+      "normalized_intensity": 1.0,
+      "provenance": {
+        "active_robots": 10,
+        "applied_round": 60,
+        "event_type": "robot_addition",
+        "robots_added": 4,
+        "robots_requested": 4
+      },
+      "raw_intensity": 4.0,
+      "seed": 0
+    },
+    {
+      "change_type": "robot_addition",
+      "intensity": {
+        "robots_added": 1
+      },
+      "normalized_intensity": 0.0,
+      "provenance": {
+        "active_robots": 7,
+        "applied_round": 60,
+        "event_type": "robot_addition",
+        "robots_added": 1,
+        "robots_requested": 1
+      },
+      "raw_intensity": 1.0,
+      "seed": 1
+    },
+    {
+      "change_type": "robot_addition",
+      "intensity": {
+        "robots_added": 4
+      },
+      "normalized_intensity": 1.0,
+      "provenance": {
+        "active_robots": 10,
+        "applied_round": 60,
+        "event_type": "robot_addition",
+        "robots_added": 4,
+        "robots_requested": 4
+      },
+      "raw_intensity": 4.0,
+      "seed": 2
+    },
+    {
+      "change_type": "comm_degradation",
+      "intensity": {
+        "new_radius": 0.18772656147718825
+      },
+      "normalized_intensity": 0.44909375409124697,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "comm_degradation",
+        "new_radius": 0.18772656147718825
+      },
+      "raw_intensity": -0.18772656147718825,
+      "seed": 0
+    },
+    {
+      "change_type": "comm_degradation",
+      "intensity": {
+        "new_radius": 0.09456422970872995
+      },
+      "normalized_intensity": 0.8217430811650801,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "comm_degradation",
+        "new_radius": 0.09456422970872995
+      },
+      "raw_intensity": -0.09456422970872995,
+      "seed": 1
+    },
+    {
+      "change_type": "comm_degradation",
+      "intensity": {
+        "new_radius": 0.05586986703028353
+      },
+      "normalized_intensity": 0.9765205318788659,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "comm_degradation",
+        "new_radius": 0.05586986703028353
+      },
+      "raw_intensity": -0.05586986703028353,
+      "seed": 2
+    },
+    {
+      "change_type": "obstacle",
+      "intensity": {
+        "block_count": 2,
+        "block_size": 4
+      },
+      "normalized_intensity": 0.2916666666666667,
+      "provenance": {
+        "applied_round": 60,
+        "block_count": 2,
+        "block_size": 4,
+        "event_type": "obstacle",
+        "placements": [
+          [
+            14,
+            7
+          ],
+          [
+            13,
+            15
+          ]
+        ]
+      },
+      "raw_intensity": 32.0,
+      "seed": 0
+    },
+    {
+      "change_type": "obstacle",
+      "intensity": {
+        "block_count": 1,
+        "block_size": 2
+      },
+      "normalized_intensity": 0.0,
+      "provenance": {
+        "applied_round": 60,
+        "block_count": 1,
+        "block_size": 2,
+        "event_type": "obstacle",
+        "placements": [
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      "raw_intensity": 4.0,
+      "seed": 1
+    },
+    {
+      "change_type": "obstacle",
+      "intensity": {
+        "block_count": 3,
+        "block_size": 4
+      },
+      "normalized_intensity": 0.4583333333333333,
+      "provenance": {
+        "applied_round": 60,
+        "block_count": 3,
+        "block_size": 4,
+        "event_type": "obstacle",
+        "placements": [
+          [
+            14,
+            14
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "raw_intensity": 48.0,
+      "seed": 2
+    },
+    {
+      "change_type": "sensor_degradation",
+      "intensity": {
+        "new_sensor_radius": 0.08659911762707492
+      },
+      "normalized_intensity": 0.06801764745850147,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "sensor_degradation",
+        "new_sensor_radius": 0.08659911762707492
+      },
+      "raw_intensity": -0.08659911762707492,
+      "seed": 0
+    },
+    {
+      "change_type": "sensor_degradation",
+      "intensity": {
+        "new_sensor_radius": 0.08002777152348325
+      },
+      "normalized_intensity": 0.19944456953033488,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "sensor_degradation",
+        "new_sensor_radius": 0.08002777152348325
+      },
+      "raw_intensity": -0.08002777152348325,
+      "seed": 1
+    },
+    {
+      "change_type": "sensor_degradation",
+      "intensity": {
+        "new_sensor_radius": 0.04473759114480813
+      },
+      "normalized_intensity": 0.9052481771038374,
+      "provenance": {
+        "applied_round": 60,
+        "event_type": "sensor_degradation",
+        "new_sensor_radius": 0.04473759114480813
+      },
+      "raw_intensity": -0.04473759114480813,
+      "seed": 2
+    }
+  ]
+}

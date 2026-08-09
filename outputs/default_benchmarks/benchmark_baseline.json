@@ -1,0 +1,395 @@
+{
+  "band_rule": "numeric bands = mean +/- 2*population-std over seeds WITHIN the same condition/type; clipped only for naturally-bounded metrics (documented); these are observed 3-seed regression bands, NOT confidence intervals or theory. Invariants are COMPUTED evidence, not literal True.",
+  "configs": {
+    "consensus": {
+      "bits_per_payload_element": 32,
+      "path": "configs/consensus_recovery.toml",
+      "recovery_mae_tolerance": 0.01,
+      "rounds": 200,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "coverage": {
+      "bits_per_payload_element": 32,
+      "change_types": [
+        "area_expansion",
+        "robot_addition",
+        "comm_degradation",
+        "obstacle",
+        "sensor_degradation"
+      ],
+      "path": "configs/coverage_recovery.toml",
+      "rounds": 200,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "stratified": true
+    }
+  },
+  "invariants": {
+    "consensus": {
+      "communication_by_algorithm": {
+        "LocalAdaptiveConsensus": 683842,
+        "OracleAverage": 0,
+        "StaticConsensusBaseline": 5600,
+        "StaticLocalOnly": 0
+      },
+      "conditions_ran": [
+        "fast",
+        "slow"
+      ],
+      "config_rounds": 200,
+      "exactly_config_rounds_all_conditions": true,
+      "finite_values": true,
+      "four_algorithms_per_slice": true,
+      "n_nonfinite_values": 0,
+      "n_slices": 1200,
+      "n_slices_missing_four_algorithms": 0,
+      "observed_round_counts": [
+        200
+      ],
+      "oracle_zero_cost": true,
+      "reference_zero_cost": true
+    },
+    "coverage": {
+      "change_types": [
+        "area_expansion",
+        "comm_degradation",
+        "obstacle",
+        "robot_addition",
+        "sensor_degradation"
+      ],
+      "communication_by_algorithm": {
+        "LocalGreedyCoverage": 0,
+        "MapSharingCoverage": 203152,
+        "OracleCoveragePlanner": 0,
+        "StaticSweepCoverage": 0
+      },
+      "complete_same_event_provenance": true,
+      "config_rounds": 200,
+      "covered_le_total_all_rows": true,
+      "exactly_config_rounds_all_trials": true,
+      "expected_n_trials": 15,
+      "finite_values": true,
+      "four_algorithms_per_slice": true,
+      "n_complete_provenance_mismatches": 0,
+      "n_denominator_violations": 0,
+      "n_nonfinite_values": 0,
+      "n_same_event_pairing_violations": 0,
+      "n_slices": 3000,
+      "n_slices_missing_four_algorithms": 0,
+      "n_trials": 15,
+      "observed_round_counts": [
+        200
+      ],
+      "oracle_zero_cost": true,
+      "reference_zero_cost": true,
+      "same_event_pairing": true,
+      "seeds_per_type": {
+        "area_expansion": [
+          0,
+          1,
+          2
+        ],
+        "comm_degradation": [
+          0,
+          1,
+          2
+        ],
+        "obstacle": [
+          0,
+          1,
+          2
+        ],
+        "robot_addition": [
+          0,
+          1,
+          2
+        ],
+        "sensor_degradation": [
+          0,
+          1,
+          2
+        ]
+      },
+      "trial_completeness": true
+    }
+  },
+  "note": "Observed baseline from THIS completed default run only; 3 seeds -> underpowered regression bands.",
+  "observed_bands": {
+    "consensus": {
+      "by_schedule": {
+        "fast": {
+          "n_significant_censored_band": {
+            "lower": 4.223723998020683,
+            "mean": 8.333333333333334,
+            "n": 3,
+            "pop_std": 2.0548046676563256,
+            "upper": 12.442942668645985
+          },
+          "n_significant_censored_band_clip": "clipped low to 0 (count natural bound)",
+          "significant_recovery_fraction_band": {
+            "lower": 0.41335756645346444,
+            "mean": 0.5984126984126984,
+            "n": 3,
+            "pop_std": 0.09252756597961696,
+            "upper": 0.7834678303719323
+          },
+          "significant_recovery_fraction_band_clip": "clipped to [0,1] (fraction natural bounds)",
+          "summary_mean_abs_recovery_time_significant": 4.027027027027027,
+          "summary_n_ineligible": 2,
+          "summary_n_significant": 62,
+          "summary_n_significant_censored": 25,
+          "summary_significant_recovery_fraction": 0.5967741935483871
+        },
+        "slow": {
+          "n_significant_censored_band": {
+            "lower": 0.0,
+            "mean": 0.6666666666666666,
+            "n": 3,
+            "pop_std": 0.4714045207910317,
+            "upper": 1.60947570824873
+          },
+          "n_significant_censored_band_clip": "clipped low to 0 (count natural bound)",
+          "significant_recovery_fraction_band": {
+            "lower": 0.678104858350254,
+            "mean": 0.8666666666666667,
+            "n": 3,
+            "pop_std": 0.09428090415820632,
+            "upper": 1.0
+          },
+          "significant_recovery_fraction_band_clip": "clipped to [0,1] (fraction natural bounds)",
+          "summary_mean_abs_recovery_time_significant": 14.923076923076923,
+          "summary_n_ineligible": 0,
+          "summary_n_significant": 15,
+          "summary_n_significant_censored": 2,
+          "summary_significant_recovery_fraction": 0.8666666666666667
+        }
+      },
+      "hypothesis_outcome": {
+        "fast_mean_abs_recovery_time_significant": 4.027027027027027,
+        "fast_n_ineligible": 2,
+        "fast_n_significant": 62,
+        "fast_n_significant_censored": 25,
+        "fast_recovery_fraction_evaluable": 0.6031746031746031,
+        "fast_recovery_fraction_significant": 0.5967741935483871,
+        "hypothesis": "slow has higher SIGNIFICANT-event recovery fraction and fewer significant censored events than fast (absolute recovery time is descriptive, not required shorter)",
+        "hypothesis_supported": true,
+        "slow_fewer_significant_censored": true,
+        "slow_higher_significant_recovery_fraction": true,
+        "slow_mean_abs_recovery_time_significant": 14.923076923076923,
+        "slow_n_ineligible": 0,
+        "slow_n_significant": 15,
+        "slow_n_significant_censored": 2,
+        "slow_recovery_fraction_evaluable": 0.8666666666666667,
+        "slow_recovery_fraction_significant": 0.8666666666666667
+      }
+    },
+    "coverage": {
+      "by_change_type": {
+        "area_expansion": {
+          "local_peak_drop_band": {
+            "lower": 0.2615987509502171,
+            "mean": 0.38687787376543953,
+            "n": 3,
+            "pop_std": 0.06263956140761119,
+            "upper": 0.5121569965806619
+          },
+          "local_peak_drop_band_clip": "clipped to [-1,1] (fraction-difference bounds)",
+          "local_time_to_cover_new_area_band": {
+            "lower": 38.64913493970637,
+            "mean": 51.333333333333336,
+            "n": 3,
+            "pop_std": 6.342099196813483,
+            "upper": 64.0175317269603
+          },
+          "local_time_to_cover_new_area_band_clip": "clipped low to 0 (round-count bound)",
+          "n_seeds": 3
+        },
+        "comm_degradation": {
+          "local_peak_drop_band": {
+            "lower": -0.007500000000000062,
+            "mean": -0.007500000000000062,
+            "n": 3,
+            "pop_std": 0.0,
+            "upper": -0.007500000000000062
+          },
+          "local_peak_drop_band_clip": "clipped to [-1,1] (fraction-difference bounds)",
+          "n_seeds": 3
+        },
+        "obstacle": {
+          "local_peak_drop_band": {
+            "lower": -0.009326634970432509,
+            "mean": -0.0020535060752452003,
+            "n": 3,
+            "pop_std": 0.0036365644475936545,
+            "upper": 0.005219622819942109
+          },
+          "local_peak_drop_band_clip": "clipped to [-1,1] (fraction-difference bounds)",
+          "n_seeds": 3
+        },
+        "robot_addition": {
+          "local_peak_drop_band": {
+            "lower": -0.007500000000000062,
+            "mean": -0.007500000000000062,
+            "n": 3,
+            "pop_std": 0.0,
+            "upper": -0.007500000000000062
+          },
+          "local_peak_drop_band_clip": "clipped to [-1,1] (fraction-difference bounds)",
+          "n_seeds": 3
+        },
+        "sensor_degradation": {
+          "local_peak_drop_band": {
+            "lower": -0.0031903559372885655,
+            "mean": -0.0008333333333333526,
+            "n": 3,
+            "pop_std": 0.0011785113019776065,
+            "upper": 0.0015236892706218604
+          },
+          "local_peak_drop_band_clip": "clipped to [-1,1] (fraction-difference bounds)",
+          "n_seeds": 3
+        }
+      },
+      "hypothesis_outcome": {
+        "evidence_note": "diagnostic and underpowered with 3 seeds; not a hypothesis test",
+        "hypothesis": "within each change type, larger raw intensity tends to cause a larger local peak drop; reported per type (primary), with an optional secondary pooled normalized-intensity association",
+        "pooled_association_secondary": {
+          "basis": "normalized_intensity only; area_expansion excluded (denominator shock)",
+          "n": 12,
+          "pearson_normalized_intensity_vs_peak_drop_local": -0.2320926407200087,
+          "spearman_normalized_intensity_vs_peak_drop_local": -0.27959351782769853,
+          "status": "SECONDARY/diagnostic only; NOT a primary cross-type association"
+        },
+        "within_type": {
+          "area_expansion": {
+            "mean_peak_drop_local": 0.38687787376543953,
+            "n_distinct_intensities": 3,
+            "n_seeds": 3,
+            "note": "diagnostic per-type association (n small)",
+            "within_type_pearson_intensity_vs_drop": 0.9991924996578947,
+            "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+          },
+          "comm_degradation": {
+            "mean_peak_drop_local": -0.007500000000000062,
+            "n_distinct_intensities": 3,
+            "n_seeds": 3,
+            "note": "diagnostic per-type association (n small)",
+            "within_type_pearson_intensity_vs_drop": null,
+            "within_type_spearman_intensity_vs_drop": null
+          },
+          "obstacle": {
+            "mean_peak_drop_local": -0.0020535060752452003,
+            "n_distinct_intensities": 3,
+            "n_seeds": 3,
+            "note": "diagnostic per-type association (n small)",
+            "within_type_pearson_intensity_vs_drop": 0.9995096052027211,
+            "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+          },
+          "robot_addition": {
+            "mean_peak_drop_local": -0.007500000000000062,
+            "n_distinct_intensities": 2,
+            "n_seeds": 3,
+            "note": "insufficient distinct intensities (<3) for within-type association",
+            "within_type_pearson_intensity_vs_drop": null,
+            "within_type_spearman_intensity_vs_drop": null
+          },
+          "sensor_degradation": {
+            "mean_peak_drop_local": -0.0008333333333333526,
+            "n_distinct_intensities": 3,
+            "n_seeds": 3,
+            "note": "diagnostic per-type association (n small)",
+            "within_type_pearson_intensity_vs_drop": 0.6210397373275547,
+            "within_type_spearman_intensity_vs_drop": 0.8660254037844387
+          }
+        }
+      },
+      "pooled_association_secondary": {
+        "basis": "normalized_intensity only; area_expansion excluded (denominator shock)",
+        "n": 12,
+        "pearson_normalized_intensity_vs_peak_drop_local": -0.2320926407200087,
+        "spearman_normalized_intensity_vs_peak_drop_local": -0.27959351782769853,
+        "status": "SECONDARY/diagnostic only; NOT a primary cross-type association"
+      },
+      "same_event_provenance": {
+        "complete_same_event_provenance_pass": true,
+        "n_complete_provenance_mismatches": 0
+      },
+      "within_type_association": {
+        "area_expansion": {
+          "fraction_recovered_local": 1.0,
+          "mean_fraction_recovery_time_local": 28.666666666666668,
+          "mean_fraction_shock_local": 0.38687787376543953,
+          "mean_newly_introduced_free_cells": 350.0,
+          "mean_normalized_intensity": 0.4166666666666667,
+          "mean_peak_drop_local": 0.38687787376543953,
+          "mean_raw_intensity": 7.333333333333333,
+          "mean_time_to_cover_new_area_local": 51.333333333333336,
+          "n_distinct_intensities": 3,
+          "n_fraction_applicable_local": 3,
+          "n_seeds": 3,
+          "within_type_association_note": "diagnostic per-type association (n small)",
+          "within_type_pearson_intensity_vs_drop": 0.9991924996578947,
+          "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+        },
+        "comm_degradation": {
+          "fraction_recovered_local": null,
+          "mean_fraction_recovery_time_local": null,
+          "mean_normalized_intensity": 0.7491191223783976,
+          "mean_peak_drop_local": -0.007500000000000062,
+          "mean_raw_intensity": -0.11272021940540057,
+          "n_distinct_intensities": 3,
+          "n_fraction_applicable_local": 0,
+          "n_seeds": 3,
+          "within_type_association_note": "diagnostic per-type association (n small)",
+          "within_type_pearson_intensity_vs_drop": null,
+          "within_type_spearman_intensity_vs_drop": null
+        },
+        "obstacle": {
+          "fraction_recovered_local": null,
+          "mean_fraction_recovery_time_local": null,
+          "mean_normalized_intensity": 0.25,
+          "mean_peak_drop_local": -0.0020535060752452003,
+          "mean_raw_intensity": 28.0,
+          "n_distinct_intensities": 3,
+          "n_fraction_applicable_local": 0,
+          "n_seeds": 3,
+          "within_type_association_note": "diagnostic per-type association (n small)",
+          "within_type_pearson_intensity_vs_drop": 0.9995096052027211,
+          "within_type_spearman_intensity_vs_drop": 0.9999999999999998
+        },
+        "robot_addition": {
+          "fraction_recovered_local": null,
+          "mean_fraction_recovery_time_local": null,
+          "mean_normalized_intensity": 0.6666666666666666,
+          "mean_peak_drop_local": -0.007500000000000062,
+          "mean_raw_intensity": 3.0,
+          "n_distinct_intensities": 2,
+          "n_fraction_applicable_local": 0,
+          "n_seeds": 3,
+          "within_type_association_note": "insufficient distinct intensities (<3) for within-type association",
+          "within_type_pearson_intensity_vs_drop": null,
+          "within_type_spearman_intensity_vs_drop": null
+        },
+        "sensor_degradation": {
+          "fraction_recovered_local": null,
+          "mean_fraction_recovery_time_local": null,
+          "mean_normalized_intensity": 0.39090346469755793,
+          "mean_peak_drop_local": -0.0008333333333333526,
+          "mean_raw_intensity": -0.0704548267651221,
+          "n_distinct_intensities": 3,
+          "n_fraction_applicable_local": 0,
+          "n_seeds": 3,
+          "within_type_association_note": "diagnostic per-type association (n small)",
+          "within_type_pearson_intensity_vs_drop": 0.6210397373275547,
+          "within_type_spearman_intensity_vs_drop": 0.8660254037844387
+        }
+      }
+    }
+  }
+}

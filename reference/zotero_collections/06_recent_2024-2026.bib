@@ -1,0 +1,454 @@
+% Zotero collection: 06_recent_2024-2026 (54 entries)
+% Most recent: latest agentic-AI systems/theory, neural-MARL and mean-field/measure-driven results, the tool literature imported for the research gap.
+% Import: File -> Import -> this file -> new collection. PDFs attach from absolute file paths.
+
+@inproceedings{moss2024,
+  author    = {Moss, Robert J. and Corso, Anthony and Caers, Jef and Kochenderfer, Mykel J.},
+  title     = {{BetaZero}: Belief-State Planning for Long-Horizon {POMDPs} using Learned Approximations},
+  booktitle = {Reinforcement Learning Conference (RLC)},
+  year      = {2024},
+  note      = {PDF: papers/moss_2024.pdf. arXiv:2306.00249. Relevance: AlphaZero-style POMDP planner combining offline learned policy/value with online belief-space MCTS and progressive widening; empirical SOTA on long-horizon POMDPs, no formal guarantee.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/moss_2024.pdf:application/pdf},
+}
+
+@inproceedings{levyehudi2024,
+  author    = {Lev-Yehudi, Idan and Barenboim, Moran and Indelman, Vadim},
+  title     = {Simplifying Complex Observation Models in Continuous {POMDP} Planning with Probabilistic Guarantees and Practice},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2024},
+  note      = {PDF: papers/levyehudi_2024.pdf. AAAI 2024. Relevance: Formal total-variation-based bound on the POMDP value gap induced by using a simplified (cheap) observation model online, generalizing particle-belief MDP concentration bounds to continuous observations.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/levyehudi_2024.pdf:application/pdf},
+}
+
+@misc{you2025,
+  author = {You, Yang and Thomas, Vincent and Schutz, Alex and Skilton, Robert and Hawes, Nick and Buffet, Olivier},
+  title  = {Partially Observable Monte-Carlo Graph Search},
+  year   = {2025},
+  eprint = {2507.20951},
+  archivePrefix = {arXiv},
+  note   = {PDF: papers/you_2025.pdf. arXiv:2507.20951. Relevance: Offline sampling-based POMDP planner folding the MC search tree into a finite-state-controller policy graph via belief merging; scales to large POMDPs with convergence for closed FSCs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/you_2025.pdf:application/pdf},
+}
+
+@misc{mangannavar2025,
+  author = {Mangannavar, Rajesh and Tadepalli, Prasad},
+  title  = {{GammaZero}: Learning to Guide Belief-Space Search for Long-Horizon {POMDPs} with Generalizable Graph Representations},
+  year   = {2025},
+  eprint = {2510.14035},
+  archivePrefix = {arXiv},
+  note   = {PDF: papers/mangannavar_2025.pdf. arXiv:2510.14035. Relevance: BetaZero successor using uncertainty-aware graph belief representations + GNN to learn size-generalizable value/policy heuristics guiding belief-space MCTS, with zero-shot transfer to larger POMDP instances.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/mangannavar_2025.pdf:application/pdf},
+}
+
+@inproceedings{huang2024,
+  title     = {Provably Efficient {UCB}-type Algorithms For Learning Predictive State Representations},
+  author    = {Huang, Ruiquan and Liang, Yingbin and Yang, Jing},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {PDF: papers/huang_2023_ucbpsr.pdf. arXiv:2307.00405. Relevance: First UCB-type optimism-based algorithm for general PSRs and first offline PSR sample-complexity result (O(C_inf/sqrt(K)) performance difference).}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/huang_2023_ucbpsr.pdf:application/pdf},
+}
+
+@inproceedings{lu2024,
+  title     = {Rethinking Transformers in Solving {POMDPs}},
+  author    = {Lu, Chenhao and Shi, Ruizhe and Liu, Yuyao and Hu, Kaizhe and Du, Simon S. and Xu, Huazhe},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {235},
+  year      = {2024},
+  note      = {PDF: papers/lu_2024_transformers.pdf. arXiv:2405.17358. Relevance: Shows regular languages reduce to POMDPs and Transformers (which cannot model regular languages/PARITY) are ill-suited; proposes the Deep Linear Recurrent Unit (LRU) which empirically outperforms Transformers.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/lu_2024_transformers.pdf:application/pdf},
+}
+
+@inproceedings{cui2024,
+  title     = {Learning Decentralized Partially Observable Mean Field Control for Artificial Collective Behavior},
+  author    = {Cui, Kai and Hauck, Sascha H. and Fabian, Christian and Koeppl, Heinz},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {PDF: papers/cui_2024.pdf. arXiv:2307.06175. Relevance: Dec-POMFC reduces permutation-invariant Dec-POMDPs to single-agent MDPs; CTDE policy-gradient with N-to-infinity gradient approximation guarantee (Thm 3, p.7) and DP/optimality guarantees for finite swarms.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cui_2024.pdf:application/pdf},
+}
+
+@article{altabaa2024,
+  title   = {On the Role of Information Structure in Reinforcement Learning for Partially-Observable Sequential Teams and Games},
+  author  = {Altabaa, Awni and Yang, Zhuoran},
+  journal = {arXiv preprint arXiv:2403.00993},
+  year    = {2024},
+  note    = {PDF: papers/altabaa_2024.pdf. arXiv:2403.00993. Relevance: Unifies MDP/POMDP/Dec-POMDP/POMG via information-structure DAG; sample-complexity bound via generalized PSR rank under weakly-revealing condition (p.24).}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/altabaa_2024.pdf:application/pdf},
+}
+
+@inproceedings{cai2024,
+  title     = {Provable Partially Observable Reinforcement Learning with Privileged Information},
+  author    = {Cai, Yang and Liu, Xiangyu and Oikonomou, Argyris and Zhang, Kaiqing},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {PDF: papers/cai_2024.pdf. arXiv:2412.00985. Relevance: CTDE theory for POMARL; expert distillation poly under deterministic-filter condition, belief-weighted asymmetric actor-critic poly-sample/quasi-poly-compute, extended to MARL (p.1).}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cai_2024.pdf:application/pdf},
+}
+
+@inproceedings{zhu2024,
+  title     = {{MADIFF}: Offline Multi-agent Learning with Diffusion Models},
+  author    = {Zhu, Zhengbang and Liu, Minghuan and Mao, Liyuan and Kang, Bingyi and Xu, Minkai and Yu, Yong and Ermon, Stefano and Zhang, Weinan},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {PDF: papers/zhu_2024.pdf. NeurIPS 2024 proceedings. Relevance: attention-based diffusion sequence model for offline cooperative Dec-POMDP (partially observable, p.2); unifies decentralized policy + centralized coordination + teammate modeling. Empirical, no theory.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhu_2024.pdf:application/pdf},
+}
+
+@inproceedings{kwon2024,
+  title     = {Prospective Side Information for Latent {MDPs}},
+  author    = {Kwon, Jeongyeol and Efroni, Yonathan and Mannor, Shie and Caramanis, Constantine},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {235},
+  year      = {2024},
+  note      = {PDF: papers/kwon_2024.pdf. arXiv:2310.07596. Relevance: Latent-context POMDP with weak per-episode side information; any sample-efficient algorithm must suffer Omega(K^{2/3}) regret (vs standard Omega(sqrt(K))), with matching upper bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/kwon_2024.pdf:application/pdf},
+}
+
+@inproceedings{liang2024,
+  title     = {{DynaMITE-RL}: A Dynamic Model for Improved Temporal Meta-Reinforcement Learning},
+  author    = {Liang, Anthony and Tennenholtz, Guy and Hsu, Chih-Wei and Chow, Yinlam and Biyik, Erdem and Boutilier, Craig},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {PDF: papers/liang_2024.pdf. arXiv:2402.15957. Relevance: Meta-RL treating time-evolving latent task/context as partial observability; introduces session structure (piecewise-constant latent) + latent-consistency inference. Empirical, no bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/liang_2024.pdf:application/pdf},
+}
+
+@article{bighashdel2024,
+  author  = {Bighashdel, Ariyan and de Geus, Daan and Jancura, Pavol and Dubbelman, Gijs},
+  title   = {Off-Policy Action Anticipation in Multi-Agent Reinforcement Learning},
+  journal = {Journal of Machine Learning Research}, volume = {25}, pages = {1--31}, year = {2024},
+  note    = {PDF: papers/bighashdel_2024.pdf. JMLR v25 (23-0413). Relevance: action-anticipation (OffPA2) scales learning-awareness to non-differentiable large-state general-sum games where parameter-anticipation HOG fails. Stationary env; no equilibrium/regret bound.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/bighashdel_2024.pdf:application/pdf},
+}
+
+@article{yongacoglu2024,
+  author  = {Yongacoglu, Bora and Arslan, G{\"u}rdal and Y{\"u}ksel, Serdar},
+  title   = {Unsynchronized Decentralized Q-Learning: Two Timescale Analysis by Persistence},
+  journal = {SIAM Journal on Control and Optimization}, year = {2024},
+  note    = {PDF: papers/yongacoglu_2024.pdf. arXiv:2308.03239; DOI:10.1137/23M1592559. Relevance: high-prob equilibrium guarantee (Thm 4.1) for UNSYNCHRONIZED decentralized Q-learning in weakly acyclic games; constant LR removes synchronization. Fully observed, endogenous co-learning non-stationarity only.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/yongacoglu_2024.pdf:application/pdf},
+}
+
+@inproceedings{deweese2024,
+  author    = {DeWeese, Alex and Qu, Guannan},
+  title     = {Locally Interdependent Multi-Agent {MDP}: Theoretical Framework for Decentralized Agents with Dynamic Dependencies},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  series    = {PMLR}, volume = {235}, year = {2024},
+  note      = {PDF: papers/deweese2024.pdf. arXiv:2406.06823. Relevance: closed-form decentralized policies under VISIBILITY-RADIUS partial observability; optimal PO decentralized solution is EXPONENTIALLY CLOSE to centralized optimum in visibility V (matched lower bound, Thm 3.1-3.4). ASSUMES exact/synchronous/FREE comm within range -- no bandwidth/delay/staleness; policies computed not learned.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/deweese2024.pdf:application/pdf},
+}
+
+@misc{deweese2025,
+  author = {DeWeese, Alex and Qu, Guannan},
+  title  = {Thinking Beyond Visibility: A Near-Optimal Policy Framework for Locally Interdependent Multi-Agent {MDP}s},
+  year   = {2025}, eprint = {2506.04215}, archivePrefix = {arXiv}, primaryClass = {cs.MA},
+  note   = {PDF: papers/deweese2025.pdf. arXiv:2506.04215. Relevance: Extended Cutoff Policy Class -- near-optimal closed-form PO policies exp-close to full-obs optimum for ANY locally-interdependent MA-MDP; fixes penalty-jittering via memory of out-of-view agents. Still assumes perfect/free memory+comm; no delay/staleness.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/deweese2025.pdf:application/pdf},
+}
+
+@inproceedings{code2025,
+  author    = {Song, Shoucheng and Lin, Youfang and Han, Sheng and Yao, Chang and Wu, Hao and Wang, Shuo and Lv, Kai},
+  title     = {{CoDe}: Communication Delay-Tolerant Multi-Agent Collaboration via Dual Alignment of Intent and Timeliness},
+  booktitle = {Proceedings of the 39th AAAI Conference on Artificial Intelligence}, year = {2025},
+  note      = {PDF: papers/code2025.pdf. arXiv:2501.05207. Relevance: robustness to STALE/asynchronous messages via intent + timeliness down-weighting; beats QMIX/TarMAC/NDQ/CACOM under delay. Empirical (SMAC/GRF/Hallway), no guarantee, no diameter staleness or non-stationary env.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/code2025.pdf:application/pdf},
+}
+
+@article{mao2022,
+  author  = {Mao, Weichao and Zhang, Kaiqing and Zhu, Ruihao and Simchi-Levi, David and Ba{\c{s}}ar, Tamer},
+  title   = {Model-Free Non-Stationary RL: Near-Optimal Regret and Applications in Multi-Agent RL and Inventory Control},
+  journal = {Management Science}, volume = {71}, number = {2}, pages = {1564--1580}, year = {2025},
+  note    = {PDF: papers/mao2022.pdf. arXiv:2010.03161. Relevance: RestartQ-UCB, first MODEL-FREE near-optimal dynamic regret O(S^{1/3}A^{1/3}Delta^{1/3}HT^{2/3}) matching minimax lower bound (Thm 3, p.12). Scheduled restarts (no detection). Single-agent full obs; 'MARL' app is one self-play learner with full obs.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/mao2022.pdf:application/pdf},
+}
+
+@inproceedings{wang2024,
+  author    = {Wang, Caroline and Rahman, Arrasy and Durugkar, Ishan and Liebman, Elad and Stone, Peter},
+  title     = {N-Agent Ad Hoc Teamwork},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) 37}, year = {2024},
+  note      = {PDF: papers/wang_2024.pdf. arXiv:2404.10740. Relevance: NAHT -- controls a variable set among dynamically varying numbers/types of uncontrolled teammates; separation result (single-agent AHT suboptimal for N>1); POAM method. Openness in team composition not E_t; empirical, no guarantee.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/wang_2024.pdf:application/pdf},
+}
+
+@inproceedings{anand2024,
+  author    = {Anand, Emile and Karmarkar, Ishani and Qu, Guannan},
+  title     = {Mean-Field Sampling for Cooperative Multi-Agent Reinforcement Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) 37}, year = {2024},
+  note      = {PDF: papers/anand_2024.pdf. arXiv:2412.00661. Relevance: SUBSAMPLE-MFQ -- near-optimal with optimality gap O(1/sqrt(k)) INDEPENDENT of population n (Thm 4.4). Requires FIXED, homogeneous, interchangeable population (exchangeability); subsample size k is algorithmic knob, not arrivals/departures.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/anand_2024.pdf:application/pdf},
+}
+
+@misc{salehabadi2025,
+  author = {Saleh Abadi, Alireza and Soh, Leen-Kiat},
+  title  = {Challenges in Credit Assignment for Multi-Agent Reinforcement Learning in Open Agent Systems},
+  year   = {2025}, eprint = {2510.27659}, archivePrefix = {arXiv}, primaryClass = {cs.MA},
+  note   = {PDF: papers/salehabadi_2025.pdf. arXiv:2510.27659 (unpublished). Relevance: PROBLEM-DEMONSTRATION -- agent/task/type openness (V_t) breaks the 5 assumptions credit assignment relies on (stationarity, fixed agent set, stable reward, Markov, consistent action-outcome); wildfire/MOASEI demo shows reward collapse. No method, no guarantee.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/salehabadi_2025.pdf:application/pdf},
+}
+
+@inproceedings{hong2024,
+  author = {Hong, Sirui and Zhuge, Mingchen and Chen, Jiaqi and Zheng, Xiawu and Cheng, Yuheng and Zhang, Ceyao and Wang, Jinlin and Wang, Zili and Yau, Steven Ka Shing and Lin, Zijuan and Zhou, Liyang and Ran, Chenyu and Xiao, Lingfeng and Wu, Chenglin and Schmidhuber, J{\"u}rgen},
+  title  = {{MetaGPT}: Meta Programming for A Multi-Agent Collaborative Framework},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2024},
+  note   = {PDF: papers/hong_2023_metagpt.pdf. arXiv:2308.00352. Relevance: SOP assembly-line MAS with shared message-pool (blackboard) + role-based subscription (engineered partial observability); static roles; SoTA 85.9/87.7 Pass@1 HumanEval/MBPP.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/hong_2023_metagpt.pdf:application/pdf},
+}
+
+@inproceedings{qian2024,
+  author = {Qian, Chen and Liu, Wei and Liu, Hongzhang and Chen, Nuo and Dang, Yufan and Li, Jiahao and Yang, Cheng and Chen, Weize and Su, Yusheng and Cong, Xin and Xu, Juyuan and Li, Dahai and Liu, Zhiyuan and Sun, Maosong},
+  title  = {{ChatDev}: Communicative Agents for Software Development},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)}, year = {2024},
+  note   = {PDF: papers/qian_2023_chatdev.pdf. arXiv:2307.07924. Relevance: chat-chain of two-agent dyads; explicitly AVOIDS networked topologies; static roles; communicative dehallucination.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/qian_2023_chatdev.pdf:application/pdf},
+}
+
+@inproceedings{du2024,
+  author = {Du, Yilun and Li, Shuang and Torralba, Antonio and Tenenbaum, Joshua B. and Mordatch, Igor},
+  title  = {Improving Factuality and Reasoning in Language Models through Multiagent Debate},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2024},
+  note   = {PDF: papers/du_2023_debate.pdf. arXiv:2305.14325. Relevance: all-to-all (complete-graph) synchronous-round debate among homogeneous peers; no neighbor restriction; each agent faces a moving distribution of others' outputs (unmodeled non-stationarity).}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/du_2023_debate.pdf:application/pdf},
+}
+
+@inproceedings{zhuge2024,
+  author = {Zhuge, Mingchen and Wang, Wenyi and Kirsch, Louis and Faccio, Francesco and Khizbullin, Dmitrii and Schmidhuber, J{\"u}rgen},
+  title  = {{GPTSwarm}: Language Agents as Optimizable Graphs},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2024},
+  note   = {PDF: papers/zhuge_2024_gptswarm.pdf. arXiv:2402.16823. Relevance: agents as optimizable graphs; communication edges LEARNED via REINFORCE on task utility; closest agentic work to learned-topology graph coordination; centralized optimizer, no partial-obs/non-stationarity analysis.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhuge_2024_gptswarm.pdf:application/pdf},
+}
+
+@article{tran2025,
+  author = {Tran, Khanh-Tung and Dao, Dung and Nguyen, Minh-Duong and Pham, Quoc-Viet and O'Sullivan, Barry and Nguyen, Hoang D.},
+  title  = {Multi-Agent Collaboration Mechanisms: A Survey of {LLM}s},
+  journal = {arXiv preprint arXiv:2501.06322}, year = {2025},
+  note   = {PDF: papers/tran_2025_survey.pdf. arXiv:2501.06322. Relevance: taxonomy of LLM-MAS comm structures (centralized/decentralized/layered/shared-pool) and static vs dynamic agent sets; NOTABLY lacks any non-stationarity or partial-observability axis.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/tran_2025_survey.pdf:application/pdf},
+}
+
+@article{cemri2025,
+  author = {Cemri, Mert and Pan, Melissa Z. and Yang, Shuyi and Agrawal, Lakshya A. and Chopra, Bhavya and Tiwari, Rishabh and Keutzer, Kurt and Parameswaran, Aditya and Klein, Dan and Ramchandran, Kannan and Zaharia, Matei and Gonzalez, Joseph E. and Stoica, Ion},
+  title  = {Why Do Multi-Agent {LLM} Systems Fail?},
+  journal = {arXiv preprint arXiv:2503.13657}, year = {2025},
+  note   = {PDF: papers/cemri_2025.pdf. arXiv:2503.13657. Relevance: MAST taxonomy over 1600+ traces; 36.9pct of failures are Inter-Agent Misalignment (info withholding, ignored input, loss of conversation history) = partial-observability + staleness made empirical; concludes better base models won't fix it.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cemri_2025.pdf:application/pdf},
+}
+
+@inproceedings{zhangattr2025,
+  author = {Zhang, Shaokun and Yin, Ming and Zhang, Jieyu and Liu, Jiale and Han, Zhiguang and Zhang, Jingyang and Li, Beibin and Wang, Chi and Wang, Huazheng and Chen, Yiran and Wu, Qingyun},
+  title  = {Which Agent Causes Task Failures and When? On Automated Failure Attribution of {LLM} Multi-Agent Systems},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)}, year = {2025},
+  note   = {PDF: papers/zhang_attribution_2025.pdf. arXiv:2505.00212 (ICML Spotlight). Relevance: multi-agent credit assignment made empirical; Who&When dataset (127 systems); best method 53.5pct agent-level but only 14.2pct step-level -- attribution near-intractable.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_attribution_2025.pdf:application/pdf},
+}
+
+@article{liu2024lost,
+  author = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title  = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal = {Transactions of the Association for Computational Linguistics (TACL)}, volume = {12}, pages = {157--173}, year = {2024},
+  note   = {PDF: papers/liu_2024.pdf. aclanthology 2024.tacl-1.9. Relevance: U-shaped accuracy vs position -- the context window is a LOSSY, position-dependent observation channel; concrete basis for a non-Markov observation model O(o|s) of an LLM agent.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/liu_2024.pdf:application/pdf},
+}
+
+@inproceedings{sinha2025,
+  author = {Sinha, Akshit and Arun, Arvindh and Goel, Shashwat and Staab, Steffen and Geiping, Jonas},
+  title  = {The Illusion of Diminishing Returns: Measuring Long Horizon Execution in {LLM}s},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2026},
+  note   = {PDF: papers/sinha_2025.pdf. arXiv:2509.09677. Relevance: SELF-CONDITIONING -- an agent's own past errors raise its future error rate; endogenous non-stationarity (kernel at t+1 depends on action at t) that SURVIVES model scaling. The strongest empirical hook for non-stationarity, but intra-agent not inter-agent.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sinha_2025.pdf:application/pdf},
+}
+
+@article{agentdebug2025,
+  author = {Zhu, Kunlun and Liu, Zijia and Li, Bingxuan and Tian, Muxin and Yang, Yingxuan and Zhang, Jiaxun and Han, Pengrui and Xie, Qipeng and Cui, Fuyang and Zhang, Weijia and Ma, Xiaoteng and Yu, Xiaodong and Ramesh, Gowtham and Wu, Jialian and Liu, Zicheng and Lu, Pan and Zou, James and You, Jiaxuan},
+  title  = {Where {LLM} Agents Fail and How They Can Learn From Failures},
+  journal = {arXiv preprint arXiv:2509.25370}, year = {2025},
+  note   = {PDF: papers/zhang_agentdebug_2025.pdf. arXiv:2509.25370. Relevance: cascading failures -- one root error propagates; modular memory/reflection pipelines AMPLIFY it; AgentDebug root-cause localization +24pct. Error propagation = within-trajectory staleness + credit assignment.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_agentdebug_2025.pdf:application/pdf},
+}
+
+@article{sparktofire2026,
+  author = {Xie, Yizhe and Zhu, Congcong and Zhang, Xinyue and Zhu, Tianqing and Ye, Dayong and Qi, Minfeng and Chen, Huajie and Zhou, Wanlei},
+  title  = {From Spark to Fire: Modeling and Mitigating Error Cascades in {LLM}-Based Multi-Agent Collaboration},
+  journal = {arXiv preprint arXiv:2603.04474}, year = {2026},
+  note   = {PDF: papers/sparktofire_2026.pdf. arXiv:2603.04474. Relevance: collaboration as directed dependency graph; cascade amplification, topological sensitivity, CONSENSUS INERTIA (absorbing wrong fixed point) from one error seed. Staleness here is corruption/false-consensus, a HARDER regime than delay.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/sparktofire_2026.pdf:application/pdf},
+}
+
+@inproceedings{park2025,
+  author = {Park, Chanwoo and Liu, Xiangyu and Ozdaglar, Asuman and Zhang, Kaiqing},
+  title  = {Do {LLM} Agents Have Regret? A Case Study in Online Learning and Games},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025},
+  note   = {PDF: papers/park_2025.pdf. arXiv:2403.16843. Relevance: real no-regret/regret theorems (Thm 4.1, 5.1) for LLMs in repeated games -- but only under a hypothetical Gaussian latent model + 'expressive-enough' assumption; bound is about a surrogate, not the LLM.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/park_2025.pdf:application/pdf},
+}
+
+@article{econ2025,
+  author = {Xie, Yi and Zhou, Zhanke and Cao, Chentao and Niu, Qiyu and Liu, Tongliang and Han, Bo},
+  title  = {From Debate to Equilibrium: Belief-Driven Multi-Agent {LLM} Reasoning via Bayesian Nash Equilibrium},
+  journal = {arXiv preprint arXiv:2506.08292}, year = {2025},
+  note   = {PDF: papers/yang_2025.pdf. arXiv:2506.08292. Relevance: only paper to genuinely couple a DEC-POMDP + BNE + sublinear Bayesian regret O(N sqrt(T)/(1-gamma)); BUT the guarantee is for an auxiliary belief/Q-network surrogate, not the token-generating LLM. The state-of-the-art on the exact bridge -- and where it stops.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/yang_2025.pdf:application/pdf},
+}
+
+@article{ragen2025,
+  author = {Wang, Zihan and Wang, Kangrui and Wang, Qineng and Zhang, Pingyue and Li, Linjie and others},
+  title  = {{RAGEN}: Understanding Self-Evolution in {LLM} Agents via Multi-Turn Reinforcement Learning},
+  journal = {arXiv preprint arXiv:2504.20073}, year = {2025},
+  note   = {PDF: papers/wang_2025.pdf. arXiv:2504.20073. Relevance: multi-turn agentic RL; writes MDP then collapses partial obs into 'state = interaction history' (history-MDP, erases the POMDP). Empirical 'Echo Trap' (reward-variance collapse) = a self-induced non-stationarity failure. No theorem.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/wang_2025.pdf:application/pdf},
+}
+
+@article{zhang2025survey,
+  author = {Zhang, Guibin and Geng, Hejia and Yu, Xiaohang and Yin, Zhenfei and others},
+  title  = {The Landscape of Agentic Reinforcement Learning for {LLM}s: A Survey},
+  journal = {arXiv preprint arXiv:2509.02547}, year = {2025},
+  note   = {PDF: papers/zhang_2025.pdf. arXiv:2509.02547. Relevance: explicitly formalizes agentic RL as a POMDP <S,A,P,R,gamma,O> (Eq.2) vs degenerate single-step MDP -- but the POMDP is definitional only, never used to derive a bound. Documents that the primitive is written down and not bound to the LLM.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_2025.pdf:application/pdf},
+}
+
+@inproceedings{fujimoto2025,
+  author = {Fujimoto, Yuma and Abe, Kenshi and Ariu, Kaito},
+  title  = {Learning from Delayed Feedback in Games via Extra Prediction},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)}, year = {2025},
+  note   = {PDF: papers/fujimoto_2025.pdf. arXiv:2509.22426. KILLS broad claim (finite-action): N learners, delayed reward observation, last-iterate Nash in poly-matrix zero-sum + constant social regret O(m^2) (Cor 11,13); impossibility for plain OFTRL under any delay. MISSING: normal-form/static, zero-sum, no Markov state.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/fujimoto_2025.pdf:application/pdf},
+}
+
+@article{yongacoglu2024mfg,
+  author = {Yongacoglu, Bora and Arslan, G{\"u}rdal and Y{\"u}ksel, Serdar},
+  title  = {Mean-Field Games With Finitely Many Players: Independent Learning and Subjectivity},
+  journal = {Journal of Machine Learning Research}, volume = {25}, pages = {1--69}, year = {2024},
+  note   = {PDF: papers/yongacoglu_2024_mfg.pdf. JMLR v25 (22-1207). WOUNDS: independent learners observe others ONLY through partial/compressed/local channel; self-play converges in prob (Thm 25). MISSING: limit is SUBJECTIVE eps-equilibrium (not objective), and MEAN-FIELD (exchangeable) not a general comm graph with delay.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/yongacoglu_2024_mfg.pdf:application/pdf},
+}
+
+@article{huang2026net,
+  author = {Huang, Shijie and Lei, Jinlong and Hong, Yiguang},
+  title  = {No-Regret Learning in Network Stochastic Zero-Sum Games},
+  journal = {Journal of Systems Science and Complexity}, volume = {39}, pages = {831--856}, year = {2026},
+  note   = {PDF: papers/cui_2022_network.pdf (filename mislabeled; authors Huang-Lei-Hong). arXiv:2205.14662. WOUNDS (networked + neighbor comm): opponents seen only via neighbor-aggregated estimates on a (time-varying) graph; O(sqrt T)/O(log T) regret + NE convergence (Thm 2,4). MISSING: STATIC convex-concave saddle game, NO evolving Markov state.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cui_2022_network.pdf:application/pdf},
+}
+
+@article{nguyen2024ne,
+  author = {Nguyen, Duong Thuy Anh and Nguyen, Duong Tung and Nedi{\'c}, Angelia},
+  title  = {Distributed Nash Equilibrium Seeking over Time-Varying Directed Communication Networks},
+  journal = {arXiv preprint arXiv:2201.02323}, year = {2024},
+  note   = {PDF: papers/nguyen_2022.pdf. arXiv:2201.02323. NEAR-MISS (the distributed-NE-seeking exemplar): linear convergence to NE over time-varying digraphs. MISSING: agents use KNOWN local cost-gradients (deterministic gradient play), NOT learning from observations; topology change is not temporal delay/staleness.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/nguyen_2022.pdf:application/pdf},
+}
+
+@article{ortega2024,
+  author = {Ortega, Tomas and Jafarkhani, Hamid},
+  title  = {Decentralized Optimization in Time-Varying Networks with Arbitrary Delays},
+  journal = {arXiv preprint arXiv:2405.19513}, year = {2024},
+  note   = {PDF: papers/nedic_2024delay.pdf (Ortega-Jafarkhani). arXiv:2405.19513. NEAR-MISS (the consensus-SGD trap): proves exactly delay+topology => higher-order degradation on a TIME-VARYING network with arbitrary delays. MISSING: single FIXED shared objective + fixed gradient oracle -- NO co-learning, no mutual-adaptation non-stationarity.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/nedic_2024delay.pdf:application/pdf},
+}
+
+@inproceedings{hughes2024,
+  author = {Hughes, Edward and Dennis, Michael and Parker-Holder, Jack and Behbahani, Feryal and Mavalankar, Aditi and Shi, Yuge and Schaul, Tom and Rockt{\"a}schel, Tim},
+  title  = {Open-Endedness is Essential for Artificial Superhuman Intelligence},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2024},
+  note   = {PDF: papers/hughes_2024.pdf. arXiv:2406.04268. NEAR-MISS (position paper, ZERO theorems): formal DEFINITION of open-endedness (perpetual novelty + learnability w.r.t. an observer). No value function, no branching target, no non-convergence theorem.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/hughes_2024.pdf:application/pdf},
+}
+
+@article{wan2024,
+  author = {Wan, Yuanyu and Wei, Tong and Zhang, Mingli and Song, Yao},
+  title  = {Optimal and Efficient Algorithms for Decentralized Online Convex Optimization},
+  journal = {arXiv preprint arXiv:2402.09173}, year = {2024},
+  note = {PDF: papers/wan_2024_oco.pdf. TOOL: recent MATCHING spectral-gap LB for decentralized ONLINE learning, Omega(n rho^{-1/4} sqrt T). Learning-side counterpart to Scaman; no delay / partial-obs latent / coupling.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/wan_2024_oco.pdf:application/pdf},
+}
+
+@inproceedings{li2025expocomm,
+  author = {Li, Xinran and Wang, Xiaolu and Bai, Chenjia and Zhang, Jun},
+  title  = {Exponential Topology-enabled Scalable Communication in Multi-Agent Reinforcement Learning},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025},
+  note = {PDF: papers/xu_2025.pdf. arXiv:2502.19717. TOOL (sharpest diameter-lever): fixes MARL comm to a small-DIAMETER exponential graph for rapid dissemination; O(N) cost, zero-shot scaling. Static per-step overlay -- NOT drift-adaptive.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/xu_2025.pdf:application/pdf},
+}
+
+@inproceedings{zhang2025agentprune,
+  author = {Zhang, Guibin and Yue, Yanwei and Li, Zhixun and Yun, Sukwon and Wan, Guancheng and Wang, Kun and Cheng, Dawei and Yu, Jeffrey Xu and Chen, Tianlong},
+  title  = {Cut the Crap: An Economical Communication Pipeline for {LLM}-based Multi-Agent Systems},
+  booktitle = {International Conference on Learning Representations (ICLR)}, year = {2025},
+  note = {PDF: papers/zhang_2025_agentprune.pdf. arXiv:2410.02506. TOOL/CONTRAST: learns a low-rank graph mask, ONE-SHOT prunes LLM-agent comm. Static-task token economy; no temporal adaptation, no diameter/drift objective.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_2025_agentprune.pdf:application/pdf},
+}
+
+@inproceedings{zhang2025gdesigner,
+  author = {Zhang, Guibin and Yue, Yanwei and Sun, Xiangguo and Wan, Guancheng and Yu, Miao and Fang, Junfeng and Wang, Kun and Chen, Tianlong and Cheng, Dawei},
+  title  = {{G-Designer}: Architecting Multi-agent Communication Topologies via Graph Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2025},
+  note = {PDF: papers/zhang_2025_gdesigner.pdf. arXiv:2410.11782. TOOL: VGAE decodes task-adaptive topology with an all-connected VIRTUAL HUB (diameter-2 overlay = multi-source lever). Adapts to task identity, NOT temporal drift.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_2025_gdesigner.pdf:application/pdf},
+}
+
+@inproceedings{liu2024dylan,
+  author = {Liu, Zijun and Zhang, Yanzhe and Li, Peng and Liu, Yang and Yang, Diyi},
+  title  = {A Dynamic {LLM}-Powered Agent Network for Task-Oriented Agent Collaboration},
+  booktitle = {Conference on Language Modeling (COLM)}, year = {2024},
+  note = {PDF: papers/liu_2024_dylan.pdf. arXiv:2310.02170. TOOL: dynamic layered agent network (T-FFN), per-round selection + early stop -- time-varying structure driven by answer-quality, not latent drift.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/liu_2024_dylan.pdf:application/pdf},
+}
+
+@article{duan2024ltscg,
+  author = {Duan, Wei and Lu, Jie and Xuan, Junyu},
+  title  = {Inferring Latent Temporal Sparse Coordination Graph for Multi-Agent Reinforcement Learning},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems}, year = {2024},
+  note = {PDF: papers/duan_2024_ltscg.pdf. arXiv:2403.19253. TOOL: infers a sparse TEMPORAL coordination graph from agent history (Predict-Future + Infer-Present). History-conditioned learned topology -- reward-driven, no drift/staleness or diameter objective.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/duan_2024_ltscg.pdf:application/pdf},
+}
+
+@inproceedings{zhang2025deepmarl,
+  author = {Zhang, Zhiyao and Oh, Myeung Suk and Hairi, FNU and Luo, Ziyue and Velasquez, Alvaro and Liu, Jia},
+  title  = {Finite-Time Global Optimality Convergence in Deep Neural Actor-Critic Methods for Decentralized Multi-Agent Reinforcement Learning},
+  booktitle = {International Conference on Machine Learning (ICML)}, year = {2025},
+  note = {PDF: papers/zhang_2025_deepmarl.pdf. arXiv:2505.18433. CLOSEST NEURAL-MARL: decentralized/networked gossip, deep ReLU AC (NTK width), O(1/T)/O(1/eps^3) global opt. BUT reconstructs GLOBAL state via consensus (=zero staleness, the opposite of our lag), STATIONARY. No partial obs, no drift.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/zhang_2025_deepmarl.pdf:application/pdf},
+}
+
+@article{cavagnari2023mpvf,
+  author = {Cavagnari, Giulia and Savar\'e, Giuseppe and Sodini, Giacomo Enrico},
+  title  = {A Lagrangian Approach to Totally Dissipative Evolutions in {Wasserstein} Spaces},
+  journal = {arXiv preprint arXiv:2305.05211 (cf. Probab. Theory Related Fields 185, 2023)}, year = {2025},
+  note = {PDF: papers/CavagnariSavareSodini_2023.pdf. KEY TOOL (the moving-measure calculus): measure differential INCLUSIONS via multivalued probability vector fields on P2; existence/uniqueness/STABILITY + lambda-EVI contraction semigroup; models SET-VALUED/BRANCHING measure dynamics. BUT no control, no cost, no target, no network.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/CavagnariSavareSodini_2023.pdf:application/pdf},
+}
+
+@article{adelman2024measurized,
+  author = {Adelman, Daniel and Olivares-Nadal, Alba V.},
+  title  = {Measurized {Markov} Decision Processes},
+  journal = {arXiv preprint arXiv:2405.03888}, year = {2024},
+  note = {PDF: papers/Adelman_2024.pdf. TOOL: MDP lifted so the STATE is a probability measure; discounted + average-reward optimality + LP. Genuine measure-valued optimality but STATIONARY model, no observation process, no network.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/Adelman_2024.pdf:application/pdf},
+}
+
+@article{preuett2025podist,
+  author = {Preuett, Larry and Zhang, Qiang and Ahmad, Muhammad Aurangzeb},
+  title  = {Provable Distributional Value Iteration under Partial Observability},
+  journal = {arXiv preprint arXiv:2505.06518}, year = {2025},
+  note = {PDF: papers/Preuett_2025.pdf. TOOL (only one with partial obs): distributional RL over POMDP BELIEF space; gamma-contraction of PO distributional Bellman in sup-Wasserstein (psi-vectors). BUT single-agent, STATIONARY, and a near-trivial belief-MDP corollary. No network, no drift.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/Preuett_2025.pdf:application/pdf},
+}
+
+@article{averboukhvolkov2025,
+  author = {Averboukh, Yurii and Volkov, Dmitrii},
+  title  = {Upper and Lower Bounds of the Value Function for Optimal Control in the {Wasserstein} Space},
+  journal = {arXiv preprint arXiv:2504.18232}, year = {2025},
+  note = {PDF: papers/averboukhvolkov_2025.pdf. TOOL: nonsmooth (proximal) viscosity characterization of the value function for control of nonlocal continuity equations on P2 + proximal-aiming feedbacks. Autonomous, single-valued, no tracking bound, full-info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/averboukhvolkov_2025.pdf:application/pdf},
+}
+
+@article{cavagnarisavaresodini2025,
+  author = {Cavagnari, Giulia and Savar\'e, Giuseppe and Sodini, Giacomo Enrico},
+  title  = {Stochastic Euler Schemes and Dissipative Evolutions in the Space of Probability Measures},
+  journal = {arXiv preprint arXiv:2505.20801}, year = {2025},
+  note = {PDF: papers/cavagnarissave_2025.pdf. KEY TOOL: lambda-DISSIPATIVE MPVF (set-valued) evolutions in P2 via EVI + Euler-scheme convergence -- the metric dissipativity inequality that WOULD generate a Wasserstein tracking bound. But used for well-posedness/scheme convergence; NO control input, NO moving-target tracking bound, NO partial info.}
+  file = {:/Users/kraghavan/Documents/Krishnan__/projects/2026/pomdp_marl_non-stationarity/papers/cavagnarissave_2025.pdf:application/pdf},
+}

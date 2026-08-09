@@ -1,0 +1,56 @@
+{
+  "change_round": 60,
+  "change_types": [
+    "area_expansion",
+    "robot_addition",
+    "comm_degradation",
+    "obstacle",
+    "sensor_degradation"
+  ],
+  "intensity": {
+    "area_expansion": {
+      "cells_per_side_max": 12,
+      "cells_per_side_min": 4
+    },
+    "comm_degradation": {
+      "new_radius_max": 0.3,
+      "new_radius_min": 0.05
+    },
+    "obstacle": {
+      "block_count_max": 4,
+      "block_count_min": 1,
+      "block_size_max": 5,
+      "block_size_min": 2
+    },
+    "robot_addition": {
+      "robots_added_max": 4,
+      "robots_added_min": 1
+    },
+    "sensor_degradation": {
+      "new_sensor_radius_max": 0.09,
+      "new_sensor_radius_min": 0.04
+    }
+  },
+  "output": {
+    "bits_per_payload_element": 32,
+    "directory": "outputs/default_benchmarks/coverage",
+    "plot_dpi": 110
+  },
+  "recovery": {
+    "fraction_disruption_epsilon": 0.01,
+    "fraction_recovery_ratio": 0.95,
+    "hold_rounds": 3,
+    "new_area_target_fraction": 0.95,
+    "post_event_window": 20,
+    "progress_epsilon": 0.05,
+    "progress_recovery_ratio": 0.5,
+    "progress_window": 5
+  },
+  "rounds": 200,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "stratified": true
+}

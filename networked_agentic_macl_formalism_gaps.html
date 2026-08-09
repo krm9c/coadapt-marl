@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time-Varying Networked Games for Agentic Multi-Agent Continual Learning</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --ink: #1f2933;
+      --muted: #52616b;
+      --card: #ffffff;
+      --line: #d6cdc0;
+      --accent: #375a7f;
+      --accent-2: #8a4f2a;
+      --code-bg: #f0ebe3;
+      --good: #2f684e;
+      --warn: #8a4f2a;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.58;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 42px 22px 72px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--line);
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.18;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 2.12rem;
+    }
+
+    h2 {
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 1.45rem;
+      margin-top: 34px;
+      padding-top: 16px;
+    }
+
+    h3 {
+      color: var(--accent-2);
+      font-size: 1.08rem;
+      margin-top: 20px;
+    }
+
+    p {
+      margin: 9px 0;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      background: var(--code-bg);
+      border-radius: 4px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.94em;
+      padding: 1px 5px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      padding: 14px;
+      white-space: pre-wrap;
+    }
+
+    table {
+      background: var(--card);
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 14px 0;
+      width: 100%;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eee6da;
+      color: var(--accent);
+      text-align: left;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 930px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 1px 0 rgba(31, 41, 51, 0.04);
+      margin: 18px 0;
+      padding: 18px 20px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    }
+
+    .tag {
+      background: #fbfaf7;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      display: inline-block;
+      font-size: 0.86rem;
+      margin: 2px 4px 2px 0;
+      padding: 2px 8px;
+    }
+
+    .note {
+      border-left: 4px solid var(--warn);
+      color: var(--muted);
+      padding-left: 12px;
+    }
+
+    .claim {
+      border-left: 4px solid var(--good);
+      color: var(--ink);
+      padding-left: 12px;
+    }
+
+    .math-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 12px 0;
+      padding: 14px;
+    }
+
+    .citation-list li {
+      margin-bottom: 8px;
+    }
+
+    .diagram {
+      background: #fbfaf7;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin: 14px 0;
+      overflow-x: auto;
+      padding: 12px;
+    }
+
+    .diagram svg {
+      display: block;
+      height: auto;
+      margin: 0 auto;
+      max-width: 100%;
+    }
+
+    .caption {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .pill-blue { fill: #e8f0fa; stroke: #2c5282; }
+    .pill-orange { fill: #fff1e2; stroke: #c8702a; }
+    .pill-green { fill: #e8f6ef; stroke: #2f7052; }
+    .pill-red { fill: #ffebee; stroke: #aa4c5a; }
+    .pill-purple { fill: #f1ebf8; stroke: #654a87; }
+    .svg-text { font-family: Georgia, 'Times New Roman', serif; font-size: 13px; fill: #1f2933; }
+    .svg-title { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-weight: 700; fill: #375a7f; }
+    .svg-small { font-family: Georgia, 'Times New Roman', serif; font-size: 11px; fill: #52616b; }
+    .edge-blue { stroke: #2c5282; stroke-width: 2; fill: none; marker-end: url(#arrow-blue); }
+    .edge-orange { stroke: #c8702a; stroke-width: 2; fill: none; stroke-dasharray: 5 3; marker-end: url(#arrow-orange); }
+    .edge-green { stroke: #2f7052; stroke-width: 2; fill: none; marker-end: url(#arrow-green); }
+    .edge-red { stroke: #aa4c5a; stroke-width: 2; fill: none; stroke-dasharray: 4 3; marker-end: url(#arrow-red); }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Time-Varying Networked Games for Agentic Multi-Agent Continual Learning</h1>
+      <p class="subtitle">
+        A research scaffold for formalizing graph-structured agent teams whose interaction network, roles, tools, information flow, and policies evolve over time under latent non-stationarity.
+      </p>
+      <p>
+        <span class="tag">networked stochastic games</span>
+        <span class="tag">continual MARL</span>
+        <span class="tag">latent non-stationarity</span>
+        <span class="tag">partial observability</span>
+        <span class="tag">adaptive control</span>
+        <span class="tag">robot teams</span>
+        <span class="tag">agentic AI</span>
+        <span class="tag">graph forgetting</span>
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>Broad Theme</h2>
+      <p class="claim">
+        The broad theme is <strong>continual adaptation in time-varying networked games</strong>: adaptive agents interact over a graph, the graph and hidden task regime change over time, and agents must infer, adapt, communicate, and remember without losing prior coordination structures.
+      </p>
+      <p>
+        This is both a math/control problem and a robotics/agentic AI problem. The math/control side asks about observability, stability, memory, communication, and forgetting in time-varying latent networked stochastic games. The robotics/agentic side asks how teams of robots or AI agents should reconfigure communication, delegation, tool use, memory access, and verification graphs as tasks, tools, roles, and teammates change.
+      </p>
+      <p>
+        The central object is not just a POMDP, not just a MARL benchmark, and not just a static graph workflow. The central object is a <strong>sequence of networked games</strong> in which both a latent mode \(z_k\) and an interaction graph \(G_k\) may evolve.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Positioning Claim</h2>
+      <p>
+        This should not be pitched as a completely new field. The correct claim is that several literatures contain pieces of the problem, but the synthesis is missing. Networked games study graph-structured interactions; MARL studies learning in stochastic games; Dec-POMDPs and POSGs study decentralized partial observability; continual learning studies adaptation and forgetting; control theory studies stability, observability, switching, and networked systems; and agentic AI uses graph-like orchestration in practice. What is missing is a unified formalism for <strong>time-varying networked agentic systems</strong> where the interaction graph, policies, roles, tools, memory, and information structure evolve under latent non-stationarity.
+      </p>
+      <p class="note">
+        Avoid claiming: "no one has studied this," "this is a new field," or "POMDPs equal non-stationarity." Use: "these threads remain fragmented," "current models usually fix one or more evolving objects," and "agentic AI uses graphs operationally but usually not as time-varying game states."
+      </p>
+    </section>
+
+    <section>
+      <h2>Literature Map</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Literature</th>
+            <th>What it gives</th>
+            <th>What is missing for this vision</th>
+            <th>How to connect it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Networked / graphical games</td>
+            <td>Local interactions and payoff dependencies over a graph.</td>
+            <td>Often fixed graphs, fixed games, and limited continual adaptation.</td>
+            <td>Use the graph backbone, but let \(G_k\) become time-varying, partially observed, and part of the game state.</td>
+          </tr>
+          <tr>
+            <td>Stochastic games and MARL</td>
+            <td>Joint actions, rewards, transitions, learning agents, CTDE, and MARL algorithms.</td>
+            <td>Non-stationarity is often treated as training instability rather than structured latent regime evolution.</td>
+            <td>Model non-stationarity through latent mode-graph sequences \((z_k,G_k)\).</td>
+          </tr>
+          <tr>
+            <td>Dec-POMDPs / POSGs</td>
+            <td>Decentralized information, local histories, belief, memory, and communication.</td>
+            <td>Typically fixed game structure rather than continually evolving task-graph regimes.</td>
+            <td>Each agent faces a POMDP-like local problem because \((z_k,G_k)\) is hidden.</td>
+          </tr>
+          <tr>
+            <td>Continual learning / continual RL</td>
+            <td>Adaptation, forgetting, retention, transfer, and stability-plasticity.</td>
+            <td>Mostly single-agent or supervised; weak notions of coordination or graph forgetting.</td>
+            <td>Extend forgetting to individual, team, coordination, role, teammate-model, and graph forgetting.</td>
+          </tr>
+          <tr>
+            <td>Control / networked dynamical systems</td>
+            <td>Stability, observability, controllability, switching systems, hybrid systems, and decentralized control.</td>
+            <td>Usually not combined with learning agents that continually update policies and memories.</td>
+            <td>Study coupled learning dynamics \(\Theta_{k+1}=U(\Theta_k,D_k,M_k,G_k)\) under switching graph-mode regimes.</td>
+          </tr>
+          <tr>
+            <td>Agentic AI orchestration</td>
+            <td>Planner-worker-verifier graphs, tool routing, memory graphs, debate graphs, and workflow DAGs.</td>
+            <td>Graphs are usually static orchestration artifacts, not formal evolving game variables.</td>
+            <td>Use agentic systems as motivation and testbeds for time-varying graph adaptation.</td>
+          </tr>
+          <tr>
+            <td>Robotics / multi-robot systems</td>
+            <td>Physical teams, communication constraints, role assignment, failures, sensor limitations, and reconfiguration.</td>
+            <td>Need formal links between graph switching, learning, memory, and prior coordination retention.</td>
+            <td>Use robot teams as embodied instances of time-varying networked games.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Basic Formalism</h2>
+      <p>
+        Let \(k\) index a regime, task block, deployment phase, or environmental condition. At regime \(k\), the active agents, tools, memories, planners, verifiers, or robot modules form a graph
+        \[
+          G_k=(V_k,E_k).
+        \]
+        Edges may encode communication, delegation, observation, physical interaction, coordination dependency, learning, trust, or tool access.
+      </p>
+      <div class="math-block">
+        \[
+        \mathcal{M}_k = \left(G_k,\mathcal{S}_k,\{\mathcal{A}_i^k\}_{i\in V_k},\{\mathcal{O}_i^k\}_{i\in V_k},P_{z_k,G_k},\{R^i_{z_k,G_k}\}_{i\in V_k},\{\Omega^i_{z_k,G_k}\}_{i\in V_k},\gamma\right).
+        \]
+      </div>
+      <p>
+        Here \(z_k\in\mathcal{Z}\) is a latent mode. It may encode task type, environment regime, role assignment, tool reliability, teammate type, communication protocol, sensor quality, or graph-generation mechanism.
+      </p>
+      <div class="math-block">
+        \[
+        s_{t+1}\sim P_{z_k,G_k}(s_{t+1}\mid s_t,a_t^1,\ldots,a_t^N),
+        \]
+        \[
+        o_t^i\sim \Omega^i_{z_k,G_k}(o_t^i\mid s_t,G_k),
+        \]
+        \[
+        a_t^i\sim \pi_i(a_t^i\mid h_t^i,b_t^i,\mathcal{N}_k(i);\theta_i).
+        \]
+      </div>
+      <p>
+        Agent \(i\) sees only its local history
+        \[
+          h_t^i=(o_1^i,a_1^i,m_1^i,r_1^i,\ldots,o_t^i),
+        \]
+        and may maintain a belief or internal state
+        \[
+          b_t^i\approx q_\phi(z_k,G_k\mid h_t^i,\{m_t^{j\to i}:j\in\mathcal{N}_k(i)\}).
+        \]
+      </p>
+      <p>
+        Across regimes, both the latent mode and graph may evolve:
+      </p>
+      <div class="math-block">
+        \[
+          (z_{k+1},G_{k+1})\sim Q(z_{k+1},G_{k+1}\mid z_k,G_k,H_k).
+        \]
+      </div>
+      <p>
+        The agents also update their policies and memories:
+      </p>
+      <div class="math-block">
+        \[
+          \theta_{k+1}^i=U_i(\theta_k^i,D_k^i,M_k^i,\{m^{j\to i}\}_{j\in\mathcal{N}_k(i)}),
+        \]
+        \[
+          \Theta_{k+1}=U(\Theta_k,D_k,M_k,G_k).
+        \]
+      </div>
+      <p class="note">
+        The local problem faced by each agent is POMDP-like because \((z_k,G_k,\pi_k^{-i},\theta_k^{-i})\) are hidden. The global object, however, is a time-varying latent-mode partially observable networked stochastic game.
+      </p>
+    </section>
+
+    <section>
+      <h2>Starting Point Project: Decentralized Regime Recovery</h2>
+      <p class="claim">
+        The first project should demonstrate a bottleneck in domains people already care about: robotics, agentic AI workflows, and scientific scheduling workflows. The shared problem is <strong>decentralized regime recovery</strong>: agents must recover effective coordination after a hidden mode and/or graph changes, using only local histories and local communication.
+      </p>
+      <p>
+        The top-level object is a regime
+        \[
+          \rho_k=(z_k,G_k^{\mathrm{int}},G_k^{\mathrm{comm}}),
+        \]
+        where \(z_k\) is a latent mode, \(G_k^{\mathrm{int}}\) is the interaction/dependency graph, and \(G_k^{\mathrm{comm}}\) is the communication graph. The goal is not centralized state estimation. The deployable agents observe only local histories
+        \[
+          h_t^i=(o_1^i,a_1^i,m_1^i,r_1^i,\ldots,o_t^i)
+        \]
+        and messages from neighbors \(j\in\mathcal{N}_{G_k^{\mathrm{comm}}}(i)\). Centralized oracles are used only as upper bounds to measure the cost of decentralization.
+      </p>
+      <p>
+        A useful first diagnostic sequence is:
+        \[
+          \rho_A\rightarrow \rho_B\rightarrow \rho_A.
+        \]
+        This tests whether a system can recover a previously useful coordination structure after adapting to a different graph-mode regime. The main metrics are regime recovery gap, recovery time, communication cost, and decentralization gap.
+      </p>
+      <p class="note">
+        The shared harness should define the active regime object \(\rho=(z,G^{\mathrm{int}},G^{\mathrm{comm}})\), local observations, message routing, metrics, and logging. It should not own a universal regime-change schedule. Regime evolution belongs to the domain: robotics may have failures and moving communication graphs; agentic workflows may add tools or verifiers; scheduling workflows may add sites, queues, or transfer bottlenecks; consensus toys may grow the communication matrix over time. Domains may still use \(\rho_A\rightarrow\rho_B\rightarrow\rho_A\) when it is the right diagnostic.
+      </p>
+
+      <h3>Example 1: Scientific Scheduling Workflow</h3>
+      <p>
+        This is the strongest starting example because it connects directly to existing work on SWARM/Kiso, workflow anomaly detection, FlowBench, scheduling, and resilient scientific infrastructure. The graph is not metaphorical: scientific workflows are DAG-structured, resource-constrained, partially observed systems whose resource, monitoring, and communication graphs change with failures and load.
+      </p>
+      <div class="diagram">
+        <svg viewBox="0 0 920 300" role="img" aria-label="Scientific scheduling workflow as a time-varying networked game">
+          <defs>
+            <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2c5282" /></marker>
+            <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c8702a" /></marker>
+            <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f7052" /></marker>
+            <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#aa4c5a" /></marker>
+          </defs>
+          <text x="25" y="28" class="svg-title">Scientific scheduling workflow</text>
+          <rect x="25" y="50" width="870" height="210" rx="12" fill="#f7f4ee" stroke="#d6cdc0" />
+          <rect x="60" y="95" width="95" height="34" rx="8" class="pill-blue" stroke-width="2" /><text x="78" y="117" class="svg-text">Manager</text>
+          <rect x="210" y="65" width="90" height="34" rx="8" class="pill-orange" stroke-width="2" /><text x="232" y="87" class="svg-text">Task A</text>
+          <rect x="210" y="145" width="90" height="34" rx="8" class="pill-orange" stroke-width="2" /><text x="232" y="167" class="svg-text">Task B</text>
+          <rect x="370" y="65" width="95" height="34" rx="8" class="pill-purple" stroke-width="2" /><text x="396" y="87" class="svg-text">Site 1</text>
+          <rect x="370" y="145" width="95" height="34" rx="8" class="pill-purple" stroke-width="2" /><text x="396" y="167" class="svg-text">Site 2</text>
+          <rect x="540" y="65" width="100" height="34" rx="8" class="pill-green" stroke-width="2" /><text x="563" y="87" class="svg-text">Monitor</text>
+          <rect x="540" y="145" width="100" height="34" rx="8" class="pill-red" stroke-width="2" /><text x="565" y="167" class="svg-text">AD/LLM</text>
+          <rect x="710" y="95" width="105" height="34" rx="8" class="pill-blue" stroke-width="2" /><text x="735" y="117" class="svg-text">Scheduler</text>
+          <path d="M155 112 C175 95, 190 85, 210 82" class="edge-blue" />
+          <path d="M155 112 C178 128, 190 152, 210 162" class="edge-blue" />
+          <path d="M300 82 L370 82" class="edge-orange" />
+          <path d="M300 162 L370 162" class="edge-orange" />
+          <path d="M465 82 L540 82" class="edge-green" />
+          <path d="M465 162 L540 162" class="edge-green" />
+          <path d="M640 82 C670 88, 685 100, 710 106" class="edge-red" />
+          <path d="M640 162 C670 150, 690 128, 710 118" class="edge-red" />
+          <text x="60" y="225" class="svg-small">Hidden mode \(z_k\): site slowdown, transfer degradation, task failure, queue surge, monitor drift.</text>
+          <text x="60" y="245" class="svg-small">Agents see only local queues/logs/alerts; communication follows \(G_k^{\mathrm{comm}}\).</text>
+        </svg>
+        <div class="caption">Formal regime: \(\rho_k=(z_k,G_k^{\mathrm{dep}},G_k^{\mathrm{res}},G_k^{\mathrm{comm}})\). Bottleneck: local schedulers cannot distinguish site slowdown from transfer degradation without local communication.</div>
+      </div>
+      <p>
+        An initial realistic controlled experiment is normal workflow \(\rightarrow\) transfer degradation \(\rightarrow\) normal workflow. Compare a static heuristic scheduler, a local adaptive scheduler, a memory scheduler, a local communication scheduler, a belief/mode-aware scheduler, and a centralized oracle upper bound.
+      </p>
+
+      <h3>Example 2: Agentic AI Workflow</h3>
+      <p>
+        This example is intentionally small and controlled: do not start with open-ended LLM agents. Use simulated modules with mode-dependent reliability, then later replace modules with LLM/tool calls. The bottleneck is that the planner sees degraded task success but does not know whether the tool, worker, verifier, memory, or task distribution changed.
+      </p>
+      <div class="diagram">
+        <svg viewBox="0 0 920 275" role="img" aria-label="Agentic workflow as decentralized time-varying networked game">
+          <defs>
+            <marker id="arrow-blue2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2c5282" /></marker>
+            <marker id="arrow-orange2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c8702a" /></marker>
+            <marker id="arrow-green2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f7052" /></marker>
+            <marker id="arrow-red2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#aa4c5a" /></marker>
+          </defs>
+          <text x="25" y="28" class="svg-title">Agentic AI workflow</text>
+          <rect x="25" y="50" width="870" height="190" rx="12" fill="#f7f4ee" stroke="#d6cdc0" />
+          <rect x="55" y="105" width="95" height="34" rx="8" class="pill-blue" stroke-width="2" /><text x="78" y="127" class="svg-text">Planner</text>
+          <rect x="210" y="65" width="90" height="34" rx="8" class="pill-orange" stroke-width="2" /><text x="230" y="87" class="svg-text">Worker</text>
+          <rect x="210" y="145" width="90" height="34" rx="8" class="pill-orange" stroke-width="2" /><text x="236" y="167" class="svg-text">Tool</text>
+          <rect x="390" y="65" width="95" height="34" rx="8" class="pill-green" stroke-width="2" /><text x="410" y="87" class="svg-text">Memory</text>
+          <rect x="390" y="145" width="95" height="34" rx="8" class="pill-red" stroke-width="2" /><text x="410" y="167" class="svg-text">Verifier</text>
+          <rect x="575" y="105" width="105" height="34" rx="8" class="pill-blue" stroke-width="2" /><text x="600" y="127" class="svg-text">Monitor</text>
+          <rect x="750" y="105" width="95" height="34" rx="8" class="pill-purple" stroke-width="2" /><text x="775" y="127" class="svg-text">Output</text>
+          <path d="M150 122 C175 95, 190 82, 210 82" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrow-blue2)" />
+          <path d="M150 122 C175 145, 190 162, 210 162" stroke="#c8702a" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow-orange2)" />
+          <path d="M300 82 L390 82" stroke="#2f7052" stroke-width="2" fill="none" marker-end="url(#arrow-green2)" />
+          <path d="M300 162 L390 162" stroke="#aa4c5a" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-red2)" />
+          <path d="M485 82 C520 90, 545 105, 575 116" stroke="#2f7052" stroke-width="2" fill="none" marker-end="url(#arrow-green2)" />
+          <path d="M485 162 C520 150, 545 132, 575 124" stroke="#aa4c5a" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-red2)" />
+          <path d="M680 122 L750 122" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrow-blue2)" />
+          <text x="55" y="215" class="svg-small">Hidden mode \(z_k\): tool unreliable, memory stale, worker drift, verification needed, task shift.</text>
+        </svg>
+        <div class="caption">Formal regime: \(\rho_k=(z_k,G_k^{\mathrm{delegation}},G_k^{\mathrm{comm}})\). Bottleneck: local failure signals do not reveal which module changed.</div>
+      </div>
+      <p>
+        An initial realistic controlled experiment is tool reliable \(\rightarrow\) tool unreliable with verifier/memory needed \(\rightarrow\) tool reliable. Measure task success, wrong-answer penalty, routing cost, recovery time, and decentralization gap.</p>
+
+      <h3>Example 3: Robotics</h3>
+      <p>
+        The robotics example targets the control/MARL audience. A small robot team performs search-and-delivery with local sensing and local communication. The graph changes because robots move, relays fail, batteries deplete, or obstacles block communication.
+      </p>
+      <div class="diagram">
+        <svg viewBox="0 0 920 285" role="img" aria-label="Robotics example as time-varying networked game">
+          <defs>
+            <marker id="arrow-blue3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2c5282" /></marker>
+            <marker id="arrow-orange3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c8702a" /></marker>
+            <marker id="arrow-green3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2f7052" /></marker>
+            <marker id="arrow-red3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#aa4c5a" /></marker>
+          </defs>
+          <text x="25" y="28" class="svg-title">Robot team: search, relay, carry, verify</text>
+          <rect x="25" y="50" width="870" height="200" rx="12" fill="#f7f4ee" stroke="#d6cdc0" />
+          <circle cx="130" cy="130" r="28" class="pill-blue" stroke-width="2" /><text x="113" y="134" class="svg-text">Scout</text>
+          <circle cx="300" cy="82" r="28" class="pill-green" stroke-width="2" /><text x="285" y="86" class="svg-text">Relay</text>
+          <circle cx="300" cy="178" r="28" class="pill-orange" stroke-width="2" /><text x="282" y="182" class="svg-text">Carrier</text>
+          <circle cx="500" cy="130" r="28" class="pill-red" stroke-width="2" /><text x="482" y="134" class="svg-text">Inspect</text>
+          <rect x="675" y="110" width="115" height="40" rx="8" class="pill-purple" stroke-width="2" /><text x="704" y="134" class="svg-text">Target</text>
+          <path d="M158 122 L272 88" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrow-blue3)" />
+          <path d="M158 138 L272 172" stroke="#2c5282" stroke-width="2" fill="none" marker-end="url(#arrow-blue3)" />
+          <path d="M328 82 C390 82, 430 105, 472 122" stroke="#2f7052" stroke-width="2" fill="none" marker-end="url(#arrow-green3)" />
+          <path d="M328 178 C390 178, 430 155, 472 138" stroke="#c8702a" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow-orange3)" />
+          <path d="M528 130 L675 130" stroke="#aa4c5a" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-red3)" />
+          <text x="70" y="225" class="svg-small">Hidden mode \(z_k\): relay failure, blocked region, sensor degradation, communication interference.</text>
+        </svg>
+        <div class="caption">Formal regime: \(\rho_k=(z_k,G_k^{\mathrm{physical}},G_k^{\mathrm{comm}})\). Bottleneck: local robots see degraded progress but cannot identify whether the cause is relay failure, obstacle, sensor drift, or communication loss.</div>
+      </div>
+      <p>
+        An initial realistic controlled experiment is normal operation \(\rightarrow\) relay/communication failure \(\rightarrow\) normal operation. Compare local reactive, recurrent local, one-hop communication, two-hop communication, local belief, and centralized oracle baselines.
+      </p>
+    </section>
+
+    <section>
+      <h2>Research Problems From The Same Formalism</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Formalism Problem</h3>
+          <p><strong>Question:</strong> What is the minimal mathematical object for agentic or robotic systems whose graph changes over time?</p>
+          <p><strong>Starting point:</strong> Define \(\{\mathcal{M}_k\}_{k=1}^K\) with explicit \((z_k,G_k)\), local histories, decentralized policies, and regime evolution.</p>
+          <p><strong>Deliverable:</strong> A clean definition plus examples distinguishing task drift, graph drift, role drift, and teammate drift.</p>
+        </div>
+        <div class="card">
+          <h3>2. Observability Problem</h3>
+          <p><strong>Question:</strong> When can an agent or team infer the current mode-graph pair \((z_k,G_k)\)?</p>
+          <p><strong>Starting point:</strong> Define local and joint distinguishability of two regimes \((z,G)\) and \((z',G')\) from histories.</p>
+          <p><strong>Deliverable:</strong> Counterexamples where local histories cannot distinguish graph drift from task drift, and communication resolves the ambiguity.</p>
+        </div>
+        <div class="card">
+          <h3>3. Memory Problem</h3>
+          <p><strong>Question:</strong> What memory is necessary to adapt when old graph-mode pairs recur?</p>
+          <p><strong>Starting point:</strong> Compare memoryless, finite-memory, recurrent, and belief-state agents on recurring regimes.</p>
+          <p><strong>Deliverable:</strong> Lower-bound style examples or controlled plots showing memory necessity.</p>
+        </div>
+        <div class="card">
+          <h3>4. Communication Problem</h3>
+          <p><strong>Question:</strong> When does communication make a hidden mode or graph observable?</p>
+          <p><strong>Starting point:</strong> Vary graph diameter, message bandwidth, and which node observes the latent cue.</p>
+          <p><strong>Deliverable:</strong> Memory-communication tradeoff curves.</p>
+        </div>
+        <div class="card">
+          <h3>5. Forgetting Problem</h3>
+          <p><strong>Question:</strong> What does forgetting mean when agents can forget skills, roles, protocols, teammates, or graph structures?</p>
+          <p><strong>Starting point:</strong> Define individual, team, coordination, role, teammate-model, and graph forgetting.</p>
+          <p><strong>Deliverable:</strong> Metrics showing that a team can retain individual competence while losing a prior coordination graph.</p>
+        </div>
+        <div class="card">
+          <h3>6. Stability Problem</h3>
+          <p><strong>Question:</strong> When does coupled adaptation converge, cycle, fragment, or destabilize?</p>
+          <p><strong>Starting point:</strong> Treat learning as \(\Theta_{k+1}=U(\Theta_k,D_k,M_k,G_k)\) under switching \((z_k,G_k)\).</p>
+          <p><strong>Deliverable:</strong> Fixed-point/cycle analysis in small games and plots of return-to-mode stability.</p>
+        </div>
+        <div class="card">
+          <h3>7. Graph Adaptation Problem</h3>
+          <p><strong>Question:</strong> When should the system change the graph itself?</p>
+          <p><strong>Starting point:</strong> Treat graph edits, routing, verifier selection, memory access, and communication edges as actions with costs.</p>
+          <p><strong>Deliverable:</strong> A graph-adaptive baseline showing when static orchestration fails.</p>
+        </div>
+        <div class="card">
+          <h3>8. Application Problem</h3>
+          <p><strong>Question:</strong> How do these bottlenecks appear in robot teams and agentic AI systems?</p>
+          <p><strong>Starting point:</strong> Use planner-worker-verifier-memory routing and multi-robot role-switching as controlled application models.</p>
+          <p><strong>Deliverable:</strong> Demonstrations where graph changes, hidden tool reliability, or role changes cause failures that the formalism predicts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Metrics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Meaning</th>
+            <th>Starting Definition</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Individual forgetting</td>
+            <td>Agent \(i\) loses an old skill when paired with old teammates.</td>
+            <td>\(F_{\mathrm{ind}}^i(k,\ell)=J_\ell^i(\pi_\ell^i,\pi_\ell^{-i})-J_\ell^i(\pi_k^i,\pi_\ell^{-i})\)</td>
+          </tr>
+          <tr>
+            <td>Team forgetting</td>
+            <td>The current team loses performance on an old regime.</td>
+            <td>\(F_{\mathrm{team}}(k,\ell)=J_\ell(\pi_\ell^1,\ldots,\pi_\ell^N)-J_\ell(\pi_k^1,\ldots,\pi_k^N)\)</td>
+          </tr>
+          <tr>
+            <td>Coordination forgetting</td>
+            <td>Agents keep local skills but lose a shared convention.</td>
+            <td>Compare current joint performance to mixed teams with one current agent and old partners.</td>
+          </tr>
+          <tr>
+            <td>Graph forgetting</td>
+            <td>The system loses a useful old communication/delegation topology.</td>
+            <td>Performance drop when the old successful \(G_\ell\) is needed again but not recovered.</td>
+          </tr>
+          <tr>
+            <td>Mode-graph identifiability</td>
+            <td>Whether \((z_k,G_k)\) can be inferred locally or jointly.</td>
+            <td>Classification accuracy or information measures such as \(I((z_k,G_k);h_t^i)\).</td>
+          </tr>
+          <tr>
+            <td>Adaptation time</td>
+            <td>Episodes needed to recover after a mode/graph change.</td>
+            <td>First time return exceeds a fixed fraction of oracle \((z_k,G_k)\) performance.</td>
+          </tr>
+          <tr>
+            <td>Communication cost</td>
+            <td>Cost of messages, queries, broadcasts, or graph edges.</td>
+            <td>Total messages, bandwidth, graph edit cost, or latency penalty.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Starting Projects</h2>
+      <div class="card">
+        <h3>Project 1: Graph Forgetting in Latent Mode-Graph Games</h3>
+        <p><strong>Purpose:</strong> Establish the phenomenon. Show that teams can solve each stationary regime but fail to recover a previous graph-dependent coordination structure when it returns.</p>
+        <p><strong>Setup:</strong> \(N\) agents on \(G_k\), binary actions, latent modes \(z\in\{A,B\}\), and local edge rewards. Use sequences such as \((z_A,G_A)\to(z_B,G_B)\to(z_A,G_A)\).</p>
+        <p><strong>Compare:</strong> oracle \((z,G)\), memoryless agents, recurrent agents, communication-enabled agents, and graph-aware agents.</p>
+        <p><strong>Output:</strong> Definitions and plots for individual, team, coordination, and graph forgetting.</p>
+      </div>
+      <div class="card">
+        <h3>Project 2: Observability of Latent Mode-Graph Pairs</h3>
+        <p><strong>Purpose:</strong> Create the mathematical bottleneck. Determine when \((z_k,G_k)\) is inferable from local histories and when communication is necessary.</p>
+        <p><strong>Setup:</strong> Construct two regimes \((z,G)\) and \((z',G')\) that induce identical local histories for one agent but require different adaptations.</p>
+        <p><strong>Compare:</strong> no communication, one-bit diagnostic communication, neighbor message passing, and oracle labels.</p>
+        <p><strong>Output:</strong> A theorem/counterexample plus controlled curves showing mode-graph inference accuracy versus memory, bandwidth, and graph diameter.</p>
+      </div>
+      <div class="card">
+        <h3>Project 3: Agentic Planner-Worker-Verifier Routing</h3>
+        <p><strong>Purpose:</strong> Connect the formalism to agentic AI without jumping to open-ended LLM-agent benchmarks.</p>
+        <p><strong>Setup:</strong> Nodes are planner, workers/tools, verifier, and memory. Hidden mode determines which worker is reliable, whether verification is necessary, and which graph routes are useful.</p>
+        <p><strong>Compare:</strong> static workflow graph, recurrent routing, belief-conditioned routing, and graph-adaptive routing.</p>
+        <p><strong>Output:</strong> Demonstration that static orchestration fails under latent tool/role drift and that graph memory is needed when old modes return.</p>
+      </div>
+      <div class="card">
+        <h3>Project 4: Multi-Robot Role and Communication Reconfiguration</h3>
+        <p><strong>Purpose:</strong> Connect to robotics and control.</p>
+        <p><strong>Setup:</strong> Robot teams switch between scout, relay, carrier, verifier, or leader/follower roles. Communication graph changes due to distance, occlusion, failure, or energy constraints.</p>
+        <p><strong>Compare:</strong> fixed communication graph, adaptive communication graph, memoryless role assignment, recurrent role inference, and oracle role-graph labels.</p>
+        <p><strong>Output:</strong> Evidence that role/graph changes cause coordination forgetting and that communication/memory can recover prior team behavior.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How To Demonstrate The Problem To An Audience</h2>
+      <p>
+        The first demonstration should be small, visual, and diagnostic. The goal is not to beat a benchmark. The goal is to make the missing formal object unavoidable.
+      </p>
+      <ol>
+        <li><strong>Start with a static graph success case:</strong> show agents solve one stationary networked game on a fixed graph.</li>
+        <li><strong>Change only the task mode:</strong> keep \(G\) fixed and switch \(z\). Show ordinary continual adaptation and forgetting.</li>
+        <li><strong>Change only the graph:</strong> keep \(z\) fixed and switch \(G\). Show that graph drift alone breaks coordination.</li>
+        <li><strong>Couple mode and graph:</strong> make the useful graph depend on the hidden mode. Show that agents must infer \((z,G)\), not just \(z\).</li>
+        <li><strong>Return to an old graph-mode pair:</strong> use \((z_A,G_A)\to(z_B,G_B)\to(z_A,G_A)\). Show graph forgetting and coordination forgetting.</li>
+        <li><strong>Add memory and communication:</strong> show which failure disappears when agents get recurrence, memory, or a one-bit diagnostic message.</li>
+      </ol>
+      <p class="claim">
+        The strongest first plot is: static-graph agents solve each regime in isolation but fail when graph-mode pairs recur; graph-aware or belief-aware agents recover faster. That plot shows why current static orchestration and standard continual-learning metrics are insufficient.
+      </p>
+    </section>
+
+    <section>
+      <h2>Demonstration Suite</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Demonstration</th>
+            <th>Latent / Time-Varying Object</th>
+            <th>Shows</th>
+            <th>Plots To Show</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Match/Anti-Match Network Game</td>
+            <td>\(z_k\) switches between match and anti-match; \(G_k\) switches among ring, star, and two-community graphs.</td>
+            <td>Graph-dependent coordination and graph forgetting.</td>
+            <td>Return over regimes, graph forgetting, adaptation time, mode-graph accuracy.</td>
+          </tr>
+          <tr>
+            <td>Delayed Cue Communication</td>
+            <td>One node observes \(z_k\) or graph failure; others need it later.</td>
+            <td>Memory-communication tradeoff and graph-diameter effect.</td>
+            <td>Success vs memory length, bandwidth, and graph diameter.</td>
+          </tr>
+          <tr>
+            <td>Confounded Drift Game</td>
+            <td>Task drift and graph drift produce identical local observations.</td>
+            <td>Local non-identifiability and need for diagnostic communication.</td>
+            <td>Wrong-adaptation rate, mode-graph classification, recovery after message.</td>
+          </tr>
+          <tr>
+            <td>Planner-Worker-Verifier Routing</td>
+            <td>Tool reliability, verifier need, and useful routing graph change with hidden mode.</td>
+            <td>Agentic graph adaptation and graph memory.</td>
+            <td>Task success, graph edit cost, routing regret, graph forgetting.</td>
+          </tr>
+          <tr>
+            <td>Robot Role Reconfiguration</td>
+            <td>Roles and communication graph change because of failures, distance, or task phase.</td>
+            <td>Robotics/control relevance.</td>
+            <td>Team return, role recovery, communication cost, coordination forgetting.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Known Algorithms To Plug In</h2>
+      <p>
+        The first experiments should not introduce a new solver. They should show where known methods fail under \(\rho_A\rightarrow\rho_B\rightarrow\rho_A\) when information is local and the graph changes. The goal is to expose a structural bottleneck: fixed graph assumptions, stationary regime assumptions, global information assumptions, or free information-sharing assumptions.
+      </p>
+
+      <h3>Shared Algorithm Families</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm family</th>
+            <th>Representative citations</th>
+            <th>Expected failure under this formalism</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Static heuristics / fixed graph policies</td>
+            <td>Classical scheduling heuristics such as list scheduling, HEFT-style scheduling, min-queue, shortest-processing-time, and fixed role assignment.</td>
+            <td>Assume one regime and one graph; brittle when \(z_k\), \(G_k^{\mathrm{int}}\), or \(G_k^{\mathrm{comm}}\) changes.</td>
+          </tr>
+          <tr>
+            <td>Local greedy / myopic adaptation</td>
+            <td>Local best-response and greedy scheduling/control baselines; decentralized workload-management heuristics such as greedy consensus-style scheduling.</td>
+            <td>Local symptoms are confounded: the same local delay/failure can come from task drift, graph drift, resource drift, or communication failure.</td>
+          </tr>
+          <tr>
+            <td>Independent RL: IQL, IPPO</td>
+            <td>Independent Q-learning; PPO (Schulman et al.); independent PPO baselines used in MARL studies; MAPPO comparison literature (Yu et al.).</td>
+            <td>Each agent treats the rest of the system as part of the environment, so graph/mode shifts look like non-stationarity.</td>
+          </tr>
+          <tr>
+            <td>Centralized-training MARL: MADDPG, QMIX, VDN, MAPPO</td>
+            <td>MADDPG (Lowe et al.); VDN (Sunehag et al.); QMIX (Rashid et al.); MAPPO (Yu et al.).</td>
+            <td>Useful comparison, but not the target solution. Centralized critics or global training can hide the local-information bottleneck.</td>
+          </tr>
+          <tr>
+            <td>Recurrent local policies</td>
+            <td>DRQN (Hausknecht and Stone); RNN/GRU/LSTM policies in partially observed RL and recurrent MAPPO variants.</td>
+            <td>Memory helps only if local histories contain enough information to identify the hidden regime.</td>
+          </tr>
+          <tr>
+            <td>Communication / message-passing MARL</td>
+            <td>CommNet (Sukhbaatar et al.); DIAL (Foerster et al.); graph-attention communication (Niu et al.); information-sharing POSG work (Liu and Zhang).</td>
+            <td>Communication improves observability, but recovery depends on message budget, radius, failures, and the switching communication graph.</td>
+          </tr>
+          <tr>
+            <td>Graph neural policies / detectors</td>
+            <td>GNN-based workflow anomaly detection; graph-attention MARL; graph-based workflow learning.</td>
+            <td>Graph-aware models can still fail when the graph semantics, hidden mode, or observed subgraph changes.</td>
+          </tr>
+          <tr>
+            <td>Online fine-tuning / adaptation</td>
+            <td>Online RL and adaptive control; fine-tuning-based anomaly detection or routing adaptation.</td>
+            <td>Can adapt to \(\rho_B\) but recover poorly when \(\rho_A\) returns; this is regime recovery failure, not a CV-style benchmark issue.</td>
+          </tr>
+          <tr>
+            <td>Replay / memory-based methods</td>
+            <td>Experience replay, EWC-style regularization, and memory-based continual/adaptive RL baselines.</td>
+            <td>Replay helps only if memory is indexed by the right mode-graph context; otherwise incompatible regimes are mixed.</td>
+          </tr>
+          <tr>
+            <td>Belief / latent-context methods</td>
+            <td>Bayes-adaptive RL, meta-RL latent context encoders (PEARL-style), opponent/task embeddings, belief-state MARL.</td>
+            <td>Can help, but only when \((z_k,G_k)\) is identifiable from local histories and local messages.</td>
+          </tr>
+          <tr>
+            <td>Centralized oracle</td>
+            <td>Not a deployable method; an upper bound.</td>
+            <td>Receives hidden mode, full graph, or full state. Used only to measure decentralization gap.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Domain-Specific Algorithms and Failure Modes</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>Robotics</h3>
+          <ul>
+            <li><strong>Fixed-role controller:</strong> scout/relay/carrier roles fixed; fails under relay loss or blocked region.</li>
+            <li><strong>Local reactive policy:</strong> reacts to local observations; cannot infer hidden global cause.</li>
+            <li><strong>Independent PPO/Q-learning:</strong> unstable under teammate and graph shifts.</li>
+            <li><strong>Recurrent local policy:</strong> helps if local history contains a diagnostic signal.</li>
+            <li><strong>Gossip/consensus communication:</strong> recovery depends on communication radius and link failures.</li>
+            <li><strong>Centralized planner:</strong> full-map upper bound only.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Agentic AI Workflow</h3>
+          <ul>
+            <li><strong>Static routing graph:</strong> brittle when tool reliability or task type changes.</li>
+            <li><strong>Rule-based fallback:</strong> can call verifier/memory for the wrong hidden cause.</li>
+            <li><strong>Bandit router:</strong> adapts to current mode but may recover slowly when old mode returns.</li>
+            <li><strong>Contextual bandit:</strong> task features may not reveal hidden tool or memory reliability.</li>
+            <li><strong>Memory/verifier-heavy routing:</strong> safer but costly and can over-verify.</li>
+            <li><strong>Oracle mode router:</strong> upper bound only.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scientific Scheduling Workflow</h3>
+          <ul>
+            <li><strong>Static heuristic scheduler:</strong> FIFO, min-queue, HEFT-like, round-robin; brittle under resource/failure shift.</li>
+            <li><strong>Local adaptive scheduler:</strong> updates local runtime estimates; confuses local queue surge with upstream degradation.</li>
+            <li><strong>GNN anomaly detector:</strong> graph-aware but not necessarily regime-aware.</li>
+            <li><strong>LLM/log detector:</strong> sees local symptoms but may miss global cause.</li>
+            <li><strong>Local message-passing scheduler:</strong> depends on communication radius and message cost.</li>
+            <li><strong>Centralized oracle scheduler:</strong> upper bound only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Comprehensive Experimentation Plan</h2>
+      <p>
+        Use one shared interface across all phases: an active regime \(\rho_k=(z_k,G_k^{\mathrm{int}},G_k^{\mathrm{comm}})\), local observations, local messages, shared metrics, and common logging. The regime-change process itself is domain-owned. Some domains may use \(\rho_A\rightarrow\rho_B\rightarrow\rho_A\); others may have random events, growing agent sets, or time-varying weighted communication matrices.
+      </p>
+      <h3>Shared Protocol Boundary</h3>
+      <ol>
+        <li>Each domain defines its own regime/event process while exposing active regimes as \(\rho=(z,G^{\mathrm{int}},G^{\mathrm{comm}})\) or a documented extension.</li>
+        <li>Each non-oracle algorithm receives only local observations and messages permitted by the active communication structure.</li>
+        <li>Each oracle baseline is explicitly labeled and used only as an upper bound.</li>
+        <li>Each domain emits common `EvaluationRecord` rows for normalized return, recovery gap, recovery time, communication cost, diagnostic accuracy, wrong intervention, and decentralization gap when applicable.</li>
+        <li>Each domain may also emit sidecar logs for domain-specific diagnostics such as active agent count, matrix id, mixing error, queue state, or consensus error.</li>
+      </ol>
+      <pre><code>for domain_event in domain.regime_process(seed):
+    env.apply_event(domain_event)          # domain-owned regime dynamics
+    for algorithm in algorithms:
+        rollout = run_episode(env, algorithm, local_observations=True)
+        algorithm.update(rollout)
+    records.extend(domain.evaluate_common_metrics(algorithms))
+    sidecar_logs.extend(domain.evaluate_domain_diagnostics())</code></pre>
+
+      <h3>Phase 1: Robotics Diagnostic Environment</h3>
+      <p><strong>Goal:</strong> demonstrate the control/MARL bottleneck in a small embodied setting.</p>
+      <ul>
+        <li><strong>Environment:</strong> gridworld with scout, relay, carrier, and inspector robots.</li>
+        <li><strong>Regimes:</strong> normal operation; relay failure; blocked region; sensor degradation; communication interference.</li>
+        <li><strong>Algorithms:</strong> fixed-role, local reactive, independent Q/PPO, recurrent local, one-hop/two-hop gossip, local belief, centralized oracle.</li>
+        <li><strong>Plots:</strong> task completion, energy, collision/failure rate, recovery gap, recovery time, communication cost.</li>
+        <li><strong>Success criterion:</strong> show that local agents fail to distinguish relay failure from obstacle/sensor/communication shifts without memory or communication.</li>
+      </ul>
+
+      <h3>Phase 2: Agentic AI Workflow Simulator</h3>
+      <p><strong>Goal:</strong> demonstrate the current-AI relevance without using open-ended LLM agents too early.</p>
+      <ul>
+        <li><strong>Environment:</strong> planner-worker-tool-verifier-memory-monitor simulator with mode-dependent reliability.</li>
+        <li><strong>Regimes:</strong> tool reliable; tool unreliable; memory stale; verifier needed; worker drift; task shift.</li>
+        <li><strong>Algorithms:</strong> static routing, rule fallback, bandit router, contextual bandit, recurrent router, memory-augmented router, verifier-heavy route, local message passing, oracle router.</li>
+        <li><strong>Plots:</strong> task success, wrong-answer penalty, tool/verifier/memory cost, recovery gap, recovery time, oracle gap.</li>
+        <li><strong>Success criterion:</strong> show that degraded performance is locally confounded: the planner cannot tell whether the tool, memory, verifier, worker, or task distribution changed.</li>
+      </ul>
+
+      <h3>Phase 3: Scientific Scheduling Workflow Simulator</h3>
+      <p><strong>Goal:</strong> connect to the strongest application base: SWARM/Kiso, workflow anomaly detection, FlowBench, distributed scheduling, and resilient infrastructure.</p>
+      <ul>
+        <li><strong>Environment:</strong> workflow DAG plus resource graph plus communication graph among local schedulers, monitors, anomaly detectors, and recovery agents.</li>
+        <li><strong>Regimes:</strong> normal workflow; site slowdown; data-transfer degradation; task-type failure; queue surge; monitor drift.</li>
+        <li><strong>Algorithms:</strong> static heuristic, local adaptive scheduler, GNN detector, LLM/log detector, online fine-tuning, replay/memory, local message-passing scheduler, belief scheduler, centralized oracle.</li>
+        <li><strong>Plots:</strong> makespan, throughput, wasted compute, missed anomaly rate, false intervention rate, communication cost, recovery gap, recovery time, decentralization gap.</li>
+        <li><strong>Success criterion:</strong> show that local schedulers cannot infer whether delay is caused by site slowdown, upstream transfer degradation, task failure, or monitor drift without sufficient local communication.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Scope Discipline</h2>
+      <p><strong>In scope initially:</strong> finite-agent networked games, time-varying graphs, latent modes, local observations, memory, communication, graph forgetting, small controlled environments, MAPPO/IPPO-style baselines, planner-worker-verifier toy systems, and simple robot-team role games.</p>
+      <p><strong>Out of scope initially:</strong> open-ended LLM-agent systems, large robotics simulators, arbitrary adversarial non-stationarity, full Dec-POMDP theory, generic PPO improvement, large benchmark chasing, and claims of broad novelty.</p>
+    </section>
+
+    <section>
+      <h2>Initial Reading List</h2>
+      <ol class="citation-list">
+        <li>Littman, "Markov Games as a Framework for Multi-Agent Reinforcement Learning," 1994.</li>
+        <li>Kearns, Littman, and Singh, work on graphical games and compact multi-agent interaction models.</li>
+        <li>Bernstein, Givan, Immerman, and Zilberstein, "The Complexity of Decentralized Control of Markov Decision Processes," Mathematics of Operations Research, 2002.</li>
+        <li>Oliehoek and Amato, <em>A Concise Introduction to Decentralized POMDPs</em>, 2016.</li>
+        <li>Zhang, Yang, and Basar, "Multi-Agent Reinforcement Learning: A Selective Overview of Theories and Algorithms," 2021.</li>
+        <li>Recent survey: "Multi-Agent Reinforcement Learning: A Comprehensive Survey," arXiv:2312.10256. <a href="https://arxiv.org/abs/2312.10256">https://arxiv.org/abs/2312.10256</a></li>
+        <li>Yu et al., "The Surprising Effectiveness of PPO in Cooperative Multi-Agent Games," arXiv:2103.01955 / NeurIPS 2022. <a href="https://arxiv.org/abs/2103.01955">https://arxiv.org/abs/2103.01955</a></li>
+        <li>Liu et al., "Partially Observable Multi-Agent Reinforcement Learning with Information Sharing," ICML 2023 / arXiv:2308.08705. <a href="https://arxiv.org/abs/2308.08705">https://arxiv.org/abs/2308.08705</a></li>
+        <li>Jin et al., "Sample-Efficient Reinforcement Learning of Partially Observable Markov Games," arXiv:2206.01315. <a href="https://arxiv.org/abs/2206.01315">https://arxiv.org/abs/2206.01315</a></li>
+        <li>Foerster et al., "Learning with Opponent-Learning Awareness," AAMAS 2018.</li>
+        <li>He et al., "Opponent Modeling in Deep Reinforcement Learning," ICML 2016.</li>
+        <li>Sukhbaatar, Szlam, and Fergus, "Learning Multiagent Communication with Backpropagation," NeurIPS 2016.</li>
+        <li>Niu, Paleja, and Gombolay, "Multi-Agent Graph-Attention Communication and Teaming," AAMAS 2021.</li>
+        <li>Kirkpatrick et al., "Overcoming Catastrophic Forgetting in Neural Networks," PNAS 2017.</li>
+        <li>Raghavan and Balaprakash, "Formalizing the Generalization-Forgetting Trade-Off in Continual Learning," NeurIPS 2021.</li>
+        <li>Recent survey: "A Survey of Continual Reinforcement Learning," arXiv:2506.21872. <a href="https://arxiv.org/abs/2506.21872">https://arxiv.org/abs/2506.21872</a></li>
+        <li>Balduzzi et al., "The Mechanics of n-Player Differentiable Games," ICML 2018.</li>
+        <li>Raghavan and Balaprakash, "Modelling the Dynamics of Learning Continually with Graph Neural Networks," Physica D, 2026.</li>
+        <li>Agentic AI systems and frameworks such as AutoGen-style multi-agent conversations, LangGraph-style workflows, planner-worker-verifier systems, and scientific workflow DAGs should be used as motivation, not as the initial mathematical object.</li>
+      </ol>
+      <p class="note">
+        Before using these citations in a proposal or manuscript, verify exact author lists, venues, and which claim each citation supports. This document is a research scaffold, not a final literature review.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

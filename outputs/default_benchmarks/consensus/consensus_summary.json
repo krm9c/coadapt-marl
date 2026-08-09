@@ -1,0 +1,36 @@
+{
+  "fast": {
+    "mean_abs_recovery_time_evaluable": 3.9473684210526314,
+    "mean_abs_recovery_time_significant": 4.027027027027027,
+    "mean_interarrival_gap": 8.830769230769231,
+    "mean_peak_post_event_mae": 0.04300695028723991,
+    "mean_recovery_time_rel_gap_significant": 0.41999629499629504,
+    "n_censored_after_eligible": 25,
+    "n_evaluable": 63,
+    "n_events": 65,
+    "n_ineligible": 2,
+    "n_recovered_evaluable": 38,
+    "n_recovered_significant": 37,
+    "n_significant": 62,
+    "n_significant_censored": 25,
+    "recovery_fraction_evaluable": 0.6031746031746031,
+    "recovery_fraction_significant": 0.5967741935483871
+  },
+  "slow": {
+    "mean_abs_recovery_time_evaluable": 14.923076923076923,
+    "mean_abs_recovery_time_significant": 14.923076923076923,
+    "mean_interarrival_gap": 33.266666666666666,
+    "mean_peak_post_event_mae": 0.09722436910577548,
+    "mean_recovery_time_rel_gap_significant": 0.4175472338583994,
+    "n_censored_after_eligible": 2,
+    "n_evaluable": 15,
+    "n_events": 15,
+    "n_ineligible": 0,
+    "n_recovered_evaluable": 13,
+    "n_recovered_significant": 13,
+    "n_significant": 15,
+    "n_significant_censored": 2,
+    "recovery_fraction_evaluable": 0.8666666666666667,
+    "recovery_fraction_significant": 0.8666666666666667
+  }
+}

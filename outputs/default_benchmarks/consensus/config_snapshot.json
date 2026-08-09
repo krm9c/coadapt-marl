@@ -1,0 +1,39 @@
+{
+  "agents_per_event_max": 5,
+  "agents_per_event_min": 5,
+  "fast": {
+    "first_event_max": 12,
+    "first_event_min": 6,
+    "interarrival_max": 12,
+    "interarrival_min": 6
+  },
+  "initial_agents": 3,
+  "initial_value_high": 0.55,
+  "initial_value_low": 0.45,
+  "max_agents": 200,
+  "new_agent_extreme_probability": 1.0,
+  "new_agent_high": 1.0,
+  "new_agent_low": 0.0,
+  "output": {
+    "bits_per_payload_element": 32,
+    "directory": "outputs/default_benchmarks/consensus",
+    "plot_dpi": 110
+  },
+  "recovery": {
+    "post_event_window": 10,
+    "recovery_hold_rounds": 3,
+    "recovery_mae_tolerance": 0.01
+  },
+  "rounds": 200,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "slow": {
+    "first_event_max": 40,
+    "first_event_min": 20,
+    "interarrival_max": 45,
+    "interarrival_min": 25
+  }
+}

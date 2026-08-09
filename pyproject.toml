@@ -1,0 +1,9 @@
+[project]
+name = "regime-recovery"
+version = "0.0.0"
+description = "Unverified decentralized regime recovery experiments."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
